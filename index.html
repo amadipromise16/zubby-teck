@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZUBBY TECK — Verified Laptops, Flagship Phones &amp; Tech Accessories in Nigeria</title>
-  <meta name="description" content="Shop 100% authentic laptops (MacBook, Dell XPS, HP Spectre, ThinkPad, ASUS ROG), factory-unlocked iPhones &amp; Samsung Galaxy flagships, audio, and accessories at Zubby Teck Nigeria." />
+  <title>ZUBBY TECK — Original iPhones, MacBooks, Laptops &amp; Gadgets in Nigeria</title>
+  <meta name="description" content="Shop original iPhones (X to 18 Pro Max), MacBooks (2019–2025), Dell, HP, Lenovo laptops, Audio, Gaming &amp; Accessories at Zubby Teck. Brand New &amp; UK Used with Pay on Delivery (Owerri) &amp; Nationwide Dispatch." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/jpeg" href="./assets/zubby-logo.jpg" />
 
@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Three.js Hardware WebGL Module for Full-Width Interactive 3D Hero Showcase -->
+  <!-- Three.js WebGL Module for Full-Width 3D Hardware Showcase -->
   <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
     window.THREE = THREE;
@@ -43,60 +43,44 @@
   <!-- Sticky Top Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="container navbar-inner">
-      <a href="#/" class="brand" aria-label="Zubby Teck Home">
-        <span class="brand-mark" aria-hidden="true">
-          <!-- Custom Geometric ZT Monogram SVG -->
-          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-            <path d="M5 7H27L9 25H27" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
-            <path d="M16 11V28" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">ZUBBY TECK</span>
-          <span class="brand-sub">Verified Hardware NG</span>
-        </span>
+      <a href="#/" class="brand-wordmark" aria-label="Zubby Teck Home">
+        ZUBBY<span class="accent">TECK</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#/laptops" class="nav-link" data-route="laptops">Laptops</a>
-        <a href="#/phones" class="nav-link" data-route="phones">Phones</a>
+        <a href="#/" class="nav-link" data-route="home">Home</a>
+        <a href="#/shop" class="nav-link" data-route="shop">Shop</a>
+        <a href="#/iphones" class="nav-link" data-route="iphones">iPhones</a>
+        <a href="#/laptops" class="nav-link" data-route="laptops">Mac &amp; Laptops</a>
         <a href="#/audio" class="nav-link" data-route="audio">Audio</a>
+        <a href="#/gaming" class="nav-link" data-route="gaming">Gaming</a>
         <a href="#/accessories" class="nav-link" data-route="accessories">Accessories</a>
-        <a href="#/deals" class="nav-link" data-route="deals">Deals</a>
-        <a href="#/support" class="nav-link" data-route="support">Support</a>
       </nav>
 
-      <div class="nav-right">
-        <div class="search-wrap" id="desktop-search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="nav-actions">
+        <button class="icon-btn" id="toggle-search-btn" aria-label="Search Products">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <input
-            type="search"
-            id="desktop-search-input"
-            class="search-input"
-            placeholder="Search MacBook, Dell, HP, iPhone..."
-            autocomplete="off"
-          />
-          <div class="search-dropdown" id="search-dropdown"></div>
-        </div>
+        </button>
 
-        <a
-          href="https://wa.me/2348124509821?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20inquire%20about%20a%20laptop%20or%20phone."
-          target="_blank"
-          rel="noopener"
-          class="wa-nav-pill"
-          title="Chat with Zubby Teck on WhatsApp"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.13L2 22l5.04-1.5A9.95 9.95 0 1 0 12.03 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .42-.07.66.5.24.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.41Z"/>
+        <a href="#/about" class="icon-btn" aria-label="About Zubby Teck" title="About Zubby Teck">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
           </svg>
-          WhatsApp
         </a>
 
+        <button class="icon-btn" id="open-wishlist-btn" aria-label="Saved Wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+          <span class="icon-badge hidden" id="wishlist-badge">0</span>
+        </button>
+
         <button class="icon-btn" id="open-cart-btn" aria-label="Shopping Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="8" cy="21" r="1"></circle>
             <circle cx="19" cy="21" r="1"></circle>
             <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
@@ -104,15 +88,8 @@
           <span class="icon-badge hidden" id="cart-badge">0</span>
         </button>
 
-        <button class="icon-btn" id="open-wishlist-btn" aria-label="Saved Wishlist">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-          </svg>
-          <span class="icon-badge hidden" id="wishlist-badge">0</span>
-        </button>
-
         <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -120,33 +97,38 @@
         </button>
       </div>
     </div>
+
+    <!-- Expandable Global Search Bar -->
+    <div class="search-overlay-bar" id="search-overlay-bar">
+      <div class="container">
+        <form class="search-bar-inner" id="global-search-form">
+          <svg class="search-icon-abs" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="global-search-input"
+            class="pill-search-input"
+            placeholder="Search for iPhone 17, MacBook, AirPods, Dell, HP..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+      </div>
+    </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav" id="mobile-nav">
-    <div class="mobile-search-box">
-      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
-      <input type="search" id="mobile-search-input" class="search-input" placeholder="Search laptops, phones, brands..." />
-    </div>
-    <a href="#/" class="nav-link" data-route="home">Home Showcase</a>
-    <a href="#/laptops" class="nav-link" data-route="laptops">Laptops (MacBook · Dell · HP · Gaming)</a>
-    <a href="#/phones" class="nav-link" data-route="phones">Flagship Phones (iPhone · Samsung)</a>
-    <a href="#/audio" class="nav-link" data-route="audio">Audio &amp; Earbuds</a>
-    <a href="#/accessories" class="nav-link" data-route="accessories">Accessories &amp; Power Kits</a>
-    <a href="#/deals" class="nav-link" data-route="deals">Hot Naira Deals</a>
-    <a href="#/support" class="nav-link" data-route="support">Support, Warranty &amp; About Us</a>
-    <a
-      href="https://wa.me/2348124509821?text=Hello%20Zubby%20Teck%2C%20I%20want%20to%20order%20from%20your%20store."
-      target="_blank"
-      rel="noopener"
-      class="btn btn-whatsapp"
-      style="margin-top: 8px;"
-    >
-      Chat on WhatsApp · +234 812 450 9821
-    </a>
+    <a href="#/" class="nav-link" data-route="home">Home</a>
+    <a href="#/shop" class="nav-link" data-route="shop">Shop All Gadgets</a>
+    <a href="#/iphones" class="nav-link" data-route="iphones">iPhones (iPhone X – 18 Pro Max)</a>
+    <a href="#/laptops" class="nav-link" data-route="laptops">Mac &amp; Laptops (2019 – 2025)</a>
+    <a href="#/audio" class="nav-link" data-route="audio">Audio &amp; AirPods</a>
+    <a href="#/gaming" class="nav-link" data-route="gaming">Gaming Gear</a>
+    <a href="#/accessories" class="nav-link" data-route="accessories">Accessories</a>
+    <a href="#/about" class="nav-link" data-route="about">About Zubby Teck</a>
   </div>
 
   <!-- Main SPA View Outlet -->
@@ -157,80 +139,86 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#/" class="brand" style="margin-bottom: 14px;">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-                <path d="M5 7H27L9 25H27" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
-                <path d="M16 11V28" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/>
-              </svg>
-            </span>
-            <span class="brand-text">
-              <span class="brand-name">ZUBBY TECK</span>
-              <span class="brand-sub">Verified Hardware NG</span>
-            </span>
+          <a href="#/" class="brand-wordmark" style="margin-bottom: 12px;">
+            ZUBBY<span class="accent">TECK</span>
           </a>
           <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 340px; margin-bottom: 16px;">
-            Nigeria's trusted specialist in verified laptops (Apple MacBook, Dell, HP, Lenovo, ASUS) and factory-unlocked flagship phones. Transparent diagnostics, honest Naira pricing, and fast nationwide delivery.
+            Original devices. Premium gadgets. Reliable service. Your trusted store for verified iPhones, MacBooks, Dell, HP, Gaming &amp; Accessories across Nigeria.
           </p>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="tel:+2348124509821" class="btn btn-outline btn-sm">Call +234 812 450 9821</a>
-            <a href="https://wa.me/2348124509821" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp Sales</a>
-          </div>
+          <a href="#/about" class="underline-link">About Zubby Teck →</a>
         </div>
 
         <div>
-          <h4 class="footer-heading">Shop</h4>
+          <h4 class="footer-heading">Categories</h4>
           <div class="footer-links">
-            <a href="#/laptops">All Laptops</a>
-            <a href="#/phones">Flagship Phones</a>
-            <a href="#/audio">Audio &amp; Headphones</a>
-            <a href="#/accessories">Laptop &amp; Phone Accessories</a>
-            <a href="#/deals">Hot Deals &amp; Bundles</a>
+            <a href="#/shop">Shop All Products</a>
+            <a href="#/iphones">iPhones</a>
+            <a href="#/laptops">Mac &amp; Laptops</a>
+            <a href="#/audio">Audio</a>
+            <a href="#/gaming">Gaming</a>
+            <a href="#/accessories">Accessories</a>
           </div>
         </div>
 
         <div>
-          <h4 class="footer-heading">Trust &amp; Support</h4>
+          <h4 class="footer-heading">Customer Care</h4>
           <div class="footer-links">
-            <a href="#/support">About Zubby Teck</a>
-            <a href="#/support">40-Point Verification Guarantee</a>
-            <a href="#/support">Nationwide Delivery Info</a>
-            <a href="#/support">Warranty &amp; Returns</a>
-            <a href="#/support">FAQs &amp; Contact</a>
+            <a href="#/about">About Zubby Teck</a>
+            <a href="#/checkout">Checkout &amp; Pickup</a>
+            <a href="#/about">Pay on Delivery (Owerri)</a>
+            <a href="#/about">Brand New vs UK Used Guide</a>
           </div>
         </div>
 
         <div>
-          <h4 class="footer-heading">Visit &amp; Direct Line</h4>
+          <h4 class="footer-heading">Visit Zubby Teck Store</h4>
           <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
-            <strong>Showroom:</strong> Suite 14, Otigba Tech Plaza, Computer Village, Ikeja, Lagos
+            <strong>Store Pickup:</strong> Zubby Teck Store, Wetheral Road, Owerri, Imo State
           </p>
           <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
-            <strong>Hotline:</strong> +234 812 450 9821
+            <strong>Phone / WhatsApp:</strong> +234 812 450 9821
           </p>
-          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
-            <strong>Email:</strong> sales@zubbyteck.com
-          </p>
-          <p style="font-size: 0.82rem; color: var(--accent-emerald); font-weight: 600;">
+          <p style="font-size: 0.84rem; color: var(--emerald); font-weight: 600;">
             ● Mon – Sat · 8:30 AM – 7:00 PM WAT
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 ZUBBY TECK Nigeria. All devices 100% authentic &amp; verified.</span>
-        <span>Same-Day Lagos · 24–48hr Abuja, PH &amp; Nationwide Dispatch</span>
+        <span>© 2026 ZUBBY TECK. Original devices · Brand New &amp; UK Used.</span>
+        <span>Pay on Delivery (Owerri) · Pickup at Zubby Teck Store · Nationwide Dispatch</span>
       </div>
     </div>
   </footer>
 
+  <!-- Floating Green WhatsApp Bubble (Matching Reference Screenshots) -->
+  <a
+    href="https://wa.me/2348124509821?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20order%20a%20device."
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+    aria-label="Order via WhatsApp"
+    title="Chat with Zubby Teck on WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.13L2 22l5.04-1.5A9.95 9.95 0 1 0 12.03 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .42-.07.66.5.24.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.41Z"/>
+    </svg>
+  </a>
+
+  <!-- Compare Sticky Bar -->
+  <div class="compare-bar" id="compare-bar">
+    <span id="compare-count-text" style="font-size: 0.85rem; font-weight: 700;">0 items to compare</span>
+    <button class="btn btn-orange btn-sm" id="open-compare-btn">Compare Now</button>
+    <button style="font-size: 0.8rem; opacity: 0.8;" id="clear-compare-btn">Clear</button>
+  </div>
+
   <!-- Backdrop Overlay -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- Slide-Over Shopping Cart Drawer -->
-  <aside class="drawer" id="cart-drawer" aria-label="Shopping Cart">
+  <!-- Slide-Over Cart Drawer (Matching Screenshot 6) -->
+  <aside class="drawer" id="cart-drawer" aria-label="Your Cart">
     <div class="drawer-header">
-      <h3 class="drawer-title">Your Cart (<span id="cart-drawer-count">0</span>)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800;">Your Cart</h3>
       <button class="icon-btn" id="close-cart-btn" aria-label="Close Cart">✕</button>
     </div>
     <div class="drawer-body" id="cart-drawer-body"></div>
@@ -238,23 +226,22 @@
   </aside>
 
   <!-- Slide-Over Wishlist Drawer -->
-  <aside class="drawer" id="wishlist-drawer" aria-label="Wishlist">
+  <aside class="drawer" id="wishlist-drawer" aria-label="Saved Items">
     <div class="drawer-header">
-      <h3 class="drawer-title">Saved Devices (<span id="wishlist-drawer-count">0</span>)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800;">Saved Devices</h3>
       <button class="icon-btn" id="close-wishlist-btn" aria-label="Close Wishlist">✕</button>
     </div>
     <div class="drawer-body" id="wishlist-drawer-body"></div>
   </aside>
 
-  <!-- Product Detail & Checkout Modal -->
+  <!-- Compare Modal -->
   <div class="modal" id="modal" role="dialog" aria-modal="true">
     <div class="modal-card" id="modal-card"></div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <!-- Scripts -->
   <script src="./theme.js"></script>
   <script src="./data.js"></script>
   <script src="./hero3d.js"></script>

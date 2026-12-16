@@ -1,53 +1,49 @@
 /**
- * ZUBBY TECK — Full-Width Interactive 3D Hardware Showcase (WebGL / Three.js)
+ * ZUBBY TECK — Full-Width Pure Hardware 3D Showcase (Three.js WebGL)
  *
- * Covers the entire full-width hero stage beneath the navbar:
- *   Scene 0: Pro Laptop opens smoothly from closed clamshell to 108°, then rotates 360°
- *   Scene 1: Flagship Titanium Smartphone glides in & rotates 360° showing OLED + Pro triple-camera
- *   Scene 2: Zubby Teck Ecosystem Duo (Pro Laptop + Flagship Phone orbiting together)
+ * Scene 0: Pure 2025 MacBook Pro — opens smoothly from closed clamshell to 108° and rotates 360°
+ * Scene 1: Pure iPhone 18 / 17 Pro Max (Deep Burgundy / Copper Titanium) — full 360° showcase with wide Pro camera bar
+ * Scene 2: MacBook Pro + Burgundy iPhone Pro Max Duo orbiting side by side
  *
- * Interactive: Drag with mouse or finger to inspect any angle 360°.
- * Theme-Aware: Instantly adapts studio lighting, reflections, and ambiance to Light/Dark mode.
+ * Clean unobstructed framing on both mobile & desktop — floating transparent typography only.
+ * Adapts lighting & studio reflections instantaneously to automatic Light/Dark mode.
  */
 
 window.ZubbyHero3D = (function createHero3DController() {
   const SCENES = [
     {
-      id: 'laptop',
-      label: '01 Pro Laptops',
-      eyebrow: '3D SHOWCASE · LAPTOP SPECIALISTS',
-      title: 'MacBook, Dell XPS & HP Pro.',
-      desc: 'Watch it open. Inspect every millimeter. 100% serial-verified laptops delivered across Nigeria.',
-      priceText: 'From ₦640,000',
-      ctaText: 'Shop Laptops',
+      id: 'macbook',
+      label: 'MacBook Pro 2025',
+      eyebrow: 'NEW ARRIVAL · 2025 SERIES',
+      title: 'MacBook Pro M4.',
+      desc: 'Authentic 2019–2025 MacBooks, Dell XPS & HP Pro. Brand New & UK Used.',
+      ctaText: 'Shop Mac & Laptops',
       ctaRoute: '#/laptops',
       fallbackImage: './assets/macbook-pro.jpg'
     },
     {
-      id: 'phone',
-      label: '02 Flagship Phones',
-      eyebrow: '3D SHOWCASE · TITANIUM FLAGSHIPS',
-      title: 'iPhone 16 Pro & Galaxy Ultra.',
-      desc: 'Factory-unlocked 5G smartphones with authentic IMEI verification and nationwide insured shipping.',
-      priceText: 'From ₦1,350,000',
-      ctaText: 'Shop Phones',
-      ctaRoute: '#/phones',
-      fallbackImage: './assets/iphone-16-pro.jpg'
+      id: 'iphone',
+      label: 'iPhone 18 Pro Max',
+      eyebrow: 'DEEP BURGUNDY · TITANIUM',
+      title: 'iPhone 18 & 17 Pro Max.',
+      desc: 'From iPhone X to 18 Pro Max. Choose 64GB–1TB & Brand New or UK Used.',
+      ctaText: 'Shop iPhones',
+      ctaRoute: '#/iphones',
+      fallbackImage: './assets/iphone-17-orange.jpg'
     },
     {
       id: 'duo',
-      label: '03 Zubby Ecosystem',
-      eyebrow: 'ZUBBY TECK · NIGERIA’S TRUSTED PLUG',
-      title: 'Laptop + Phone Power Bundles.',
-      desc: 'Pair your flagship laptop with a verified phone & 140W GaN power kit. Same-day Lagos dispatch.',
-      priceText: 'Save up to ₦180,000',
-      ctaText: 'View Hot Deals',
-      ctaRoute: '#/deals',
-      fallbackImage: './assets/dell-xps.jpg'
+      label: 'Pro Ecosystem',
+      eyebrow: 'ZUBBY TECK STORE · NIGERIA',
+      title: 'Original Devices. Zero Gamble.',
+      desc: 'Pay on Delivery (Owerri), Store Pickup, or fast nationwide WhatsApp dispatch.',
+      ctaText: 'Explore Shop',
+      ctaRoute: '#/shop',
+      fallbackImage: './assets/iphone-16-pro.jpg'
     }
   ];
 
-  const SCENE_DURATION = 9.5; // seconds per ad chapter
+  const SCENE_DURATION = 9.0;
   let state = {
     mounted: false,
     rafId: null,
@@ -76,7 +72,6 @@ window.ZubbyHero3D = (function createHero3DController() {
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   }
 
-  /** Helper: Create rounded rectangle THREE.Shape */
   function createRoundedRectShape(THREE, width, height, radius) {
     const s = new THREE.Shape();
     const x = -width / 2;
@@ -94,34 +89,30 @@ window.ZubbyHero3D = (function createHero3DController() {
     return s;
   }
 
-  /** Procedural Softbox Studio Environment for lifelike metallic reflections */
   function createStudioEnvironment(THREE, renderer, isDark) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(isDark ? 0x0b0f18 : 0xeef2f7);
+    envScene.background = new THREE.Color(isDark ? 0x090b10 : 0xf4f5f7);
 
-    // Overhead main studio softbox
-    const topLight = new THREE.Mesh(
-      new THREE.PlaneGeometry(18, 12),
-      new THREE.MeshBasicMaterial({ color: isDark ? 0x94b8ff : 0xffffff, side: THREE.DoubleSide })
+    const topSoftbox = new THREE.Mesh(
+      new THREE.PlaneGeometry(20, 14),
+      new THREE.MeshBasicMaterial({ color: isDark ? 0xcbd5e1 : 0xffffff, side: THREE.DoubleSide })
     );
-    topLight.position.set(0, 9, 0);
-    topLight.rotation.x = Math.PI / 2;
-    envScene.add(topLight);
+    topSoftbox.position.set(0, 9, 1);
+    topSoftbox.rotation.x = Math.PI / 2;
+    envScene.add(topSoftbox);
 
-    // Left warm/cool fill strip
     const leftStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 6),
-      new THREE.MeshBasicMaterial({ color: isDark ? 0x38bdf8 : 0xdbeafe, side: THREE.DoubleSide })
+      new THREE.PlaneGeometry(14, 7),
+      new THREE.MeshBasicMaterial({ color: isDark ? 0xfb923c : 0xfff7ed, side: THREE.DoubleSide })
     );
     leftStrip.position.set(-10, 3, 2);
     leftStrip.rotation.y = Math.PI / 2;
     envScene.add(leftStrip);
 
-    // Right bright rim strip
     const rightStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 6),
-      new THREE.MeshBasicMaterial({ color: isDark ? 0xa78bfa : 0xffffff, side: THREE.DoubleSide })
+      new THREE.PlaneGeometry(14, 7),
+      new THREE.MeshBasicMaterial({ color: isDark ? 0x94a3b8 : 0xffffff, side: THREE.DoubleSide })
     );
     rightStrip.position.set(10, 3, -2);
     rightStrip.rotation.y = -Math.PI / 2;
@@ -132,8 +123,8 @@ window.ZubbyHero3D = (function createHero3DController() {
     return envRT.texture;
   }
 
-  /** Dynamic 4K-style Laptop Screen Texture */
-  function createLaptopScreenTexture(THREE) {
+  /** Pure 2025 MacBook Pro Display Wallpaper (NO store branding — authentic clean macOS look) */
+  function createMacBookScreenTexture(THREE) {
     const canvas = document.createElement('canvas');
     canvas.width = 1024;
     canvas.height = 640;
@@ -144,93 +135,66 @@ window.ZubbyHero3D = (function createHero3DController() {
     function draw(time) {
       const w = canvas.width;
       const h = canvas.height;
-      // Rich dark-silver sleek wallpaper
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#070b14');
-      grad.addColorStop(0.5, '#132038');
-      grad.addColorStop(1, '#080c15');
-      ctx.fillStyle = grad;
+
+      // Iconic sleek MacBook Pro Space Black geometric ribbon wallpaper
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#050608');
+      bg.addColorStop(0.5, '#0f131b');
+      bg.addColorStop(1, '#040507');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Animated flowing silk waves
-      for (let i = 0; i < 4; i++) {
+      // Flowing sculpted metallic ribbons (echoing real 2025 MacBook Pro wallpaper)
+      for (let i = 0; i < 5; i++) {
         ctx.beginPath();
-        const yBase = h * (0.28 + i * 0.16);
-        ctx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 24) {
-          const y =
-            yBase +
-            Math.sin(x * 0.006 + time * 0.9 + i * 1.4) * 48 +
-            Math.cos(x * 0.01 - time * 0.6 + i) * 24;
-          ctx.lineTo(x, y);
+        const yCenter = h * (0.24 + i * 0.14);
+        ctx.moveTo(0, yCenter);
+        for (let x = 0; x <= w; x += 20) {
+          const wave =
+            Math.sin(x * 0.0055 + time * 0.65 + i * 1.15) * 62 +
+            Math.cos(x * 0.009 - time * 0.4 + i * 0.8) * 28;
+          ctx.lineTo(x, yCenter + wave);
         }
-        ctx.lineTo(w, h);
-        ctx.closePath();
-        const waveGrad = ctx.createLinearGradient(0, yBase - 60, w, yBase + 90);
+        ctx.lineWidth = 42 - i * 4;
+        const rg = ctx.createLinearGradient(0, yCenter - 80, w, yCenter + 80);
         if (i % 2 === 0) {
-          waveGrad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
-          waveGrad.addColorStop(0.5, 'rgba(148, 163, 184, 0.18)');
-          waveGrad.addColorStop(1, 'rgba(99, 102, 241, 0.22)');
+          rg.addColorStop(0, 'rgba(226, 232, 240, 0.06)');
+          rg.addColorStop(0.35, 'rgba(248, 250, 252, 0.34)');
+          rg.addColorStop(0.68, 'rgba(148, 163, 184, 0.14)');
+          rg.addColorStop(1, 'rgba(255, 90, 31, 0.14)');
         } else {
-          waveGrad.addColorStop(0, 'rgba(226, 232, 240, 0.14)');
-          waveGrad.addColorStop(1, 'rgba(59, 130, 246, 0.18)');
+          rg.addColorStop(0, 'rgba(56, 189, 248, 0.10)');
+          rg.addColorStop(0.5, 'rgba(203, 213, 225, 0.24)');
+          rg.addColorStop(1, 'rgba(30, 41, 59, 0.08)');
         }
-        ctx.fillStyle = waveGrad;
-        ctx.fill();
+        ctx.strokeStyle = rg;
+        ctx.lineCap = 'round';
+        ctx.stroke();
       }
 
-      // Top macOS-style menu bar
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-      ctx.fillRect(0, 0, w, 34);
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 15px Inter, sans-serif';
-      ctx.fillText('ZT  ZUBBY TECK OS', 22, 22);
-      ctx.font = '500 14px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.78)';
-      ctx.fillText('Laptops · Phones · Nationwide Delivery', w - 295, 22);
-
-      // Center frosted glass product showcase card
-      const cw = 540;
-      const ch = 220;
-      const cx = (w - cw) / 2;
-      const cy = (h - ch) / 2 - 12;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.52)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-      ctx.lineWidth = 2;
+      // Authentic Top macOS Menu Bar + Camera Notch
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.fillRect(0, 0, w, 28);
+      ctx.fillStyle = '#000000';
       ctx.beginPath();
-      ctx.roundRect(cx, cy, cw, ch, 26);
+      ctx.roundRect(w / 2 - 68, 0, 136, 30, [0, 0, 10, 10]);
       ctx.fill();
-      ctx.stroke();
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '700 17px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('VERIFIED HARDWARE · NIGERIA', w / 2, cy + 52);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 46px Inter, sans-serif';
-      ctx.fillText('ZUBBY TECK', w / 2, cy + 114);
-
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
-      ctx.font = '500 20px Inter, sans-serif';
-      ctx.fillText('MacBook Pro · Dell XPS · HP Spectre · ThinkPad', w / 2, cy + 162);
-
-      // Glass Dock at bottom
-      const dw = 330;
-      const dh = 46;
+      // Subtle macOS Dock at bottom
+      const dw = 310;
+      const dh = 42;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.beginPath();
-      ctx.roundRect((w - dw) / 2, h - 64, dw, dh, 16);
+      ctx.roundRect((w - dw) / 2, h - 56, dw, dh, 14);
       ctx.fill();
-      const colors = ['#38bdf8', '#10b981', '#818cf8', '#f59e0b', '#f43f5e', '#e2e8f0'];
-      colors.forEach((col, idx) => {
+      const dockColors = ['#3b82f6', '#22c55e', '#f97316', '#a855f7', '#ec4899', '#e2e8f0', '#06b6d4'];
+      dockColors.forEach((col, i) => {
         ctx.fillStyle = col;
         ctx.beginPath();
-        ctx.roundRect((w - dw) / 2 + 22 + idx * 50, h - 55, 30, 28, 8);
+        ctx.roundRect((w - dw) / 2 + 16 + i * 41, h - 48, 26, 26, 7);
         ctx.fill();
       });
 
-      ctx.textAlign = 'left';
       texture.needsUpdate = true;
     }
 
@@ -238,8 +202,8 @@ window.ZubbyHero3D = (function createHero3DController() {
     return { texture, draw };
   }
 
-  /** Dynamic OLED Smartphone Screen Texture */
-  function createPhoneScreenTexture(THREE) {
+  /** Pure Authentic iPhone 18/17 Pro Max OLED Wallpaper (Burgundy / Copper Glow, clean 9:41 lock screen) */
+  function createIPhoneScreenTexture(THREE) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
     canvas.height = 1024;
@@ -250,22 +214,28 @@ window.ZubbyHero3D = (function createHero3DController() {
     function draw(time) {
       const w = canvas.width;
       const h = canvas.height;
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#090d16');
-      grad.addColorStop(0.45, '#1d2b44');
-      grad.addColorStop(1, '#0c101b');
-      ctx.fillStyle = grad;
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#120609');
+      bg.addColorStop(0.5, '#3b0d19');
+      bg.addColorStop(1, '#090406');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Luminous curved Titanium ribbon
-      for (let i = 0; i < 3; i++) {
+      // Liquid copper/burgundy/gold flagship OLED waves
+      for (let i = 0; i < 4; i++) {
         ctx.beginPath();
-        const cx = w * 0.5 + Math.sin(time * 0.8 + i * 2) * 70;
-        const cy = h * (0.48 + i * 0.08);
-        const rad = 190 + i * 55;
-        const rg = ctx.createRadialGradient(cx, cy, 12, cx, cy, rad);
-        rg.addColorStop(0, i === 0 ? 'rgba(186, 230, 253, 0.55)' : 'rgba(129, 140, 248, 0.34)');
-        rg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        const cx = w * 0.5 + Math.sin(time * 0.7 + i * 1.7) * 85;
+        const cy = h * (0.42 + i * 0.11);
+        const rad = 180 + i * 48;
+        const rg = ctx.createRadialGradient(cx, cy, 10, cx, cy, rad);
+        if (i % 2 === 0) {
+          rg.addColorStop(0, 'rgba(255, 115, 55, 0.58)');
+          rg.addColorStop(0.5, 'rgba(159, 18, 57, 0.36)');
+          rg.addColorStop(1, 'rgba(18, 6, 9, 0)');
+        } else {
+          rg.addColorStop(0, 'rgba(251, 191, 146, 0.34)');
+          rg.addColorStop(1, 'rgba(18, 6, 9, 0)');
+        }
         ctx.fillStyle = rg;
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.fill();
@@ -274,44 +244,30 @@ window.ZubbyHero3D = (function createHero3DController() {
       // Dynamic Island
       ctx.fillStyle = '#000000';
       ctx.beginPath();
-      ctx.roundRect(w / 2 - 72, 26, 144, 38, 20);
+      ctx.roundRect(w / 2 - 68, 28, 136, 34, 18);
       ctx.fill();
 
-      // Clock
+      // Clean iOS Lock Screen Time ONLY (Zero promotional text plastered on the phone)
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fillStyle = 'rgba(255, 240, 232, 0.85)';
       ctx.font = '600 22px Inter, sans-serif';
-      ctx.fillText('ZUBBY TECK · 5G', w / 2, 126);
+      ctx.fillText('Wednesday, 16 December', w / 2, 134);
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 108px Inter, sans-serif';
-      ctx.fillText('9:41', w / 2, 234);
+      ctx.fillStyle = 'rgba(255, 250, 245, 0.96)';
+      ctx.font = '800 124px Inter, sans-serif';
+      ctx.fillText('9:41', w / 2, 256);
 
-      // Glass notification badge
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-      ctx.lineWidth = 2;
+      // Flashlight & Camera minimal lock buttons
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
       ctx.beginPath();
-      ctx.roundRect(42, h - 300, w - 84, 150, 28);
+      ctx.arc(92, h - 88, 30, 0, Math.PI * 2);
+      ctx.arc(w - 92, h - 88, 30, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
 
-      ctx.fillStyle = '#34d399';
-      ctx.font = '700 18px Inter, sans-serif';
-      ctx.fillText('100% FACTORY UNLOCKED', w / 2, h - 252);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 28px Inter, sans-serif';
-      ctx.fillText('iPhone 16 Pro Max', w / 2, h - 210);
-
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
-      ctx.font = '600 22px Inter, sans-serif';
-      ctx.fillText('₦1,980,000 · IMEI Verified', w / 2, h - 172);
-
-      // Home bar
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      // Home indicator bar
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
       ctx.beginPath();
-      ctx.roundRect(w / 2 - 84, h - 28, 168, 8, 4);
+      ctx.roundRect(w / 2 - 86, h - 26, 172, 7, 4);
       ctx.fill();
 
       texture.needsUpdate = true;
@@ -321,101 +277,95 @@ window.ZubbyHero3D = (function createHero3DController() {
     return { texture, draw };
   }
 
-  /** Glowing ZT Monogram Emblem Texture for Rear of Laptop Lid */
-  function createLogoDecalTexture(THREE) {
+  /** Clean Glossy Metallic Apple-Style Silhouette Emblem for Rear Lid & Phone Back */
+  function createCleanAppleEmblemTexture(THREE, colorHex) {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
     canvas.height = 256;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, 256, 256);
+    ctx.fillStyle = colorHex;
 
-    ctx.strokeStyle = '#ffffff';
-    ctx.fillStyle = '#ffffff';
-    ctx.lineWidth = 18;
-    ctx.lineJoin = 'miter';
-
-    // Crisp geometric ZT monogram mark
+    // Minimalist geometric bitten-apple emblem silhouette
     ctx.beginPath();
-    ctx.moveTo(54, 62);
-    ctx.lineTo(202, 62);
-    ctx.lineTo(74, 194);
-    ctx.lineTo(202, 194);
-    ctx.stroke();
+    ctx.moveTo(128, 86);
+    ctx.bezierCurveTo(106, 74, 72, 82, 68, 124);
+    ctx.bezierCurveTo(64, 168, 92, 212, 114, 212);
+    ctx.bezierCurveTo(122, 212, 124, 206, 132, 206);
+    ctx.bezierCurveTo(140, 206, 144, 212, 152, 212);
+    ctx.bezierCurveTo(174, 212, 196, 174, 194, 152);
+    ctx.bezierCurveTo(170, 142, 168, 110, 190, 98);
+    ctx.bezierCurveTo(178, 80, 152, 76, 128, 86);
+    ctx.closePath();
+    ctx.fill();
 
-    ctx.fillRect(119, 88, 18, 126);
+    // Leaf
+    ctx.beginPath();
+    ctx.ellipse(144, 58, 18, 9, -Math.PI / 4, 0, Math.PI * 2);
+    ctx.fill();
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   }
 
-  /** Build Ultra-Detailed Articulated 3D Pro Laptop */
-  function buildLaptop3D(THREE, screenTexture, logoTexture) {
-    const laptopRoot = new THREE.Group();
+  /** Build Pure 2025 Apple MacBook Pro 3D Model */
+  function buildMacBook3D(THREE, screenTexture, emblemTexture) {
+    const root = new THREE.Group();
 
-    const aluminumMat = new THREE.MeshStandardMaterial({
-      color: 0xd9dee6,
-      metalness: 0.88,
-      roughness: 0.22
+    const chassisMat = new THREE.MeshStandardMaterial({
+      color: 0xd4d8df, // Anodized Silver / Space Aluminum
+      metalness: 0.9,
+      roughness: 0.2
     });
-
-    const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x151922,
-      metalness: 0.55,
-      roughness: 0.42
+    const darkWellMat = new THREE.MeshStandardMaterial({
+      color: 0x111318,
+      metalness: 0.45,
+      roughness: 0.45
     });
-
     const keyMat = new THREE.MeshStandardMaterial({
-      color: 0x12151d,
+      color: 0x0b0d11,
       metalness: 0.25,
-      roughness: 0.55
+      roughness: 0.52
     });
-
     const trackpadMat = new THREE.MeshStandardMaterial({
-      color: 0xc8cfd9,
-      metalness: 0.75,
-      roughness: 0.16
+      color: 0xc2c8d1,
+      metalness: 0.78,
+      roughness: 0.14
     });
 
     const baseW = 3.15;
     const baseD = 2.15;
-    const baseH = 0.085;
+    const baseH = 0.082;
 
-    // 1. Machined Unibody Base (Extruded Rounded Rect rotated flat)
-    const baseShape = createRoundedRectShape(THREE, baseW, baseD, 0.14);
-    const baseGeo = new THREE.ExtrudeGeometry(baseShape, {
+    const baseGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(THREE, baseW, baseD, 0.14), {
       depth: baseH,
       bevelEnabled: true,
-      bevelThickness: 0.018,
-      bevelSize: 0.018,
+      bevelThickness: 0.016,
+      bevelSize: 0.016,
       bevelSegments: 4
     });
     baseGeo.rotateX(Math.PI / 2);
-    const baseMesh = new THREE.Mesh(baseGeo, aluminumMat);
+    const baseMesh = new THREE.Mesh(baseGeo, chassisMat);
     baseMesh.position.y = baseH;
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
-    laptopRoot.add(baseMesh);
+    root.add(baseMesh);
 
-    // 2. Keyboard Well + Subtle Backlight Glow
-    const kbWell = new THREE.Mesh(
-      new THREE.BoxGeometry(2.68, 0.016, 1.02),
-      darkMetalMat
-    );
+    const kbWell = new THREE.Mesh(new THREE.BoxGeometry(2.68, 0.016, 1.02), darkWellMat);
     kbWell.position.set(0, baseH + 0.012, -0.22);
-    laptopRoot.add(kbWell);
+    root.add(kbWell);
 
     const backlightMat = new THREE.MeshBasicMaterial({
-      color: 0xbae6fd,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.45
+      opacity: 0.35
     });
     const backlightPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 0.94), backlightMat);
     backlightPlane.rotation.x = -Math.PI / 2;
     backlightPlane.position.set(0, baseH + 0.021, -0.22);
-    laptopRoot.add(backlightPlane);
+    root.add(backlightPlane);
 
-    // Chiclet Keys Grid (InstancedMesh for buttery 60fps performance)
     const rows = 5;
     const cols = 13;
     const keyGeo = new THREE.BoxGeometry(0.165, 0.022, 0.145);
@@ -424,277 +374,251 @@ window.ZubbyHero3D = (function createHero3DController() {
     let idx = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const kx = -1.16 + c * 0.193;
-        const kz = -0.60 + r * 0.188;
-        dummy.position.set(kx, baseH + 0.026, kz);
-        dummy.scale.set(1, 1, 1);
-        if (r === 4 && c >= 4 && c <= 8) {
-          // Spacebar center cluster
-          dummy.scale.set(1.12, 1, 1);
-        }
+        dummy.position.set(-1.16 + c * 0.193, baseH + 0.026, -0.60 + r * 0.188);
+        dummy.scale.set(r === 4 && c >= 4 && c <= 8 ? 1.12 : 1, 1, 1);
         dummy.updateMatrix();
         keyInst.setMatrixAt(idx++, dummy.matrix);
       }
     }
-    laptopRoot.add(keyInst);
+    root.add(keyInst);
 
-    // 3. Glass Force Touch Trackpad
-    const trackpad = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.008, 0.68), trackpadMat);
+    const trackpad = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.008, 0.7), trackpadMat);
     trackpad.position.set(0, baseH + 0.016, 0.64);
-    laptopRoot.add(trackpad);
+    root.add(trackpad);
 
-    // 4. Side Speaker Grilles & USB-C Ports
-    const portGeo = new THREE.BoxGeometry(0.02, 0.026, 0.12);
-    [-0.55, -0.35].forEach((zPos) => {
-      const portL = new THREE.Mesh(portGeo, darkMetalMat);
-      portL.position.set(-baseW / 2 - 0.012, baseH * 0.42, zPos);
-      laptopRoot.add(portL);
+    // Side MagSafe + Thunderbolt Ports
+    const portGeo = new THREE.BoxGeometry(0.02, 0.024, 0.11);
+    [-0.58, -0.38, -0.18].forEach((zPos) => {
+      const pL = new THREE.Mesh(portGeo, darkWellMat);
+      pL.position.set(-baseW / 2 - 0.012, baseH * 0.45, zPos);
+      root.add(pL);
     });
-    const portR = new THREE.Mesh(portGeo, darkMetalMat);
-    portR.position.set(baseW / 2 + 0.012, baseH * 0.42, -0.45);
-    laptopRoot.add(portR);
 
-    // 5. Rear Precision Hinge Cylinder
-    const hingeMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.036, 0.036, 2.24, 18),
-      darkMetalMat
-    );
-    hingeMesh.rotation.z = Math.PI / 2;
-    hingeMesh.position.set(0, baseH + 0.012, -baseD / 2 + 0.05);
-    laptopRoot.add(hingeMesh);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 2.24, 18), darkWellMat);
+    hinge.rotation.z = Math.PI / 2;
+    hinge.position.set(0, baseH + 0.012, -baseD / 2 + 0.05);
+    root.add(hinge);
 
-    // 6. Articulated Screen Lid Pivot Group (Opens from 0° closed -> 108° open!)
+    // Articulated Lid Pivot
     const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, baseH + 0.022, -baseD / 2 + 0.04);
-    laptopRoot.add(lidPivot);
+    lidPivot.position.set(0, baseH + 0.02, -baseD / 2 + 0.04);
+    root.add(lidPivot);
 
-    const lidThick = 0.042;
-    const lidShape = createRoundedRectShape(THREE, baseW, baseD, 0.14);
-    const lidGeo = new THREE.ExtrudeGeometry(lidShape, {
+    const lidThick = 0.038;
+    const lidGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(THREE, baseW, baseD, 0.14), {
       depth: lidThick,
       bevelEnabled: true,
       bevelThickness: 0.012,
       bevelSize: 0.012,
       bevelSegments: 4
     });
-    // Position lid so bottom edge sits cleanly at hinge (y=0) and extends upwards (+Y)
-    const lidShell = new THREE.Mesh(lidGeo, aluminumMat);
+    const lidShell = new THREE.Mesh(lidGeo, chassisMat);
     lidShell.position.set(0, baseD / 2, -lidThick);
     lidShell.castShadow = true;
     lidPivot.add(lidShell);
 
-    // Glossy Black Glass Bezel on front of lid
-    const bezelMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(baseW - 0.06, baseD - 0.06),
-      new THREE.MeshStandardMaterial({ color: 0x05070b, metalness: 0.35, roughness: 0.14 })
+    const bezel = new THREE.Mesh(
+      new THREE.PlaneGeometry(baseW - 0.05, baseD - 0.05),
+      new THREE.MeshStandardMaterial({ color: 0x050608, metalness: 0.35, roughness: 0.12 })
     );
-    bezelMesh.position.set(0, baseD / 2, 0.013);
-    lidPivot.add(bezelMesh);
+    bezel.position.set(0, baseD / 2, 0.013);
+    lidPivot.add(bezel);
 
-    // Illuminated 4K Display Panel
     const screenMat = new THREE.MeshStandardMaterial({
       map: screenTexture,
       emissive: 0xffffff,
       emissiveMap: screenTexture,
-      emissiveIntensity: 0.85,
-      roughness: 0.12,
-      metalness: 0.1
+      emissiveIntensity: 0.92,
+      roughness: 0.08,
+      metalness: 0.08
     });
-    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(baseW - 0.19, baseD - 0.24), screenMat);
-    screenPlane.position.set(0, baseD / 2 + 0.02, 0.016);
+    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(baseW - 0.16, baseD - 0.2), screenMat);
+    screenPlane.position.set(0, baseD / 2 + 0.015, 0.016);
     lidPivot.add(screenPlane);
 
-    // Subtle Glowing ZT Emblem on Back of Aluminum Lid
-    const logoPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.48, 0.48),
-      new THREE.MeshBasicMaterial({
-        map: logoTexture,
-        transparent: true,
-        opacity: 0.78
-      })
+    // Subtle Polished Mirror Emblem on Back of MacBook Lid (NO store text/logo)
+    const emblem = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.42, 0.42),
+      new THREE.MeshBasicMaterial({ map: emblemTexture, transparent: true, opacity: 0.65 })
     );
-    logoPlane.rotation.y = Math.PI;
-    logoPlane.position.set(0, baseD / 2, -lidThick - 0.015);
-    lidPivot.add(logoPlane);
+    emblem.rotation.y = Math.PI;
+    emblem.position.set(0, baseD / 2, -lidThick - 0.014);
+    lidPivot.add(emblem);
 
-    return { root: laptopRoot, lidPivot, screenMat, backlightMat };
+    return { root, lidPivot, screenMat, backlightMat };
   }
 
-  /** Build Ultra-Detailed 3D Titanium Flagship Smartphone */
-  function buildPhone3D(THREE, phoneScreenTexture, logoTexture) {
-    const phoneRoot = new THREE.Group();
+  /** Build Pure iPhone 18 / 17 Pro Max 3D Model (Deep Burgundy-Copper Titanium + Wide Pro Camera Bar) */
+  function buildIPhone3D(THREE, phoneScreenTexture, emblemTexture) {
+    const root = new THREE.Group();
 
-    const titaniumFrameMat = new THREE.MeshStandardMaterial({
-      color: 0xbcb6ad, // Natural Titanium
-      metalness: 0.9,
+    // Rich Deep Burgundy / Copper Titanium Finish
+    const burgundyFrameMat = new THREE.MeshStandardMaterial({
+      color: 0x7c1d30,
+      metalness: 0.88,
       roughness: 0.22
     });
 
-    const frostedBackMat = new THREE.MeshStandardMaterial({
-      color: 0xa6a097,
+    const burgundyBackMat = new THREE.MeshStandardMaterial({
+      color: 0x621426,
       metalness: 0.45,
-      roughness: 0.38
+      roughness: 0.36
+    });
+
+    const plateauMat = new THREE.MeshStandardMaterial({
+      color: 0x751a2e,
+      metalness: 0.75,
+      roughness: 0.22
     });
 
     const lensRingMat = new THREE.MeshStandardMaterial({
-      color: 0xd6d1c9,
+      color: 0xa63c50,
       metalness: 0.95,
       roughness: 0.12
     });
 
-    const sapphireGlassMat = new THREE.MeshStandardMaterial({
-      color: 0x0b1020,
+    const sapphireMat = new THREE.MeshStandardMaterial({
+      color: 0x090d16,
       metalness: 0.92,
       roughness: 0.05
     });
 
-    const pW = 1.24;
-    const pH = 2.52;
+    const pW = 1.26;
+    const pH = 2.54;
     const pD = 0.13;
 
-    // 1. Precision Rounded Grade-5 Titanium Chassis
-    const bodyShape = createRoundedRectShape(THREE, pW, pH, 0.2);
-    const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+    const bodyGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(THREE, pW, pH, 0.22), {
       depth: pD,
       bevelEnabled: true,
       bevelThickness: 0.02,
       bevelSize: 0.018,
       bevelSegments: 5
     });
-    const bodyMesh = new THREE.Mesh(bodyGeo, titaniumFrameMat);
+    const bodyMesh = new THREE.Mesh(bodyGeo, burgundyFrameMat);
     bodyMesh.position.z = -pD / 2;
     bodyMesh.castShadow = true;
-    phoneRoot.add(bodyMesh);
+    root.add(bodyMesh);
 
-    // 2. Frosted Back Glass Panel
-    const backShape = createRoundedRectShape(THREE, pW - 0.06, pH - 0.06, 0.18);
-    const backGlass = new THREE.Mesh(new THREE.ShapeGeometry(backShape), frostedBackMat);
+    // Matte Frosted Back Panel
+    const backGlass = new THREE.Mesh(
+      new THREE.ShapeGeometry(createRoundedRectShape(THREE, pW - 0.06, pH - 0.06, 0.19)),
+      burgundyBackMat
+    );
     backGlass.rotation.y = Math.PI;
     backGlass.position.z = -pD / 2 - 0.022;
-    phoneRoot.add(backGlass);
+    root.add(backGlass);
 
-    // Subtle ZT emblem on rear glass
-    const rearLogo = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.28, 0.28),
-      new THREE.MeshBasicMaterial({ map: logoTexture, transparent: true, opacity: 0.35 })
+    // Subtle Center Rear Emblem
+    const rearEmblem = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.32, 0.32),
+      new THREE.MeshBasicMaterial({ map: emblemTexture, transparent: true, opacity: 0.35 })
     );
-    rearLogo.rotation.y = Math.PI;
-    rearLogo.position.set(0, 0.05, -pD / 2 - 0.025);
-    phoneRoot.add(rearLogo);
+    rearEmblem.rotation.y = Math.PI;
+    rearEmblem.position.set(0, -0.05, -pD / 2 - 0.025);
+    root.add(rearEmblem);
 
-    // 3. Raised Pro Triple-Camera Plateau
-    const camPlateShape = createRoundedRectShape(THREE, 0.56, 0.58, 0.11);
-    const camPlateGeo = new THREE.ExtrudeGeometry(camPlateShape, {
-      depth: 0.04,
+    // Wide iPhone 17/18 Pro Max Full-Width Camera Plateau Bar!
+    const camBarGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(THREE, pW - 0.16, 0.62, 0.14), {
+      depth: 0.045,
       bevelEnabled: true,
       bevelThickness: 0.012,
       bevelSize: 0.012,
-      bevelSegments: 3
+      bevelSegments: 4
     });
-    const camPlate = new THREE.Mesh(camPlateGeo, frostedBackMat);
-    camPlate.position.set(0.24, 0.82, -pD / 2 - 0.06);
-    phoneRoot.add(camPlate);
+    const camBar = new THREE.Mesh(camBarGeo, plateauMat);
+    camBar.position.set(0, 0.84, -pD / 2 - 0.062);
+    root.add(camBar);
 
-    // Three Pro Sapphire Lenses + Metallic Bezel Rings
-    const lensCoords = [
-      [0.37, 0.96],
-      [0.37, 0.68],
-      [0.12, 0.82]
+    // Triple Pro Lenses on Left of Plateau + LiDAR & Flash on Right (Authentic 17/18 Pro Max layout!)
+    const lenses = [
+      [0.34, 0.99],
+      [0.34, 0.69],
+      [0.08, 0.84]
     ];
-    lensCoords.forEach(([lx, ly]) => {
-      const barrel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11, 0.115, 0.06, 28),
-        lensRingMat
-      );
+    lenses.forEach(([lx, ly]) => {
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.12, 0.062, 28), lensRingMat);
       barrel.rotation.x = Math.PI / 2;
-      barrel.position.set(lx, ly, -pD / 2 - 0.08);
-      phoneRoot.add(barrel);
+      barrel.position.set(lx, ly, -pD / 2 - 0.084);
+      root.add(barrel);
 
-      const glass = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.086, 0.086, 0.065, 24),
-        sapphireGlassMat
-      );
+      const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.066, 24), sapphireMat);
       glass.rotation.x = Math.PI / 2;
-      glass.position.set(lx, ly, -pD / 2 - 0.083);
-      phoneRoot.add(glass);
+      glass.position.set(lx, ly, -pD / 2 - 0.087);
+      root.add(glass);
 
-      // Inner optical blue/purple glint
-      const optic = new THREE.Mesh(
+      const glint = new THREE.Mesh(
         new THREE.CircleGeometry(0.036, 18),
-        new THREE.MeshBasicMaterial({ color: 0x3b82f6 })
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
       );
-      optic.rotation.y = Math.PI;
-      optic.position.set(lx, ly, -pD / 2 - 0.117);
-      phoneRoot.add(optic);
+      glint.rotation.y = Math.PI;
+      glint.position.set(lx, ly, -pD / 2 - 0.121);
+      root.add(glint);
     });
 
-    // LED Flash + LiDAR Sensor
+    // Flash & LiDAR positioned cleanly on opposite side of wide camera plateau
     const flash = new THREE.Mesh(
-      new THREE.CircleGeometry(0.038, 16),
+      new THREE.CircleGeometry(0.042, 18),
       new THREE.MeshBasicMaterial({ color: 0xfef3c7 })
     );
     flash.rotation.y = Math.PI;
-    flash.position.set(0.12, 0.98, -pD / 2 - 0.074);
-    phoneRoot.add(flash);
+    flash.position.set(-0.34, 0.98, -pD / 2 - 0.076);
+    root.add(flash);
 
     const lidar = new THREE.Mesh(
-      new THREE.CircleGeometry(0.038, 16),
-      new THREE.MeshBasicMaterial({ color: 0x111827 })
+      new THREE.CircleGeometry(0.044, 18),
+      new THREE.MeshBasicMaterial({ color: 0x090b10 })
     );
     lidar.rotation.y = Math.PI;
-    lidar.position.set(0.12, 0.66, -pD / 2 - 0.074);
-    phoneRoot.add(lidar);
+    lidar.position.set(-0.34, 0.70, -pD / 2 - 0.076);
+    root.add(lidar);
 
-    // 4. Front Glossy Black Bezel + Glowing OLED Display
+    // Front OLED Display
     const frontBezel = new THREE.Mesh(
-      new THREE.ShapeGeometry(createRoundedRectShape(THREE, pW - 0.04, pH - 0.04, 0.18)),
-      new THREE.MeshStandardMaterial({ color: 0x04060a, roughness: 0.1, metalness: 0.3 })
+      new THREE.ShapeGeometry(createRoundedRectShape(THREE, pW - 0.04, pH - 0.04, 0.19)),
+      new THREE.MeshStandardMaterial({ color: 0x040507, roughness: 0.1, metalness: 0.3 })
     );
     frontBezel.position.z = pD / 2 + 0.022;
-    phoneRoot.add(frontBezel);
+    root.add(frontBezel);
 
-    const phoneScreenMat = new THREE.MeshStandardMaterial({
+    const screenMat = new THREE.MeshStandardMaterial({
       map: phoneScreenTexture,
       emissive: 0xffffff,
       emissiveMap: phoneScreenTexture,
-      emissiveIntensity: 0.9,
+      emissiveIntensity: 0.92,
       roughness: 0.08,
       metalness: 0.1
     });
-    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(pW - 0.11, pH - 0.12), phoneScreenMat);
+    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(pW - 0.1, pH - 0.12), screenMat);
     screenPlane.position.z = pD / 2 + 0.026;
-    phoneRoot.add(screenPlane);
+    root.add(screenPlane);
 
-    // 5. Metallic Side Buttons (Power, Volume, Action)
-    const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.32, 0.04), titaniumFrameMat);
+    // Side Metallic Buttons
+    const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.32, 0.04), burgundyFrameMat);
     powerBtn.position.set(pW / 2 + 0.022, 0.24, 0);
-    phoneRoot.add(powerBtn);
+    root.add(powerBtn);
 
-    [0.45, 0.15, -0.1].forEach((yPos, i) => {
+    [0.46, 0.15, -0.1].forEach((yPos, i) => {
       const btn = new THREE.Mesh(
         new THREE.BoxGeometry(0.025, i === 0 ? 0.14 : 0.22, 0.04),
-        titaniumFrameMat
+        burgundyFrameMat
       );
       btn.position.set(-pW / 2 - 0.022, yPos, 0);
-      phoneRoot.add(btn);
+      root.add(btn);
     });
 
-    return { root: phoneRoot, screenMat: phoneScreenMat };
+    return { root, screenMat };
   }
 
-  /** Update floating HUD caption & scene pills */
   function updateHeroHUD(index) {
     const info = SCENES[index];
     const eyebrowEl = document.getElementById('hero-ad-eyebrow');
     const titleEl = document.getElementById('hero-ad-title');
     const descEl = document.getElementById('hero-ad-desc');
-    const priceEl = document.getElementById('hero-price-chip');
     const ctaEl = document.getElementById('hero-cta-btn');
 
     if (eyebrowEl) eyebrowEl.textContent = info.eyebrow;
     if (titleEl) titleEl.textContent = info.title;
     if (descEl) descEl.textContent = info.desc;
-    if (priceEl) priceEl.textContent = info.priceText;
     if (ctaEl) {
       ctaEl.textContent = info.ctaText;
       ctaEl.setAttribute('href', info.ctaRoute);
@@ -704,7 +628,6 @@ window.ZubbyHero3D = (function createHero3DController() {
       btn.classList.toggle('active', idx === index);
     });
 
-    // Update fallback image if fallback mode is active
     const fallbackImg = document.getElementById('hero-fallback-img');
     if (fallbackImg) {
       fallbackImg.src = info.fallbackImage;
@@ -712,11 +635,10 @@ window.ZubbyHero3D = (function createHero3DController() {
     }
   }
 
-  /** Render graceful interactive CSS-3D fallback if Three.js CDN/WebGL unavailable */
   function mountFallback(container) {
     container.innerHTML = `
       <div class="hero-fallback-stage">
-        <img id="hero-fallback-img" class="hero-fallback-device" src="${SCENES[0].fallbackImage}" alt="Zubby Teck 3D Showcase" />
+        <img id="hero-fallback-img" class="hero-fallback-device" src="${SCENES[0].fallbackImage}" alt="MacBook Pro 2025 Showcase" />
       </div>
     `;
     updateHeroHUD(0);
@@ -751,7 +673,6 @@ window.ZubbyHero3D = (function createHero3DController() {
     const THREE = window.THREE;
     if (!THREE) {
       mountFallback(containerEl);
-      // Automatically upgrade to full WebGL 3D the moment Three.js module loads
       const upgradeHandler = () => {
         window.removeEventListener('zubby:threeready', upgradeHandler);
         if (state.mounted && document.body.contains(containerEl)) {
@@ -765,11 +686,7 @@ window.ZubbyHero3D = (function createHero3DController() {
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (_) {
       mountFallback(containerEl);
       return;
@@ -777,11 +694,11 @@ window.ZubbyHero3D = (function createHero3DController() {
 
     containerEl.innerHTML = '';
     const width = containerEl.clientWidth || window.innerWidth;
-    const height = containerEl.clientHeight || 540;
+    const height = containerEl.clientHeight || 560;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = state.isDark ? 1.15 : 1.05;
+    renderer.toneMappingExposure = state.isDark ? 1.18 : 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     containerEl.appendChild(renderer.domElement);
@@ -791,125 +708,86 @@ window.ZubbyHero3D = (function createHero3DController() {
     let currentEnv = createStudioEnvironment(THREE, renderer, state.isDark);
     scene.environment = currentEnv;
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 60);
     function updateCameraResponsive(w) {
-      if (w < 600) {
-        camera.position.set(0, 1.2, 8.2);
-        camera.lookAt(0, -0.52, 0);
-      } else if (w < 960) {
-        camera.position.set(0, 1.15, 7.0);
-        camera.lookAt(0, -0.35, 0);
+      if (w < 640) {
+        // Mobile portrait: lift model cleanly into upper 60% of hero — ZERO overlap with floating bottom text!
+        camera.position.set(0, 1.05, 8.9);
+        camera.lookAt(0, -0.78, 0);
+      } else if (w < 1000) {
+        camera.position.set(0, 1.05, 7.2);
+        camera.lookAt(0, -0.45, 0);
       } else {
-        camera.position.set(0, 1.12, 5.85);
-        camera.lookAt(-0.35, -0.08, 0);
+        // Desktop widescreen: frame hero model cleanly centered-right, floating text unobstructed at bottom-left!
+        camera.position.set(0, 1.08, 5.95);
+        camera.lookAt(-0.42, -0.14, 0);
       }
     }
     updateCameraResponsive(width);
 
-    // Studio Lighting Rig
-    const ambientLight = new THREE.AmbientLight(0xffffff, state.isDark ? 0.45 : 0.75);
+    const ambientLight = new THREE.AmbientLight(0xffffff, state.isDark ? 0.52 : 0.82);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, state.isDark ? 1.8 : 2.1);
+    const keyLight = new THREE.DirectionalLight(0xffffff, state.isDark ? 1.9 : 2.2);
     keyLight.position.set(4.5, 7.5, 5.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 20;
-    keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const rimLightCool = new THREE.PointLight(0x38bdf8, state.isDark ? 4.2 : 1.1, 16);
-    rimLightCool.position.set(-4.2, 2.8, -3.2);
-    scene.add(rimLightCool);
+    const rimWarm = new THREE.PointLight(0xff6b35, state.isDark ? 4.2 : 1.1, 16);
+    rimWarm.position.set(-4.2, 2.8, -3.2);
+    scene.add(rimWarm);
 
-    const rimLightViolet = new THREE.PointLight(0x818cf8, state.isDark ? 3.5 : 0.7, 16);
-    rimLightViolet.position.set(4.5, 2.2, -3.0);
-    scene.add(rimLightViolet);
+    const rimCool = new THREE.PointLight(0x94a3b8, state.isDark ? 3.2 : 0.9, 16);
+    rimCool.position.set(4.5, 2.2, -3.0);
+    scene.add(rimCool);
 
-    // Subtle Shadow Catcher Floor & Halo Ring
     const floorShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 18),
-      new THREE.ShadowMaterial({ opacity: state.isDark ? 0.45 : 0.16 })
+      new THREE.ShadowMaterial({ opacity: state.isDark ? 0.45 : 0.14 })
     );
     floorShadow.rotation.x = -Math.PI / 2;
     floorShadow.position.y = -0.82;
     floorShadow.receiveShadow = true;
     scene.add(floorShadow);
 
-    const stageRingMat = new THREE.MeshBasicMaterial({
-      color: state.isDark ? 0x38bdf8 : 0x94a3b8,
-      transparent: true,
-      opacity: state.isDark ? 0.24 : 0.22,
-      side: THREE.DoubleSide
-    });
-    const stageRing = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.135, 72), stageRingMat);
-    stageRing.rotation.x = -Math.PI / 2;
-    stageRing.position.y = -0.81;
-    scene.add(stageRing);
+    const macScreen = createMacBookScreenTexture(THREE);
+    const phoneScreen = createIPhoneScreenTexture(THREE);
+    const darkEmblem = createCleanAppleEmblemTexture(THREE, '#1e293b');
+    const lightEmblem = createCleanAppleEmblemTexture(THREE, '#f8fafc');
 
-    // Ambient Floating Tech Particles across Full Width
-    const pCount = 85;
-    const pPositions = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount; i++) {
-      pPositions[i * 3] = (Math.random() - 0.5) * 14;
-      pPositions[i * 3 + 1] = (Math.random() - 0.35) * 5.2;
-      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.2;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: state.isDark ? 0x7dd3fc : 0x64748b,
-      size: 0.045,
-      transparent: true,
-      opacity: state.isDark ? 0.55 : 0.28
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    // Build 3D Models
-    const laptopScreen = createLaptopScreenTexture(THREE);
-    const phoneScreen = createPhoneScreenTexture(THREE);
-    const logoTex = createLogoDecalTexture(THREE);
-
-    const laptop = buildLaptop3D(THREE, laptopScreen.texture, logoTex);
-    const phone = buildPhone3D(THREE, phoneScreen.texture, logoTex);
+    const macbook = buildMacBook3D(THREE, macScreen.texture, darkEmblem);
+    const iphone = buildIPhone3D(THREE, phoneScreen.texture, lightEmblem);
 
     const stageGroup = new THREE.Group();
-    stageGroup.position.y = 0.06;
+    stageGroup.position.y = 0.08;
     scene.add(stageGroup);
-    stageGroup.add(laptop.root);
-    stageGroup.add(phone.root);
+    stageGroup.add(macbook.root);
+    stageGroup.add(iphone.root);
 
-    // Apply Theme Updates Live when Auto-Theme Flips!
     function onThemeChange(ev) {
       const dark = ev.detail.theme === 'dark';
       state.isDark = dark;
       if (currentEnv) currentEnv.dispose();
       currentEnv = createStudioEnvironment(THREE, renderer, dark);
       scene.environment = currentEnv;
-      renderer.toneMappingExposure = dark ? 1.18 : 1.05;
-      ambientLight.intensity = dark ? 0.45 : 0.78;
-      keyLight.intensity = dark ? 1.8 : 2.15;
-      rimLightCool.intensity = dark ? 4.4 : 1.0;
-      rimLightViolet.intensity = dark ? 3.6 : 0.65;
-      floorShadow.material.opacity = dark ? 0.48 : 0.15;
-      stageRingMat.color.setHex(dark ? 0x38bdf8 : 0x94a3b8);
-      stageRingMat.opacity = dark ? 0.26 : 0.2;
-      particleMat.color.setHex(dark ? 0x7dd3fc : 0x64748b);
-      particleMat.opacity = dark ? 0.55 : 0.28;
+      renderer.toneMappingExposure = dark ? 1.2 : 1.06;
+      ambientLight.intensity = dark ? 0.52 : 0.82;
+      keyLight.intensity = dark ? 1.9 : 2.2;
+      rimWarm.intensity = dark ? 4.4 : 1.1;
+      rimCool.intensity = dark ? 3.2 : 0.9;
+      floorShadow.material.opacity = dark ? 0.46 : 0.14;
     }
     window.addEventListener('zubby:themechange', onThemeChange);
     state._themeHandler = onThemeChange;
 
-    // Interactive Drag-to-Orbit (Mouse & Touch)
+    // Interactive Drag-to-Orbit
     function onPointerDown(e) {
       state.isDragging = true;
       state.lastPointerX = e.clientX;
       state.lastPointerY = e.clientY;
       state.lastInteractionTime = performance.now();
     }
-
     function onPointerMove(e) {
       if (!state.isDragging) return;
       const dx = e.clientX - state.lastPointerX;
@@ -920,7 +798,6 @@ window.ZubbyHero3D = (function createHero3DController() {
       state.targetPitchOffset = Math.max(-0.35, Math.min(0.42, state.targetPitchOffset + dy * 0.005));
       state.lastInteractionTime = performance.now();
     }
-
     function onPointerUp() {
       state.isDragging = false;
     }
@@ -934,7 +811,6 @@ window.ZubbyHero3D = (function createHero3DController() {
       window.removeEventListener('pointerup', onPointerUp);
     };
 
-    // Responsive ResizeObserver
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = entry.contentRect.width;
@@ -952,7 +828,6 @@ window.ZubbyHero3D = (function createHero3DController() {
 
     updateHeroHUD(0);
 
-    // Master Animation Loop
     let lastNow = performance.now();
     let elapsedTotal = 0;
     let frameCounter = 0;
@@ -964,7 +839,6 @@ window.ZubbyHero3D = (function createHero3DController() {
       elapsedTotal += dt;
       frameCounter++;
 
-      // Advance ad chapter timeline automatically (pause auto-advance while actively dragging)
       if (!state.isDragging) {
         state.sceneTime += dt;
         if (state.sceneTime >= SCENE_DURATION) {
@@ -974,7 +848,6 @@ window.ZubbyHero3D = (function createHero3DController() {
         }
       }
 
-      // Gently relax user orbit offset back toward zero 4s after releasing drag
       if (!state.isDragging && now - state.lastInteractionTime > 4000) {
         state.targetYawOffset *= 0.96;
         state.targetPitchOffset *= 0.96;
@@ -982,104 +855,81 @@ window.ZubbyHero3D = (function createHero3DController() {
       state.userYawOffset += (state.targetYawOffset - state.userYawOffset) * 0.1;
       state.userPitchOffset += (state.targetPitchOffset - state.userPitchOffset) * 0.1;
 
-      // Update animated screen CanvasTextures every 3 frames (~20fps video texture, silky smooth & lightweight)
       if (frameCounter % 3 === 0) {
-        laptopScreen.draw(elapsedTotal);
+        macScreen.draw(elapsedTotal);
         phoneScreen.draw(elapsedTotal);
       }
 
       const t = state.sceneTime;
-      const progress = Math.min(1, t / SCENE_DURATION);
       const fill = document.getElementById('hero-progress-fill');
-      if (fill) fill.style.width = `${progress * 100}%`;
+      if (fill) fill.style.width = `${Math.min(1, t / SCENE_DURATION) * 100}%`;
 
-      // Subtle ambient particle drift
-      particles.rotation.y = elapsedTotal * 0.04;
-      stageRing.rotation.z = elapsedTotal * 0.12;
+      let macScale = 0.001;
+      let macX = 0;
+      let macY = -0.18;
+      let macRotY = 0;
+      let macLid = Math.PI * 0.49;
 
-      // Smoothly interpolate Laptop & Phone poses based on active 3D Ad Chapter
-      let lapScaleT = 0;
-      let lapPosX = 0;
-      let lapPosY = -0.15;
-      let lapRotY = 0;
-      let lapLidAngle = Math.PI / 2; // closed = Math.PI/2 (lies flat over keyboard)
-
-      let phScaleT = 0;
-      let phPosX = 0;
-      let phPosY = 0.45;
+      let phScale = 0.001;
+      let phX = 0;
+      let phY = 0.5;
       let phRotY = 0;
       let phRotZ = 0;
 
       if (state.sceneIndex === 0) {
-        // CHAPTER 0: PRO LAPTOP OPENS UP & TURNS 360° TO SHOWCASE EVERY ANGLE
-        const enter = easeOutCubic(t / 1.1);
-        const exit = t > SCENE_DURATION - 0.8 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.8)) / 0.8) : 1;
-        lapScaleT = 1.05 * enter * exit;
-        lapPosX = 0;
-        lapPosY = -0.2 + Math.sin(elapsedTotal * 1.6) * 0.06;
-
-        // Lid opens from closed (+90deg forward over keyboard) -> -0.32 rad (~108deg open!)
-        const openProgress = easeInOutCubic((t - 0.45) / 1.85);
-        lapLidAngle = (Math.PI * 0.49) * (1 - openProgress) + (-0.32) * openProgress;
-
-        // Smooth full 360° turntable orbit after opening
-        const spinT = Math.max(0, t - 1.2) / (SCENE_DURATION - 1.6);
-        lapRotY = -0.45 + easeInOutCubic(Math.min(1, spinT)) * (Math.PI * 2.15);
-
-        // Screen illuminates as lid opens
-        laptop.screenMat.emissiveIntensity = 0.15 + openProgress * 0.85;
-        laptop.backlightMat.opacity = 0.1 + openProgress * 0.42;
-
-        // Phone tucked away cleanly
-        phScaleT = 0.001;
-      } else if (state.sceneIndex === 1) {
-        // CHAPTER 1: FLAGSHIP TITANIUM SMARTPHONE ENTERS & SPINS 360° SHOWING FRONT OLED & TRIPLE CAMERAS
+        // Pure 2025 MacBook Pro opens up & rotates 360°
         const enter = easeOutCubic(t / 1.0);
-        const exit = t > SCENE_DURATION - 0.8 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.8)) / 0.8) : 1;
-        phScaleT = 1.08 * enter * exit;
-        phPosX = 0;
-        phPosY = 0.56 + Math.sin(elapsedTotal * 1.9) * 0.07;
-        // Full 360° cinematic showcase spin showing OLED display -> titanium edge -> Pro triple camera -> front
-        phRotY = -0.35 + (t / SCENE_DURATION) * (Math.PI * 2.25);
-        phRotZ = Math.sin(elapsedTotal * 1.2) * 0.08;
-
-        lapScaleT = 0.001;
+        const exit = t > SCENE_DURATION - 0.75 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.75)) / 0.75) : 1;
+        macScale = 1.02 * enter * exit;
+        macY = -0.18 + Math.sin(elapsedTotal * 1.5) * 0.05;
+        const openP = easeInOutCubic((t - 0.4) / 1.75);
+        macLid = Math.PI * 0.49 * (1 - openP) + -0.3 * openP;
+        const spinT = Math.max(0, t - 1.0) / (SCENE_DURATION - 1.4);
+        macRotY = -0.4 + easeInOutCubic(Math.min(1, spinT)) * (Math.PI * 2.15);
+        macbook.screenMat.emissiveIntensity = 0.12 + openP * 0.88;
+        macbook.backlightMat.opacity = 0.08 + openP * 0.35;
+      } else if (state.sceneIndex === 1) {
+        // Pure Deep Burgundy iPhone 18/17 Pro Max full 360° showcase
+        const enter = easeOutCubic(t / 0.95);
+        const exit = t > SCENE_DURATION - 0.75 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.75)) / 0.75) : 1;
+        phScale = 1.06 * enter * exit;
+        phY = 0.56 + Math.sin(elapsedTotal * 1.8) * 0.06;
+        phRotY = Math.PI - 0.45 + (t / SCENE_DURATION) * (Math.PI * 2.25); // starts showcasing iconic burgundy camera plateau first!
+        phRotZ = Math.sin(elapsedTotal * 1.1) * 0.06;
       } else {
-        // CHAPTER 2: COMPLETE ZUBBY ECOSYSTEM (OPEN LAPTOP + FLOATING FLAGSHIP PHONE SIDE BY SIDE)
-        const enter = easeOutCubic(t / 1.1);
-        const exit = t > SCENE_DURATION - 0.8 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.8)) / 0.8) : 1;
-        const envFactor = enter * exit;
+        // Ecosystem Duo
+        const enter = easeOutCubic(t / 1.0);
+        const exit = t > SCENE_DURATION - 0.75 ? 1 - easeInOutCubic((t - (SCENE_DURATION - 0.75)) / 0.75) : 1;
+        const f = enter * exit;
+        macScale = 0.84 * f;
+        macX = -0.78;
+        macY = -0.16 + Math.sin(elapsedTotal * 1.5) * 0.04;
+        macLid = -0.28;
+        macRotY = 0.34 + Math.sin(elapsedTotal * 0.65) * 0.35;
+        macbook.screenMat.emissiveIntensity = 0.92;
 
-        lapScaleT = 0.88 * envFactor;
-        lapPosX = -0.78;
-        lapPosY = -0.18 + Math.sin(elapsedTotal * 1.5) * 0.05;
-        lapLidAngle = -0.28;
-        lapRotY = 0.35 + Math.sin(elapsedTotal * 0.65) * 0.38;
-        laptop.screenMat.emissiveIntensity = 0.92;
-
-        phScaleT = 0.82 * envFactor;
-        phPosX = 1.48;
-        phPosY = 0.55 + Math.cos(elapsedTotal * 1.7) * 0.07;
-        phRotY = -0.42 + (t / SCENE_DURATION) * Math.PI * 2;
-        phRotZ = -0.06;
+        phScale = 0.8 * f;
+        phX = 1.45;
+        phY = 0.52 + Math.cos(elapsedTotal * 1.6) * 0.06;
+        phRotY = -0.4 + (t / SCENE_DURATION) * Math.PI * 2;
+        phRotZ = -0.05;
       }
 
-      // Apply smooth spring interpolation
-      laptop.root.scale.lerp(new THREE.Vector3(lapScaleT, lapScaleT, lapScaleT), 0.14);
-      laptop.root.position.x += (lapPosX - laptop.root.position.x) * 0.12;
-      laptop.root.position.y += (lapPosY - laptop.root.position.y) * 0.12;
-      laptop.root.rotation.y = lapRotY + state.userYawOffset;
-      laptop.root.rotation.x = 0.12 + state.userPitchOffset;
-      laptop.lidPivot.rotation.x += (lapLidAngle - laptop.lidPivot.rotation.x) * 0.14;
-      laptop.root.visible = laptop.root.scale.x > 0.02;
+      macbook.root.scale.lerp(new THREE.Vector3(macScale, macScale, macScale), 0.14);
+      macbook.root.position.x += (macX - macbook.root.position.x) * 0.12;
+      macbook.root.position.y += (macY - macbook.root.position.y) * 0.12;
+      macbook.root.rotation.y = macRotY + state.userYawOffset;
+      macbook.root.rotation.x = 0.12 + state.userPitchOffset;
+      macbook.lidPivot.rotation.x += (macLid - macbook.lidPivot.rotation.x) * 0.14;
+      macbook.root.visible = macbook.root.scale.x > 0.02;
 
-      phone.root.scale.lerp(new THREE.Vector3(phScaleT, phScaleT, phScaleT), 0.14);
-      phone.root.position.x += (phPosX - phone.root.position.x) * 0.12;
-      phone.root.position.y += (phPosY - phone.root.position.y) * 0.12;
-      phone.root.rotation.y = phRotY + state.userYawOffset;
-      phone.root.rotation.x = 0.06 + state.userPitchOffset;
-      phone.root.rotation.z = phRotZ;
-      phone.root.visible = phone.root.scale.x > 0.02;
+      iphone.root.scale.lerp(new THREE.Vector3(phScale, phScale, phScale), 0.14);
+      iphone.root.position.x += (phX - iphone.root.position.x) * 0.12;
+      iphone.root.position.y += (phY - iphone.root.position.y) * 0.12;
+      iphone.root.rotation.y = phRotY + state.userYawOffset;
+      iphone.root.rotation.x = 0.05 + state.userPitchOffset;
+      iphone.root.rotation.z = phRotZ;
+      iphone.root.visible = iphone.root.scale.x > 0.02;
 
       renderer.render(scene, camera);
       state.rafId = requestAnimationFrame(animate);
@@ -1125,10 +975,5 @@ window.ZubbyHero3D = (function createHero3DController() {
     }
   }
 
-  return {
-    SCENES,
-    mount,
-    unmount,
-    setScene
-  };
+  return { SCENES, mount, unmount, setScene };
 })();
