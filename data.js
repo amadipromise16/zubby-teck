@@ -782,7 +782,85 @@ window.ZUBBY_PRODUCTS = [
       'Brushed aluminum frame, IP67 water resistance, and 120Hz Super AMOLED at a friendly price.'
   },
 
-  /* ===================== MAC & LAPTOPS (Apple 2019–2025, HP, Dell, Lenovo) ===================== */
+  /* ===================== MAC & LAPTOPS (Apple 2019–2026, HP, Dell, Lenovo) ===================== */
+  {
+    id: 'macbook-pro-2026-m5',
+    name: 'MacBook Pro 14" M5 (2026)',
+    brand: 'Apple',
+    category: 'laptops',
+    subtitle: '512GB • Space Black',
+    price: 2580000,
+    originalPrice: 2780000,
+    rating: 5.0,
+    reviews: 31,
+    badge: '2026 New',
+    badgeType: 'orange',
+    flagship: false,
+    trending: true,
+    storages: ['512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '512GB': 0, '1TB': 350000 },
+    colors: ['Space Black', 'Silver'],
+    colorImages: {
+      'Space Black': './assets/macbook-spaceblack.jpg',
+      Silver: './assets/macbook-pro.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.82,
+    boxTheme: 'apple-light',
+    image: './assets/macbook-spaceblack.jpg',
+    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
+    specs: {
+      Model: '2026 Latest Edition · Apple M5 Chip',
+      Memory: '16GB / 24GB Unified RAM',
+      Display: '14.2" Liquid Retina XDR 120Hz',
+      Battery: 'Up to 24 Hours Battery Life'
+    },
+    description:
+      'The latest 2026 MacBook Pro built for developers, creators, and heavy pro workflows — available Brand New sealed with retail carton or mint UK Used.'
+  },
+  {
+    id: 'macbook-air-2026-m4',
+    name: 'MacBook Air M4 (2026)',
+    brand: 'Apple',
+    category: 'laptops',
+    subtitle: '256GB • Silver / Starlight',
+    price: 1780000,
+    originalPrice: 1920000,
+    rating: 5.0,
+    reviews: 27,
+    badge: '2026 New',
+    badgeType: 'orange',
+    flagship: false,
+    trending: false,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 240000, '1TB': 480000 },
+    colors: ['Silver', 'Midnight', 'Starlight'],
+    colorImages: {
+      Silver: './assets/macbook-pro.jpg',
+      Midnight: './assets/macbook-spaceblack.jpg',
+      Starlight: './assets/macbook-pro.jpg'
+    },
+    colorFilters: {
+      Starlight: 'sepia(0.26) saturate(1.18) brightness(1.03)'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.8,
+    boxTheme: 'apple-light',
+    image: './assets/macbook-pro.jpg',
+    gallery: ['./assets/macbook-pro.jpg', './assets/macbook-spaceblack.jpg'],
+    specs: {
+      Model: '2026 Edition · Apple M4 Chip',
+      Memory: '16GB Unified RAM',
+      Display: '13.6" Liquid Retina',
+      Battery: 'Up to 18 Hours Silent Power'
+    },
+    description:
+      'Latest 2026 MacBook Air M4 with 16GB standard memory, whisper-quiet design, and effortless all-day battery.'
+  },
   {
     id: 'macbook-pro-2025-m4',
     name: 'MacBook Pro 14" M4 (2025)',
@@ -793,10 +871,10 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 2550000,
     rating: 5.0,
     reviews: 64,
-    badge: 'New',
-    badgeType: 'orange',
+    badge: 'Popular',
+    badgeType: 'dark',
     flagship: false,
-    trending: true,
+    trending: false,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '512GB': 0, '1TB': 320000 },

@@ -273,7 +273,7 @@
     const categoryCards = [
       { title: 'iPhones', sub: 'iPhone X to 18 Pro Max', img: './assets/iphone-18-burgundy.jpg', route: '#/iphones' },
       { title: 'Smartphones', sub: 'Samsung Galaxy S25, S24 & Z Flip', img: './assets/samsung-s25-ultra.jpg', route: '#/smartphones' },
-      { title: 'Mac & Laptops', sub: 'MacBooks 2019–2025, HP & Dell', img: './assets/macbook-spaceblack.jpg', route: '#/laptops' },
+      { title: 'Mac & Laptops', sub: 'MacBooks 2019–2026, HP & Dell', img: './assets/macbook-spaceblack.jpg', route: '#/laptops' },
       { title: 'Audio', sub: 'Oraimo, itel, AirPods & Sony', img: './assets/oraimo-freepods.svg', route: '#/audio' },
       { title: 'Gaming', sub: 'PS5 Slim, PS4 Pro & DualSense', img: './assets/ps5-slim.svg', route: '#/gaming' },
       { title: 'Accessories', sub: 'Anker, Oraimo Power Banks & Chargers', img: './assets/tech-accessories.jpg', route: '#/accessories' }
@@ -281,7 +281,7 @@
 
     const galleryTiles = [
       { img: './assets/iphone-18-burgundy.jpg', id: 'iphone-18-pro-max' },
-      { img: './assets/macbook-spaceblack.jpg', id: 'macbook-pro-2025-m4' },
+      { img: './assets/macbook-spaceblack.jpg', id: 'macbook-pro-2026-m5' },
       { img: './assets/oraimo-freepods.svg', id: 'oraimo-freepods-4' },
       { img: './assets/ps5-slim.svg', id: 'ps5-slim-1tb' },
       { img: './assets/hp-elitebook-silver.jpg', id: 'hp-elitebook-840-g10' }
@@ -1319,7 +1319,7 @@
       root.innerHTML = renderDepartmentPage('laptops', {
         eyebrow: 'MACBOOKS · HP · DELL · LENOVO',
         title: 'Mac & Laptops',
-        desc: 'Featured MacBooks (2020–2025), HP Spectre & EliteBook, Dell XPS & Latitude, and Lenovo ThinkPad. Browse all HP, Dell & Lenovo models in Shop.'
+        desc: 'Featured MacBooks (2020–2026), HP Spectre & EliteBook, Dell XPS & Latitude, and Lenovo ThinkPad. Browse all HP, Dell & Lenovo models in Shop.'
       });
     } else if (route === 'audio') {
       root.innerHTML = renderDepartmentPage('audio', {
@@ -1576,8 +1576,15 @@
   });
   document.getElementById('close-wishlist-btn')?.addEventListener('click', closeAllOverlays);
   document.getElementById('overlay')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
     document.getElementById('mobile-nav')?.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    const nav = document.getElementById('mobile-nav');
+    if (nav && nav.classList.contains('open') && !e.target.closest('#mobile-nav') && !e.target.closest('#mobile-menu-btn')) {
+      nav.classList.remove('open');
+    }
   });
   document.getElementById('open-compare-btn')?.addEventListener('click', openCompareModal);
   document.getElementById('clear-compare-btn')?.addEventListener('click', () => {

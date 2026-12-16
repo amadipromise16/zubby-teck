@@ -268,28 +268,48 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 
+/* Compact Dropdown Mobile Navbar (Floats cleanly under navbar — never covers full viewport!) */
 .mobile-nav {
   display: none;
   position: fixed;
-  inset: var(--nav-height) 0 0 0;
-  z-index: 88;
-  background: var(--bg);
-  padding: 20px 24px 36px;
+  top: calc(var(--nav-height) + 8px);
+  right: 16px;
+  width: min(260px, calc(100vw - 32px));
+  z-index: 95;
+  background: var(--bg-card);
+  padding: 10px;
   flex-direction: column;
-  gap: 8px;
-  overflow-y: auto;
-  border-top: 1px solid var(--border);
+  gap: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
 }
 
 .mobile-nav.open {
   display: flex;
+  animation: navDropIn 0.18s ease-out;
+}
+
+@keyframes navDropIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .mobile-nav .nav-link {
-  padding: 13px 16px;
-  border-radius: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav .nav-link:hover,
+.mobile-nav .nav-link.active {
   background: var(--bg-elevated);
-  font-size: 1rem;
+  color: var(--orange);
+  font-weight: 600;
 }
 
 .mobile-nav .nav-link.active::after {
