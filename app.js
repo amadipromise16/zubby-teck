@@ -1,11 +1,11 @@
 /**
  * ZUBBY TECK — Full E-Commerce Storefront SPA Controller
- * Features:
- * - Home (Pure 3D Hero, Flagship iPhone Line-up, Dark Shop by Category, Trending, @ZUBBYTECK Gallery)
- * - Shop & Category Pages with Left Sidebar Filters (Category, Brand, Price Slider, Storage, Condition)
- * - Dedicated Product Detail Page (#/product/:id) with Live Dynamic Pricing by Storage (64GB–1TB) & Condition (Brand New / UK Used)
- * - Variant-Aware Cart Drawer, Compare Modal, Dedicated Checkout Page (#/checkout) with Pickup at Zubby Teck Store,
- *   Pay on Delivery (Owerri) & Order via WhatsApp ONLY, and About Zubby Teck Page (#/about)
+ *
+ * - Home: Full-width pure 3D Hero (floating transparent copy), Flagship Line-up, Dark Categories, Bestsellers, @ZUBBYTECK Gallery
+ * - Shop (#/shop): Full Left Filter Sidebar (Category, Brand, Price Range, Storage, Condition, Clear Filters) + Search + Sort
+ * - Department Pages (#/iphones, #/smartphones, #/laptops, #/audio, #/gaming, #/accessories): Clean full-width grids (NO left filter sidebar)
+ * - Product Detail Page (#/product/:id): Live Storage (64GB–1TB), Condition (Brand New w/ Retail Carton vs UK Used Device-Only), & Live Color Switching
+ * - Checkout (#/checkout): Pickup at Zubby Teck Store, Pay on Delivery (Owerri), & Order via WhatsApp (09013007188)
  */
 
 (function initZubbyApp() {
@@ -15,27 +15,33 @@
   const FAQS = window.ZUBBY_FAQS || [];
   const formatNaira = window.formatNaira;
   const getVariantPricing = window.getVariantPricing;
+  const getColorVisual = window.getColorVisual;
 
-  const CART_KEY = 'zubby_teck_cart_v2';
-  const WISHLIST_KEY = 'zubby_teck_wishlist_v2';
+  const CART_KEY = 'zubby_teck_cart_v3';
+  const WISHLIST_KEY = 'zubby_teck_wishlist_v3';
 
-  const state = {
-    route: 'home',
-    cart: loadJSON(CART_KEY, []),
-    wishlist: loadJSON(WISHLIST_KEY, []),
-    compareIds: [],
-    // Shop Sidebar Filter State
-    filters: {
+  function defaultFilters() {
+    return {
       query: '',
       categories: [],
       brands: [],
       storages: [],
       conditions: [],
-      maxPrice: 3500000,
+      maxPrice: 3000000,
       sortBy: 'featured'
-    },
+    };
+  }
+
+  const state = {
+    route: 'home',
+    lastRoute: null,
+    deptQuery: '',
+    deptSort: 'featured',
+    cart: loadJSON(CART_KEY, []),
+    wishlist: loadJSON(WISHLIST_KEY, []),
+    compareIds: [],
+    filters: defaultFilters(),
     mobileFilterOpen: false,
-    // Active Product Detail Page Selection
     pdp: {
       productId: null,
       storage: null,
@@ -44,10 +50,9 @@
       qty: 1,
       galleryIdx: 0
     },
-    // Checkout Selection
     checkout: {
-      deliveryMethod: 'standard', // 'standard' | 'pickup'
-      paymentMethod: 'pod_owerri' // 'pod_owerri' | 'whatsapp'
+      deliveryMethod: 'standard',
+      paymentMethod: 'pod_owerri'
     }
   };
 
@@ -66,9 +71,6 @@
     } catch (_) {}
   }
 
-  /* ========================================================================
-     Toast
-     ======================================================================== */
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -81,13 +83,10 @@
 
   window.addEventListener('zubby:themechange', (ev) => {
     if (ev.detail && ev.detail.announce) {
-      showToast(ev.detail.theme === 'dark' ? 'ZUBBY TECK · Dark Mode Active' : 'ZUBBY TECK · Light Mode Active');
+      showToast(ev.detail.theme === 'dark' ? 'ZUBBY TECK · Dark Mode' : 'ZUBBY TECK · Light Mode');
     }
   });
 
-  /* ========================================================================
-     Cart, Wishlist & Compare Operations (Variant-Aware Pricing!)
-     ======================================================================== */
   function getProduct(id) {
     return PRODUCTS.find((p) => p.id === id);
   }
@@ -105,6 +104,7 @@
     const color = opts.color || (p.colors && p.colors[0]) || 'Default';
     const qty = Math.max(1, opts.qty || 1);
     const { price } = getVariantPricing(p, storage, condition);
+    const { img } = getColorVisual(p, color);
     const key = makeVariantKey(p.id, storage, condition, color);
 
     const existing = state.cart.find((c) => c.key === key);
@@ -116,7 +116,7 @@
         key,
         id: p.id,
         name: p.name,
-        image: p.image,
+        image: img,
         storage,
         condition,
         color,
@@ -163,7 +163,7 @@
       if (p) showToast(`Saved ${p.name}`);
     } else {
       state.wishlist.splice(idx, 1);
-      if (p) showToast(`Removed ${p.name} from saved`);
+      if (p) showToast(`Removed ${p.name}`);
     }
     saveJSON(WISHLIST_KEY, state.wishlist);
     updateBadges();
@@ -218,9 +218,6 @@
       : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
   }
 
-  /* ========================================================================
-     Reusable Product Card (Matches Reference Screenshots Exactly)
-     ======================================================================== */
   function renderProductCard(p, opts = {}) {
     const isWished = state.wishlist.includes(p.id);
     const isCompared = state.compareIds.includes(p.id);
@@ -267,27 +264,27 @@
   }
 
   /* ========================================================================
-     1. HOME PAGE (Pure 3D Hero + Flagship iPhones + Dark Categories + Trending + Follow)
+     1. HOME PAGE
      ======================================================================== */
   function renderHomePage() {
     const flagshipIphones = PRODUCTS.filter((p) => p.flagship).slice(0, 3);
     const trendingProducts = PRODUCTS.filter((p) => p.trending).slice(0, 4);
 
     const categoryCards = [
-      { title: 'iPhones', sub: 'iPhone X to 18 Pro Max', img: './assets/iphone-17-orange.jpg', route: '#/iphones' },
-      { title: 'Smartphones', sub: 'Top Android flagships', img: './assets/samsung-s25-ultra.jpg', route: '#/smartphones' },
-      { title: 'Mac & Laptops', sub: 'MacBooks 2019–2025, Dell & HP', img: './assets/macbook-pro.jpg', route: '#/laptops' },
-      { title: 'Audio', sub: 'AirPods & Sony ANC Headphones', img: './assets/audio-bundle.jpg', route: '#/audio' },
-      { title: 'Gaming', sub: 'PS5 DualSense, Headsets & RTX', img: './assets/gaming-controller.jpg', route: '#/gaming' },
-      { title: 'Accessories', sub: '140W GaN Chargers & MagSafe', img: './assets/tech-accessories.jpg', route: '#/accessories' }
+      { title: 'iPhones', sub: 'iPhone X to 18 Pro Max', img: './assets/iphone-18-burgundy.jpg', route: '#/iphones' },
+      { title: 'Smartphones', sub: 'Samsung Galaxy S25, S24 & Z Flip', img: './assets/samsung-s25-ultra.jpg', route: '#/smartphones' },
+      { title: 'Mac & Laptops', sub: 'MacBooks 2019–2025, HP & Dell', img: './assets/macbook-spaceblack.jpg', route: '#/laptops' },
+      { title: 'Audio', sub: 'Oraimo, itel, AirPods & Sony', img: './assets/oraimo-freepods.svg', route: '#/audio' },
+      { title: 'Gaming', sub: 'PS5 Slim, PS4 Pro & DualSense', img: './assets/ps5-slim.svg', route: '#/gaming' },
+      { title: 'Accessories', sub: 'Anker, Oraimo Power Banks & Chargers', img: './assets/tech-accessories.jpg', route: '#/accessories' }
     ];
 
     const galleryTiles = [
-      { img: './assets/iphone-17-orange.jpg', id: 'iphone-17-pro-max' },
-      { img: './assets/macbook-pro.jpg', id: 'macbook-pro-2025-m4' },
-      { img: './assets/audio-bundle.jpg', id: 'airpods-pro-2' },
-      { img: './assets/gaming-controller.jpg', id: 'dualsense-ps5-controller' },
-      { img: './assets/dell-xps.jpg', id: 'dell-xps-15-oled' }
+      { img: './assets/iphone-18-burgundy.jpg', id: 'iphone-18-pro-max' },
+      { img: './assets/macbook-spaceblack.jpg', id: 'macbook-pro-2025-m4' },
+      { img: './assets/oraimo-freepods.svg', id: 'oraimo-freepods-4' },
+      { img: './assets/ps5-slim.svg', id: 'ps5-slim-1tb' },
+      { img: './assets/hp-elitebook-silver.jpg', id: 'hp-elitebook-840-g10' }
     ];
 
     return `
@@ -333,7 +330,7 @@
         </div>
       </section>
 
-      <!-- FLAGSHIP LINE-UP (Screenshot 1) -->
+      <!-- FLAGSHIP IPHONE LINE-UP -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -350,7 +347,7 @@
         </div>
       </section>
 
-      <!-- SHOP BY CATEGORY — DARK CARDS (Screenshot 2) -->
+      <!-- SHOP BY CATEGORY — DARK CARDS -->
       <section class="section" style="padding-top: 12px;">
         <div class="container">
           <div class="section-header">
@@ -379,7 +376,7 @@
         </div>
       </section>
 
-      <!-- TRENDING / MOST BOUGHT THIS MONTH (Screenshot 3) -->
+      <!-- POPULAR AT ZUBBY TECK -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -396,7 +393,7 @@
         </div>
       </section>
 
-      <!-- FOLLOW @ZUBBYTECK GALLERY (Screenshot 4) -->
+      <!-- @ZUBBYTECK GALLERY -->
       <section class="section" style="padding-top: 10px;">
         <div class="container">
           <div class="section-header">
@@ -405,7 +402,7 @@
               <h2 class="section-title">Follow Zubby Teck</h2>
               <p class="section-subtitle">See the latest arrivals, deals and gadget drops.</p>
             </div>
-            <a href="https://wa.me/${STORE.phoneRaw}" target="_blank" rel="noopener" class="underline-link">Follow Us</a>
+            <a href="https://wa.me/${STORE.phoneRaw}" target="_blank" rel="noopener" class="underline-link">Message Us</a>
           </div>
           <div class="follow-grid">
             ${galleryTiles
@@ -420,14 +417,14 @@
         </div>
       </section>
 
-      <!-- VERIFIED BUYER REVIEWS -->
+      <!-- CUSTOMER REVIEWS -->
       <section class="section" style="padding-top: 10px;">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow orange">100% VERIFIED</div>
+              <div class="section-eyebrow orange">VERIFIED BUYERS</div>
               <h2 class="section-title">Trusted Across Nigeria.</h2>
-              <p class="section-subtitle">Pickup at Zubby Teck Store, Pay on Delivery (Owerri), or fast insured nationwide shipping.</p>
+              <p class="section-subtitle">Pay on Delivery (Owerri), Pickup at Zubby Teck Store, and fast nationwide shipping.</p>
             </div>
             <a href="#/about" class="underline-link">About Zubby Teck</a>
           </div>
@@ -451,13 +448,12 @@
   }
 
   /* ========================================================================
-     2. SHOP & CATEGORY PAGES WITH FULL LEFT SIDEBAR FILTERS (Screenshots 5 & 7)
+     2A. SHOP PAGE ONLY — Full Left Sidebar Filters (Category, Brand, Price, Storage, Condition)
      ======================================================================== */
-  function getFilteredProducts(lockedCategory = null) {
+  function getShopFilteredProducts() {
     const f = state.filters;
     let list = PRODUCTS.filter((p) => {
-      if (lockedCategory && p.category !== lockedCategory) return false;
-      if (!lockedCategory && f.categories.length && !f.categories.includes(p.category)) return false;
+      if (f.categories.length && !f.categories.includes(p.category)) return false;
       if (f.brands.length && !f.brands.includes(p.brand)) return false;
       if (f.storages.length && !f.storages.some((st) => (p.storages || []).includes(st))) return false;
       if (f.conditions.length && !f.conditions.some((cd) => (p.conditions || []).includes(cd))) return false;
@@ -467,7 +463,7 @@
 
       if (f.query.trim()) {
         const q = f.query.trim().toLowerCase();
-        const hay = `${p.name} ${p.brand} ${p.subtitle} ${p.category} ${p.description}`.toLowerCase();
+        const hay = `${p.name} ${p.brand} ${p.subtitle} ${p.category} ${p.description} ${(p.storages || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -484,38 +480,25 @@
     return list;
   }
 
-  function renderShopPage(lockedCategory = null, pageHeader = null) {
+  function renderShopPage() {
     const f = state.filters;
-    const filtered = getFilteredProducts(lockedCategory);
-    const totalPool = lockedCategory ? PRODUCTS.filter((p) => p.category === lockedCategory).length : PRODUCTS.length;
+    const filtered = getShopFilteredProducts();
 
     const categoryOpts = [
       { id: 'iphones', label: 'iPhones' },
-      { id: 'smartphones', label: 'Smartphones' },
+      { id: 'smartphones', label: 'Smartphones (Samsung)' },
       { id: 'laptops', label: 'Mac & Laptops' },
       { id: 'audio', label: 'Audio' },
       { id: 'gaming', label: 'Gaming' },
       { id: 'accessories', label: 'Accessories' }
     ];
-    const brandOpts = ['Apple', 'Samsung', 'Dell', 'HP', 'Lenovo', 'Sony', 'ASUS', 'HyperX', 'Anker'];
+    const brandOpts = ['Apple', 'Samsung', 'HP', 'Dell', 'Lenovo', 'Sony', 'Oraimo', 'itel', 'ASUS', 'HyperX', 'Anker'];
     const storageOpts = ['64GB', '128GB', '256GB', '512GB', '1TB'];
     const conditionOpts = ['Brand New', 'UK Used'];
 
     return `
-      <section class="section" style="padding-top: 32px;">
+      <section class="section" style="padding-top: 30px;">
         <div class="container">
-          ${
-            pageHeader
-              ? `
-            <div style="margin-bottom: 24px;">
-              <div class="section-eyebrow orange">${pageHeader.eyebrow}</div>
-              <h1 class="section-title">${pageHeader.title}</h1>
-              <p class="section-subtitle">${pageHeader.desc}</p>
-            </div>`
-              : ''
-          }
-
-          <!-- Top Search + Sort Toolbar (Screenshot 5) -->
           <div class="shop-top-bar">
             <div class="shop-search-box">
               <svg class="search-icon-abs" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -527,7 +510,7 @@
                 id="shop-search-input"
                 class="pill-search-input"
                 value="${f.query.replace(/"/g, '&quot;')}"
-                placeholder="Search for iPhone, AirPods, MacBook, Dell, HP..."
+                placeholder="Search iPhone, Samsung, HP, Dell, MacBook, PS5, Oraimo, itel..."
               />
             </div>
 
@@ -545,33 +528,28 @@
           </div>
 
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
-            Showing <strong>${filtered.length}</strong> of ${totalPool} products
+            Showing <strong>${filtered.length}</strong> of ${PRODUCTS.length} products
           </p>
 
           <div class="shop-layout">
-            <!-- LEFT SIDEBAR FILTERS (Screenshots 5 & 7) -->
+            <!-- LEFT FILTER SIDEBAR (Strictly on Shop Page Only!) -->
             <aside class="filter-sidebar ${state.mobileFilterOpen ? 'mobile-open' : ''}">
               <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 18px;">Filters</h2>
 
-              ${
-                lockedCategory
-                  ? ''
-                  : `
-                <div class="filter-group">
-                  <div class="filter-group-title">Category</div>
-                  <div class="filter-check-list">
-                    ${categoryOpts
-                      .map(
-                        (c) => `
-                      <label class="filter-check">
-                        <input type="checkbox" data-filter="categories" value="${c.id}" ${f.categories.includes(c.id) ? 'checked' : ''} />
-                        <span>${c.label}</span>
-                      </label>`
-                      )
-                      .join('')}
-                  </div>
-                </div>`
-              }
+              <div class="filter-group">
+                <div class="filter-group-title">Category</div>
+                <div class="filter-check-list">
+                  ${categoryOpts
+                    .map(
+                      (c) => `
+                    <label class="filter-check">
+                      <input type="checkbox" data-filter="categories" value="${c.id}" ${f.categories.includes(c.id) ? 'checked' : ''} />
+                      <span>${c.label}</span>
+                    </label>`
+                    )
+                    .join('')}
+                </div>
+              </div>
 
               <div class="filter-group">
                 <div class="filter-group-title">Brand</div>
@@ -594,9 +572,9 @@
                   type="range"
                   id="price-range-slider"
                   class="price-slider"
-                  min="100000"
-                  max="3500000"
-                  step="50000"
+                  min="15000"
+                  max="3000000"
+                  step="15000"
                   value="${f.maxPrice}"
                 />
                 <div style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 600;" id="price-range-label">
@@ -637,7 +615,6 @@
               <button class="btn btn-outline" style="width: 100%;" data-action="clear-filters">Clear Filters</button>
             </aside>
 
-            <!-- PRODUCT GRID -->
             <div>
               ${
                 filtered.length
@@ -646,9 +623,9 @@
                 <div style="text-align: center; padding: 64px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg);">
                   <h3 style="margin-bottom: 8px;">No matching gadgets found</h3>
                   <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 18px;">
-                    Try adjusting your price range, storage, or condition filters.
+                    Try clearing one of your selected filters or adjusting the price range.
                   </p>
-                  <button class="btn btn-primary btn-sm" data-action="clear-filters">Reset Filters</button>
+                  <button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>
                 </div>`
               }
             </div>
@@ -659,12 +636,91 @@
   }
 
   /* ========================================================================
-     3. PRODUCT DETAIL PAGE (Screenshots 8 & 9 — Live Storage/Condition Pricing!)
+     2B. CLEAN FULL-WIDTH DEPARTMENT PAGES (NO Left Filter Sidebar!)
+         iPhones · Smartphones · Mac & Laptops · Audio · Gaming · Accessories
+     ======================================================================== */
+  function renderDepartmentPage(category, header) {
+    let items = PRODUCTS.filter((p) => {
+      if (p.category !== category) return false;
+      // On Mac & Laptops, keep a clean curated showcase while full HP/Dell/Lenovo catalog lives in Shop
+      if (category === 'laptops' && p.shopOnly) return false;
+      return true;
+    });
+
+    if (state.deptQuery.trim()) {
+      const q = state.deptQuery.trim().toLowerCase();
+      items = items.filter((p) =>
+        `${p.name} ${p.brand} ${p.subtitle} ${p.description}`.toLowerCase().includes(q)
+      );
+    }
+
+    if (state.deptSort === 'price-asc') items = [...items].sort((a, b) => a.price - b.price);
+    else if (state.deptSort === 'price-desc') items = [...items].sort((a, b) => b.price - a.price);
+    else if (state.deptSort === 'rating') items = [...items].sort((a, b) => b.rating - a.rating);
+
+    return `
+      <section class="section" style="padding-top: 32px;">
+        <div class="container">
+          <div class="section-header" style="margin-bottom: 22px;">
+            <div>
+              <div class="section-eyebrow orange">${header.eyebrow}</div>
+              <h1 class="section-title">${header.title}</h1>
+              <p class="section-subtitle">${header.desc}</p>
+            </div>
+            ${
+              category === 'laptops'
+                ? `<a href="#/shop" class="btn btn-outline btn-sm" data-action="shop-all-laptops">Filter All HP, Dell &amp; Lenovo in Shop →</a>`
+                : `<a href="#/shop" class="underline-link">Advanced Filters in Shop →</a>`
+            }
+          </div>
+
+          <div class="shop-top-bar">
+            <div class="shop-search-box">
+              <svg class="search-icon-abs" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="dept-search-input"
+                class="pill-search-input"
+                value="${state.deptQuery.replace(/"/g, '&quot;')}"
+                placeholder="Search inside ${header.title}..."
+              />
+            </div>
+
+            <select class="sort-pill-select" id="dept-sort-select" aria-label="Sort products">
+              <option value="featured" ${state.deptSort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+              <option value="price-asc" ${state.deptSort === 'price-asc' ? 'selected' : ''}>Price: Low to High (₦)</option>
+              <option value="price-desc" ${state.deptSort === 'price-desc' ? 'selected' : ''}>Price: High to Low (₦)</option>
+              <option value="rating" ${state.deptSort === 'rating' ? 'selected' : ''}>Top Rated</option>
+            </select>
+          </div>
+
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+            Showing <strong>${items.length}</strong> ${header.title.toLowerCase()}
+          </p>
+
+          ${
+            items.length
+              ? `<div class="product-grid">${items.map((p) => renderProductCard(p)).join('')}</div>`
+              : `
+            <div style="text-align: center; padding: 54px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+              <h3 style="margin-bottom: 8px;">No matches in ${header.title}</h3>
+              <button class="btn btn-primary btn-sm" data-action="clear-dept-search">Show All ${header.title}</button>
+            </div>`
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  /* ========================================================================
+     3. PRODUCT DETAIL PAGE — Live Color Switching + Brand New Carton vs UK Used!
      ======================================================================== */
   function renderProductDetailPage(productId) {
     const p = getProduct(productId) || PRODUCTS[0];
 
-    // Initialize PDP state if switching to a new product
     if (state.pdp.productId !== p.id) {
       state.pdp = {
         productId: p.id,
@@ -676,14 +732,14 @@
       };
     }
 
-    const gallery = p.gallery && p.gallery.length ? p.gallery : [p.image];
-    const currentImg = gallery[state.pdp.galleryIdx % gallery.length];
+    const colorVis = getColorVisual(p, state.pdp.color);
     const { price, originalPrice } = getVariantPricing(p, state.pdp.storage, state.pdp.condition);
+    const showCarton = state.pdp.condition === 'Brand New';
 
     const waText = encodeURIComponent(
-      `Hello ZUBBY TECK! I want to order:\n• Product: ${p.name}\n• Storage: ${state.pdp.storage}\n• Condition: ${state.pdp.condition}\n• Color: ${state.pdp.color}\n• Qty: ${state.pdp.qty}\n• Total: ${formatNaira(
-        price * state.pdp.qty
-      )}`
+      `Hello ZUBBY TECK! I want to order:\n• Product: ${p.name}\n• Storage: ${state.pdp.storage}\n• Condition: ${state.pdp.condition}${
+        showCarton ? ' (Sealed Box)' : ' (Device Only)'
+      }\n• Color: ${state.pdp.color}\n• Qty: ${state.pdp.qty}\n• Total: ${formatNaira(price * state.pdp.qty)}`
     );
 
     const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
@@ -696,22 +752,38 @@
           </div>
 
           <div class="pdp-grid">
-            <!-- Left Interactive Image Gallery -->
+            <!-- Left Dynamic Stage: Updates Color Live + Shows Retail Box Carton ONLY for Brand New! -->
             <div class="pdp-gallery">
-              ${
-                gallery.length > 1
-                  ? `<button class="pdp-arrow prev" data-action="pdp-gallery" data-dir="-1" aria-label="Previous image">‹</button>`
-                  : ''
-              }
-              <img src="${currentImg}" alt="${p.name}" />
-              ${
-                gallery.length > 1
-                  ? `<button class="pdp-arrow next" data-action="pdp-gallery" data-dir="1" aria-label="Next image">›</button>`
-                  : ''
-              }
+              <div class="pdp-stage-wrap ${showCarton ? 'with-box' : ''}">
+                <img
+                  src="${colorVis.img}"
+                  alt="${p.name} in ${state.pdp.color}"
+                  class="pdp-device-img"
+                  style="filter: ${colorVis.filter};"
+                />
+                ${
+                  showCarton
+                    ? `
+                  <div class="retail-carton ${p.boxTheme || 'apple-light'}" aria-label="Brand New Sealed Retail Box">
+                    <span class="carton-seal-tag">SEALED BOX</span>
+                    <div>
+                      <div class="carton-brand">${p.brand}</div>
+                      <div class="carton-model">${p.name}</div>
+                    </div>
+                    <div class="carton-sub">
+                      ${state.pdp.storage !== 'Standard' ? state.pdp.storage + ' · ' : ''}${state.pdp.color}
+                    </div>
+                  </div>`
+                    : ''
+                }
+              </div>
+
+              <div class="pdp-condition-badge ${showCarton ? 'brand-new' : ''}">
+                ${showCarton ? '✓ Brand New · Includes Sealed Retail Carton' : '✓ UK Used · Clean Device Only (No Carton)'}
+              </div>
             </div>
 
-            <!-- Right Configuration & Dynamic Pricing -->
+            <!-- Right Configuration & Dynamic Live Pricing -->
             <div class="pdp-info">
               <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem;">
                 <span style="color: var(--orange);">★★★★★</span>
@@ -721,7 +793,6 @@
               <h1>${p.name}</h1>
               <div class="pdp-stock">✓ In stock — ready to ship or pickup at Zubby Teck Store</div>
 
-              <!-- Dynamic Live Price (Updates immediately when clicking Storage or Condition!) -->
               <div class="pdp-price-wrap">
                 <span class="pdp-price">${formatNaira(price)}</span>
                 ${originalPrice ? `<span class="pdp-old-price">${formatNaira(originalPrice)}</span>` : ''}
@@ -734,7 +805,7 @@
                 p.storages && p.storages[0] !== 'Standard'
                   ? `
                 <div class="variant-block">
-                  <span class="variant-label">Storage</span>
+                  <span class="variant-label">Storage — <strong>${state.pdp.storage}</strong></span>
                   <div class="variant-pills">
                     ${p.storages
                       .map(
@@ -751,9 +822,9 @@
                   : ''
               }
 
-              <!-- Condition Selector (Brand New vs UK Used — Dynamically Adjusts Price!) -->
+              <!-- Condition Selector (Switches Price AND Retail Box Presentation Live!) -->
               <div class="variant-block">
-                <span class="variant-label">Condition</span>
+                <span class="variant-label">Condition — <strong>${state.pdp.condition}</strong></span>
                 <div class="variant-pills">
                   ${p.conditions
                     .map(
@@ -768,12 +839,12 @@
                 </div>
               </div>
 
-              <!-- Color Selector -->
+              <!-- Color Selector (Visually Changes Device Finish Live!) -->
               ${
                 p.colors && p.colors.length
                   ? `
                 <div class="variant-block">
-                  <span class="variant-label">Color</span>
+                  <span class="variant-label">Color — <strong>${state.pdp.color}</strong></span>
                   <div class="variant-pills">
                     ${p.colors
                       .map(
@@ -800,7 +871,6 @@
                 </div>
               </div>
 
-              <!-- Action Buttons (Exact Reference Layout: Add to Cart + Orange Buy Now + Order via WhatsApp) -->
               <div class="pdp-cta-grid">
                 <button class="btn btn-primary" data-action="pdp-add-cart">Add to Cart</button>
                 <button class="btn btn-orange" data-action="pdp-buy-now">Buy Now</button>
@@ -815,7 +885,6 @@
                 Order via WhatsApp
               </a>
 
-              <!-- Specs Table -->
               <div class="specs-card">
                 ${Object.entries(p.specs)
                   .map(([k, v]) => `<div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${v}</span></div>`)
@@ -842,8 +911,7 @@
   }
 
   /* ========================================================================
-     4. CHECKOUT PAGE (Screenshots 10 & 11 — Pickup at Zubby Teck Store +
-        ONLY Pay on Delivery (Owerri) & Order via WhatsApp — NO Bank/Card!)
+     4. CHECKOUT PAGE
      ======================================================================== */
   function renderCheckoutPage() {
     if (!state.cart.length) {
@@ -851,7 +919,7 @@
         <section class="section">
           <div class="container" style="text-align: center; padding: 64px 20px;">
             <h1 class="section-title" style="margin-bottom: 10px;">Your cart is empty</h1>
-            <p class="section-subtitle" style="margin-bottom: 24px;">Add an iPhone, MacBook, laptop, or accessory to check out.</p>
+            <p class="section-subtitle" style="margin-bottom: 24px;">Add an iPhone, MacBook, laptop, console, or accessory to check out.</p>
             <a href="#/shop" class="btn btn-orange">Browse Zubby Teck Shop</a>
           </div>
         </section>
@@ -872,7 +940,6 @@
 
           <form id="full-checkout-form" class="checkout-grid">
             <div>
-              <!-- Customer Information -->
               <div class="checkout-card">
                 <h2>Customer Information</h2>
                 <div class="form-grid-2">
@@ -905,7 +972,6 @@
                 </div>
               </div>
 
-              <!-- Delivery Method -->
               <div class="checkout-card">
                 <h2>Delivery Method</h2>
                 <label class="radio-option ${state.checkout.deliveryMethod === 'standard' ? 'selected' : ''}">
@@ -931,7 +997,6 @@
                 </label>
               </div>
 
-              <!-- Payment Method (STRICTLY Pay on Delivery (Owerri) & Order via WhatsApp ONLY) -->
               <div class="checkout-card">
                 <h2>Payment Method</h2>
                 <label class="radio-option ${state.checkout.paymentMethod === 'pod_owerri' ? 'selected' : ''}">
@@ -962,7 +1027,6 @@
               </button>
             </div>
 
-            <!-- Sticky Order Summary -->
             <div class="checkout-card" style="position: sticky; top: calc(var(--nav-height) + 20px);">
               <h2>Order Summary</h2>
               <div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;">
@@ -983,16 +1047,13 @@
               </div>
 
               <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">
-                <span>Subtotal</span>
-                <span>${formatNaira(subtotal)}</span>
+                <span>Subtotal</span><span>${formatNaira(subtotal)}</span>
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;">
-                <span>Delivery</span>
-                <span>${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}</span>
+                <span>Delivery</span><span>${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}</span>
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 900; padding-top: 12px; border-top: 1px solid var(--border);">
-                <span>Total</span>
-                <span>${formatNaira(total)}</span>
+                <span>Total</span><span>${formatNaira(total)}</span>
               </div>
             </div>
           </form>
@@ -1002,7 +1063,7 @@
   }
 
   /* ========================================================================
-     5. ABOUT ZUBBY TECK PAGE (Screenshot 12 — 100% Zubby Teck Branded!)
+     5. ABOUT ZUBBY TECK PAGE
      ======================================================================== */
   function renderAboutPage() {
     return `
@@ -1010,7 +1071,7 @@
         <div class="container">
           <div style="padding-bottom: 34px; border-bottom: 1px solid var(--border); margin-bottom: 42px;">
             <h1 class="section-title" style="font-size: clamp(2rem, 3.6vw, 2.8rem);">About Zubby Teck</h1>
-            <p class="section-subtitle">Original devices. Premium gadgets. Reliable service.</p>
+            <p class="section-subtitle">${STORE.tagline}</p>
           </div>
 
           <div class="about-story-grid">
@@ -1018,34 +1079,24 @@
               <div class="section-eyebrow orange">ABOUT ZUBBY TECK</div>
               <h2 class="section-title" style="margin-bottom: 16px;">Clean Devices. Straightforward Deals. Dependable Support.</h2>
               <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 14px;">
-                <strong>Zubby Teck</strong> is a trusted Nigerian gadget and computer store focused on delivering clean, original laptops (Apple MacBooks, Dell, HP, Lenovo, and gaming machines), factory-unlocked iPhones, Samsung flagships, audio gear, and everyday accessories.
+                <strong>Zubby Teck</strong> is a trusted Nigerian gadget and computer store focused on delivering clean, original laptops (Apple MacBooks, HP, Dell, Lenovo, and gaming laptops), factory-unlocked iPhones, Samsung Galaxy flagships, PlayStation consoles, Oraimo &amp; itel audio, and everyday accessories.
               </p>
               <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 18px;">
                 We built Zubby Teck so customers can shop with full confidence — whether you prefer Brand New sealed devices or carefully graded UK Used options. Every unit is thoroughly checked before pickup or dispatch, with Pay on Delivery available in Owerri, physical pickup at Zubby Teck Store, and dependable delivery across Nigeria.
               </p>
 
               <div class="about-stats-row">
-                <div>
-                  <div class="about-stat-num">3,000+</div>
-                  <div class="about-stat-label">Happy Customers</div>
-                </div>
-                <div>
-                  <div class="about-stat-num">100%</div>
-                  <div class="about-stat-label">Tested Original Units</div>
-                </div>
-                <div>
-                  <div class="about-stat-num">4.9★</div>
-                  <div class="about-stat-label">Buyer Rating</div>
-                </div>
+                <div><div class="about-stat-num">3,000+</div><div class="about-stat-label">Happy Customers</div></div>
+                <div><div class="about-stat-num">100%</div><div class="about-stat-label">Tested Original Units</div></div>
+                <div><div class="about-stat-num">4.9★</div><div class="about-stat-label">Buyer Rating</div></div>
               </div>
             </div>
 
             <div style="background: #f4f5f6; border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border);">
-              <img src="./assets/macbook-pro.jpg" alt="Zubby Teck Laptops & Devices" style="width: 100%; border-radius: 14px;" />
+              <img src="./assets/macbook-spaceblack.jpg" alt="Zubby Teck Laptops & Devices" style="width: 100%; border-radius: 14px;" />
             </div>
           </div>
 
-          <!-- Store Details & FAQs -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
             <div>
               <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 16px;">Frequently Asked Questions</h3>
@@ -1066,7 +1117,6 @@
                 <div class="spec-row"><span class="spec-key">Email</span><span class="spec-val"><a href="mailto:${STORE.email}">${STORE.email}</a></span></div>
                 <div class="spec-row"><span class="spec-key">Store Pickup</span><span class="spec-val">${STORE.location}</span></div>
                 <div class="spec-row"><span class="spec-key">Payment Options</span><span class="spec-val">Pay on Delivery (Owerri) · Order via WhatsApp</span></div>
-                <div class="spec-row"><span class="spec-key">Business Hours</span><span class="spec-val">${STORE.hours}</span></div>
               </div>
               <a href="https://wa.me/${STORE.phoneRaw}?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20inquire%20about%20a%20device." target="_blank" rel="noopener" class="btn btn-orange" style="width: 100%;">
                 Chat on WhatsApp · ${STORE.whatsappDisplay}
@@ -1103,7 +1153,7 @@
       body.innerHTML = `
         <div style="text-align: center; padding: 48px 16px;">
           <p style="font-weight: 700; margin-bottom: 6px;">Your cart is empty</p>
-          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">Explore iPhones, MacBooks, Dell, HP, Audio &amp; Gaming.</p>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">Explore iPhones, Samsung, MacBooks, HP, Dell, PS5, Audio &amp; Accessories.</p>
           <a href="#/shop" class="btn btn-primary btn-sm" data-action="close-overlays">Start Shopping</a>
         </div>
       `;
@@ -1222,7 +1272,7 @@
   }
 
   /* ========================================================================
-     SPA Router
+     SPA Router — Cleanly Resets Stale Department Queries on Page Changes!
      ======================================================================== */
   function parseRoute() {
     const raw = (window.location.hash || '#/').replace(/^#\/?/, '');
@@ -1231,8 +1281,20 @@
     return { route: parts[0], param: parts[1] || null };
   }
 
-  function renderApp() {
+  function renderApp(preserveScroll = false) {
     const { route, param } = parseRoute();
+
+    if (route !== state.lastRoute) {
+      state.deptQuery = '';
+      state.deptSort = 'featured';
+      // When navigating freshly into Shop (not from a search trigger), keep clean filters unless explicitly preset
+      if (route === 'shop' && !state._keepShopFilterOnce) {
+        state.filters = defaultFilters();
+      }
+      state._keepShopFilterOnce = false;
+      state.lastRoute = route;
+    }
+
     state.route = route;
     window.ZubbyHero3D.unmount();
 
@@ -1240,42 +1302,42 @@
     if (!root) return;
 
     if (route === 'shop') {
-      root.innerHTML = renderShopPage(null, null);
+      root.innerHTML = renderShopPage();
     } else if (route === 'iphones') {
-      root.innerHTML = renderShopPage('iphones', {
+      root.innerHTML = renderDepartmentPage('iphones', {
         eyebrow: 'APPLE IPHONES · IPHONE X TO 18 PRO MAX',
         title: 'iPhones',
-        desc: 'Brand New Sealed & Grade-A UK Used iPhones. Select 64GB to 1TB storage on any phone for live Naira pricing.'
+        desc: 'Authentic Brand New Sealed (with retail box) and clean UK Used iPhones. Tap View on any phone to choose storage, color, and condition.'
       });
     } else if (route === 'smartphones') {
-      root.innerHTML = renderShopPage('smartphones', {
-        eyebrow: 'FLAGSHIP ANDROID',
+      root.innerHTML = renderDepartmentPage('smartphones', {
+        eyebrow: 'SAMSUNG GALAXY LINEUP',
         title: 'Smartphones',
-        desc: 'Unlocked Samsung Galaxy S25 Ultra and Z Flip foldables ready for 5G nationwide.'
+        desc: 'Factory-unlocked Samsung Galaxy S25 Ultra, S24 Ultra, S23 Ultra, Z Flip 6, and Galaxy A55.'
       });
     } else if (route === 'laptops') {
-      root.innerHTML = renderShopPage('laptops', {
-        eyebrow: 'MACBOOK 2019–2025 · DELL · HP · LENOVO',
+      root.innerHTML = renderDepartmentPage('laptops', {
+        eyebrow: 'MACBOOKS · HP · DELL · LENOVO',
         title: 'Mac & Laptops',
-        desc: 'Our specialty — MacBooks (2019–2025), Dell XPS & Latitude, HP Spectre & EliteBook, and ThinkPad X1.'
+        desc: 'Featured MacBooks (2020–2025), HP Spectre & EliteBook, Dell XPS & Latitude, and Lenovo ThinkPad. Browse all HP, Dell & Lenovo models in Shop.'
       });
     } else if (route === 'audio') {
-      root.innerHTML = renderShopPage('audio', {
-        eyebrow: 'STUDIO SOUND & ANC',
+      root.innerHTML = renderDepartmentPage('audio', {
+        eyebrow: 'ORAIMO · ITEL · AIRPODS · SONY',
         title: 'Audio',
-        desc: 'Authentic AirPods Pro 2, AirPods 4, and Sony WH-1000XM5 wireless noise-cancelling gear.'
+        desc: 'From affordable itel BudsAce & Oraimo FreePods ANC to Apple AirPods Pro 2 and Sony WH-1000XM5.'
       });
     } else if (route === 'gaming') {
-      root.innerHTML = renderShopPage('gaming', {
-        eyebrow: 'NEXT-GEN GAMING',
+      root.innerHTML = renderDepartmentPage('gaming', {
+        eyebrow: 'PLAYSTATION 5 · PS4 PRO · CONTROLLERS · RTX',
         title: 'Gaming',
-        desc: 'RTX gaming laptops, original PS5 DualSense controllers, and HyperX Cloud II headsets.'
+        desc: 'PlayStation 5 Slim (Brand New with carton & UK Used), PS4 Pro, DualSense controllers, HyperX headsets, and RTX gaming laptops.'
       });
     } else if (route === 'accessories') {
-      root.innerHTML = renderShopPage('accessories', {
-        eyebrow: 'CHARGERS, HUBS & POWER',
+      root.innerHTML = renderDepartmentPage('accessories', {
+        eyebrow: 'CHARGERS · POWER BANKS · HUBS · BAGS',
         title: 'Accessories',
-        desc: 'Anker 140W GaN fast chargers, USB-C multiport hubs, and Qi2 MagSafe backup power banks.'
+        desc: 'Original Apple 20W chargers, Oraimo 20,000mAh power banks, Anker 140W GaN kits, USB-C hubs, and laptop sleeves.'
       });
     } else if (route === 'product' && param) {
       root.innerHTML = renderProductDetailPage(param);
@@ -1293,11 +1355,11 @@
       link.classList.toggle('active', link.getAttribute('data-route') === route);
     });
     document.getElementById('mobile-nav')?.classList.remove('open');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ========================================================================
-     Event Delegation
+     Delegated Events
      ======================================================================== */
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
@@ -1316,29 +1378,33 @@
     } else if (action === 'toggle-wishlist') {
       e.stopPropagation();
       toggleWishlist(id);
+    } else if (action === 'shop-all-laptops') {
+      e.preventDefault();
+      state.filters = defaultFilters();
+      state.filters.categories = ['laptops'];
+      state._keepShopFilterOnce = true;
+      window.location.hash = '#/shop';
     } else if (action === 'clear-filters') {
-      state.filters = { query: '', categories: [], brands: [], storages: [], conditions: [], maxPrice: 3500000, sortBy: 'featured' };
-      renderApp();
+      state.filters = defaultFilters();
+      renderApp(true);
+    } else if (action === 'clear-dept-search') {
+      state.deptQuery = '';
+      renderApp(true);
     } else if (action === 'toggle-mobile-filters') {
       state.mobileFilterOpen = !state.mobileFilterOpen;
-      renderApp();
+      renderApp(true);
     } else if (action === 'pdp-storage') {
       state.pdp.storage = el.getAttribute('data-val');
-      renderApp();
+      renderApp(true);
     } else if (action === 'pdp-condition') {
       state.pdp.condition = el.getAttribute('data-val');
-      renderApp();
+      renderApp(true);
     } else if (action === 'pdp-color') {
       state.pdp.color = el.getAttribute('data-val');
-      renderApp();
+      renderApp(true);
     } else if (action === 'pdp-qty') {
       state.pdp.qty = Math.max(1, state.pdp.qty + parseInt(el.getAttribute('data-dir'), 10));
-      renderApp();
-    } else if (action === 'pdp-gallery') {
-      const p = getProduct(state.pdp.productId);
-      const len = (p && p.gallery && p.gallery.length) || 1;
-      state.pdp.galleryIdx = (state.pdp.galleryIdx + parseInt(el.getAttribute('data-dir'), 10) + len) % len;
-      renderApp();
+      renderApp(true);
     } else if (action === 'pdp-add-cart') {
       addVariantToCart(state.pdp.productId, state.pdp, true);
     } else if (action === 'pdp-buy-now') {
@@ -1367,18 +1433,21 @@
       const arr = state.filters[group];
       if (t.checked && !arr.includes(val)) arr.push(val);
       if (!t.checked) state.filters[group] = arr.filter((x) => x !== val);
-      renderApp();
+      renderApp(true);
     } else if (t.id === 'shop-sort-select') {
       state.filters.sortBy = t.value;
-      renderApp();
+      renderApp(true);
+    } else if (t.id === 'dept-sort-select') {
+      state.deptSort = t.value;
+      renderApp(true);
     } else if (t.matches('[data-action="toggle-compare"]')) {
       toggleCompare(t.getAttribute('data-id'));
     } else if (t.matches('[data-action="checkout-delivery"]')) {
       state.checkout.deliveryMethod = t.value;
-      renderApp();
+      renderApp(true);
     } else if (t.matches('[data-action="checkout-payment"]')) {
       state.checkout.paymentMethod = t.value;
-      renderApp();
+      renderApp(true);
     }
   });
 
@@ -1389,29 +1458,42 @@
       state.filters.maxPrice = parseInt(t.value, 10);
       const lbl = document.getElementById('price-range-label');
       if (lbl) lbl.textContent = `Up to ${formatNaira(state.filters.maxPrice)}`;
-      // Re-render smoothly on change end or update live
       clearTimeout(state._sliderTimer);
-      state._sliderTimer = setTimeout(() => renderApp(), 120);
+      state._sliderTimer = setTimeout(() => renderApp(true), 140);
     } else if (t.id === 'shop-search-input') {
       state.filters.query = t.value;
       clearTimeout(state._searchTimer);
       state._searchTimer = setTimeout(() => {
         const pos = t.selectionStart;
-        renderApp();
+        renderApp(true);
         const fresh = document.getElementById('shop-search-input');
         if (fresh) {
           fresh.focus();
           fresh.setSelectionRange(pos, pos);
         }
-      }, 220);
+      }, 200);
+    } else if (t.id === 'dept-search-input') {
+      state.deptQuery = t.value;
+      clearTimeout(state._deptSearchTimer);
+      state._deptSearchTimer = setTimeout(() => {
+        const pos = t.selectionStart;
+        renderApp(true);
+        const fresh = document.getElementById('dept-search-input');
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(pos, pos);
+        }
+      }, 200);
     }
   });
 
   document.addEventListener('submit', (e) => {
     if (e.target && e.target.id === 'global-search-form') {
       e.preventDefault();
-      const q = document.getElementById('global-search-input')?.value || '';
+      const q = (document.getElementById('global-search-input')?.value || '').trim();
+      state.filters = defaultFilters();
       state.filters.query = q;
+      state._keepShopFilterOnce = true;
       document.getElementById('search-overlay-bar')?.classList.remove('open');
       if (state.route === 'shop') {
         renderApp();
@@ -1501,13 +1583,13 @@
   document.getElementById('clear-compare-btn')?.addEventListener('click', () => {
     state.compareIds = [];
     updateCompareBar();
-    renderApp();
+    renderApp(true);
   });
 
-  window.addEventListener('hashchange', renderApp);
+  window.addEventListener('hashchange', () => renderApp(false));
 
   updateBadges();
   renderCartDrawer();
   renderWishlistDrawer();
-  renderApp();
+  renderApp(false);
 })();

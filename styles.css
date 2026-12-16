@@ -1042,16 +1042,144 @@ img { display: block; max-width: 100%; }
   background: #f4f5f6;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  aspect-ratio: 1 / 0.95;
+  aspect-ratio: 1 / 0.92;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px;
+  gap: 18px;
+  padding: 32px 26px;
+  overflow: hidden;
 }
 
-.pdp-gallery img {
-  max-height: 430px;
+.pdp-stage-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  padding: 6px 12px;
+}
+
+.pdp-device-img {
+  max-height: 390px;
+  max-width: 78%;
   object-fit: contain;
+  transition: filter 0.3s ease, transform 0.35s ease, opacity 0.25s ease;
+}
+
+.pdp-stage-wrap.with-box .pdp-device-img {
+  max-width: 58%;
+}
+
+/* Realistic 3D Retail Carton Box — Shown ONLY when Brand New is selected (hidden on UK Used!) */
+.retail-carton {
+  width: 126px;
+  min-width: 112px;
+  height: 196px;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 12px;
+  text-align: center;
+  transform: perspective(600px) rotateY(-16deg);
+  box-shadow: 12px 16px 28px rgba(15, 23, 42, 0.22), inset -8px 0 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.retail-carton.apple-light,
+.retail-carton.pro-light,
+.retail-carton.samsung-light {
+  background: linear-gradient(145deg, #ffffff 0%, #eef0f4 100%);
+  color: #111318;
+}
+
+.retail-carton.apple-dark,
+.retail-carton.pro-dark,
+.retail-carton.samsung-dark {
+  background: linear-gradient(145deg, #1b1f29 0%, #090b10 100%);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.retail-carton.ps5-blue {
+  background: linear-gradient(180deg, #1d4ed8 0%, #1d4ed8 22%, #ffffff 22%, #edf2f7 100%);
+  color: #0f172a;
+}
+
+.retail-carton.oraimo-dark {
+  background: linear-gradient(145deg, #181c24 0%, #0a0d12 100%);
+  color: #ffffff;
+  border-top: 4px solid #84cc16;
+}
+
+.carton-seal-tag {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 99px;
+  background: rgba(22, 163, 74, 0.16);
+  color: #16a34a;
+  align-self: center;
+}
+
+.retail-carton.ps5-blue .carton-seal-tag {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d4ed8;
+}
+
+.carton-brand {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.carton-model {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.carton-sub {
+  font-size: 0.63rem;
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.pdp-condition-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.pdp-condition-badge.brand-new {
+  color: #15803d;
+}
+
+@media (max-width: 600px) {
+  .retail-carton {
+    width: 92px;
+    min-width: 86px;
+    height: 152px;
+    padding: 10px 8px;
+  }
+  .carton-model { font-size: 0.68rem; }
 }
 
 .pdp-arrow {
