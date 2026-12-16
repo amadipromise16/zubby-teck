@@ -291,36 +291,42 @@
     ];
 
     return `
-      <!-- PURE FULL-WIDTH 3D HERO SHOWCASE (Transparent Floating Typography — Zero Box Over Device!) -->
-      <section class="hero-3d-section" aria-label="Zubby Teck 3D Hardware Showcase">
+      <!-- FULL-WIDTH 3D HERO — Transparent Floating Copy Over Live Opening MacBook & Rotating iPhone -->
+      <section class="hero-3d-section" aria-label="Zubby Teck Hero Showcase">
         <div class="hero-3d-canvas-wrap" id="hero-3d-mount"></div>
         <div class="hero-3d-fade"></div>
 
         <div class="hero-floating-hud">
           <div class="container hero-floating-inner">
-            <div class="hero-float-text">
-              <div class="hero-eyebrow" id="hero-ad-eyebrow">NEW ARRIVAL · 2025 SERIES</div>
-              <h1 class="hero-title" id="hero-ad-title">MacBook Pro M4.</h1>
-              <p class="hero-desc" id="hero-ad-desc">
-                Authentic 2019–2025 MacBooks, Dell XPS &amp; HP Pro. Brand New &amp; UK Used.
-              </p>
-              <div class="hero-cta-row">
-                <a href="#/laptops" class="btn btn-orange" id="hero-cta-btn">Shop Mac &amp; Laptops</a>
-                <a href="#/shop" class="btn btn-outline">Browse All</a>
-              </div>
+            <div class="hero-trust-pill-wrap">
+              <span class="hero-pill-dot"></span>
+              <span id="hero-trust-pill">Trusted for quality laptops &amp; phones across Nigeria</span>
             </div>
 
-            <div class="hero-controls">
-              <div class="hero-scene-tabs">
-                ${window.ZubbyHero3D.SCENES.map(
-                  (s, i) => `
-                  <button class="hero-scene-btn ${i === 0 ? 'active' : ''}" data-action="hero-scene" data-scene="${i}">
-                    ${s.label}
-                  </button>`
-                ).join('')}
+            <div class="hero-bottom-row">
+              <div class="hero-float-text">
+                <h1 class="hero-title" id="hero-ad-title">Original Laptops. Built for Real Work.</h1>
+                <p class="hero-desc" id="hero-ad-desc">
+                  Shop clean Brand New and UK Used MacBooks, Dell, HP, and Lenovo laptops from Zubby Teck — tested, reliable, and ready for delivery.
+                </p>
+                <div class="hero-cta-row">
+                  <a href="#/laptops" class="btn btn-orange">Shop Laptops</a>
+                  <a href="#/iphones" class="btn btn-outline">Explore Phones</a>
+                </div>
               </div>
-              <div class="hero-progress-track">
-                <div class="hero-progress-fill" id="hero-progress-fill"></div>
+
+              <div class="hero-controls">
+                <div class="hero-scene-tabs">
+                  ${window.ZubbyHero3D.SCENES.map(
+                    (s, i) => `
+                    <button class="hero-scene-btn ${i === 0 ? 'active' : ''}" data-action="hero-scene" data-scene="${i}">
+                      ${s.label}
+                    </button>`
+                  ).join('')}
+                </div>
+                <div class="hero-progress-track">
+                  <div class="hero-progress-fill" id="hero-progress-fill"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -1009,33 +1015,33 @@
 
           <div class="about-story-grid">
             <div>
-              <div class="section-eyebrow orange">OUR STORY</div>
-              <h2 class="section-title" style="margin-bottom: 16px;">Built for people who take their gadgets seriously.</h2>
+              <div class="section-eyebrow orange">ABOUT ZUBBY TECK</div>
+              <h2 class="section-title" style="margin-bottom: 16px;">Clean Devices. Straightforward Deals. Dependable Support.</h2>
               <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 14px;">
-                <strong>Zubby Teck</strong> is a premier Nigerian tech and hardware store dedicated to helping customers find authentic smartphones, Apple MacBooks, Dell &amp; HP business laptops, audio gear, gaming consoles, and essential accessories.
+                <strong>Zubby Teck</strong> is a trusted Nigerian gadget and computer store focused on delivering clean, original laptops (Apple MacBooks, Dell, HP, Lenovo, and gaming machines), factory-unlocked iPhones, Samsung flagships, audio gear, and everyday accessories.
               </p>
               <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 18px;">
-                We started Zubby Teck because buying a laptop or iPhone online in Nigeria shouldn't feel like a gamble. Every Brand New and UK Used device we list passes our strict 40-point inspection before it reaches you — and our team is always live on WhatsApp or in-store in Owerri to answer questions before, during, and after your purchase.
+                We built Zubby Teck so customers can shop with full confidence — whether you prefer Brand New sealed devices or carefully graded UK Used options. Every unit is thoroughly checked before pickup or dispatch, with Pay on Delivery available in Owerri, physical pickup at Zubby Teck Store, and dependable delivery across Nigeria.
               </p>
 
               <div class="about-stats-row">
                 <div>
                   <div class="about-stat-num">3,000+</div>
-                  <div class="about-stat-label">Verified Buyers Nationwide</div>
+                  <div class="about-stat-label">Happy Customers</div>
                 </div>
                 <div>
-                  <div class="about-stat-num">40-Pt</div>
-                  <div class="about-stat-label">Hardware &amp; IMEI Check</div>
+                  <div class="about-stat-num">100%</div>
+                  <div class="about-stat-label">Tested Original Units</div>
                 </div>
                 <div>
                   <div class="about-stat-num">4.9★</div>
-                  <div class="about-stat-label">Customer Satisfaction</div>
+                  <div class="about-stat-label">Buyer Rating</div>
                 </div>
               </div>
             </div>
 
             <div style="background: #f4f5f6; border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border);">
-              <img src="./assets/macbook-pro.jpg" alt="Zubby Teck Verified MacBooks & Laptops" style="width: 100%; border-radius: 14px;" />
+              <img src="./assets/macbook-pro.jpg" alt="Zubby Teck Laptops & Devices" style="width: 100%; border-radius: 14px;" />
             </div>
           </div>
 
@@ -1053,15 +1059,17 @@
             </div>
 
             <div class="checkout-card">
-              <h2>Direct Store &amp; WhatsApp Desk</h2>
+              <h2>Reach Zubby Teck Directly</h2>
               <div class="specs-card" style="margin-top: 0; margin-bottom: 20px;">
-                <div class="spec-row"><span class="spec-key">Store Pickup</span><span class="spec-val">Zubby Teck Store, Owerri</span></div>
-                <div class="spec-row"><span class="spec-key">Phone / WhatsApp</span><span class="spec-val">${STORE.phoneDisplay}</span></div>
-                <div class="spec-row"><span class="spec-key">Payment Options</span><span class="spec-val">Pay on Delivery (Owerri) / WhatsApp</span></div>
+                <div class="spec-row"><span class="spec-key">WhatsApp Orders</span><span class="spec-val"><a href="https://wa.me/${STORE.phoneRaw}" target="_blank" rel="noopener">${STORE.whatsappDisplay}</a></span></div>
+                <div class="spec-row"><span class="spec-key">Office Phone Number</span><span class="spec-val"><a href="tel:${STORE.officePhoneRaw}">${STORE.officePhoneDisplay}</a></span></div>
+                <div class="spec-row"><span class="spec-key">Email</span><span class="spec-val"><a href="mailto:${STORE.email}">${STORE.email}</a></span></div>
+                <div class="spec-row"><span class="spec-key">Store Pickup</span><span class="spec-val">${STORE.location}</span></div>
+                <div class="spec-row"><span class="spec-key">Payment Options</span><span class="spec-val">Pay on Delivery (Owerri) · Order via WhatsApp</span></div>
                 <div class="spec-row"><span class="spec-key">Business Hours</span><span class="spec-val">${STORE.hours}</span></div>
               </div>
-              <a href="https://wa.me/${STORE.phoneRaw}?text=Hello%20Zubby%20Teck%2C%20I%20have%20a%20question." target="_blank" rel="noopener" class="btn btn-orange" style="width: 100%;">
-                Chat Directly on WhatsApp
+              <a href="https://wa.me/${STORE.phoneRaw}?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20inquire%20about%20a%20device." target="_blank" rel="noopener" class="btn btn-orange" style="width: 100%;">
+                Chat on WhatsApp · ${STORE.whatsappDisplay}
               </a>
             </div>
           </div>

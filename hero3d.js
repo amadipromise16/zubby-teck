@@ -13,32 +13,26 @@ window.ZubbyHero3D = (function createHero3DController() {
   const SCENES = [
     {
       id: 'macbook',
-      label: 'MacBook Pro 2025',
-      eyebrow: 'NEW ARRIVAL · 2025 SERIES',
-      title: 'MacBook Pro M4.',
-      desc: 'Authentic 2019–2025 MacBooks, Dell XPS & HP Pro. Brand New & UK Used.',
-      ctaText: 'Shop Mac & Laptops',
-      ctaRoute: '#/laptops',
+      label: 'MacBook & Laptops',
+      pill: 'Trusted for quality laptops & phones across Nigeria',
+      title: 'Original Laptops. Built for Real Work.',
+      desc: 'Shop clean Brand New and UK Used MacBooks, Dell, HP, and Lenovo laptops from Zubby Teck — tested, reliable, and ready for delivery.',
       fallbackImage: './assets/macbook-pro.jpg'
     },
     {
       id: 'iphone',
-      label: 'iPhone 18 Pro Max',
-      eyebrow: 'DEEP BURGUNDY · TITANIUM',
-      title: 'iPhone 18 & 17 Pro Max.',
-      desc: 'From iPhone X to 18 Pro Max. Choose 64GB–1TB & Brand New or UK Used.',
-      ctaText: 'Shop iPhones',
-      ctaRoute: '#/iphones',
+      label: 'iPhones & Flagships',
+      pill: 'Authentic factory-unlocked phones · Brand New & UK Used',
+      title: 'Genuine iPhones. Honest Pricing.',
+      desc: 'From iPhone X to the latest iPhone 18 Pro Max — pick your preferred storage and condition with transparent Naira prices at Zubby Teck.',
       fallbackImage: './assets/iphone-17-orange.jpg'
     },
     {
       id: 'duo',
-      label: 'Pro Ecosystem',
-      eyebrow: 'ZUBBY TECK STORE · NIGERIA',
-      title: 'Original Devices. Zero Gamble.',
-      desc: 'Pay on Delivery (Owerri), Store Pickup, or fast nationwide WhatsApp dispatch.',
-      ctaText: 'Explore Shop',
-      ctaRoute: '#/shop',
+      label: 'Shop Zubby Teck',
+      pill: 'Pay on Delivery (Owerri) · Nationwide Dispatch',
+      title: 'Zubby Teck. Reliable Tech Every Time.',
+      desc: 'Your dependable plug for laptops, smartphones, audio, gaming gear, and accessories — backed by real support and store pickup.',
       fallbackImage: './assets/iphone-16-pro.jpg'
     }
   ];
@@ -611,18 +605,13 @@ window.ZubbyHero3D = (function createHero3DController() {
 
   function updateHeroHUD(index) {
     const info = SCENES[index];
-    const eyebrowEl = document.getElementById('hero-ad-eyebrow');
+    const pillEl = document.getElementById('hero-trust-pill');
     const titleEl = document.getElementById('hero-ad-title');
     const descEl = document.getElementById('hero-ad-desc');
-    const ctaEl = document.getElementById('hero-cta-btn');
 
-    if (eyebrowEl) eyebrowEl.textContent = info.eyebrow;
+    if (pillEl) pillEl.textContent = info.pill;
     if (titleEl) titleEl.textContent = info.title;
     if (descEl) descEl.textContent = info.desc;
-    if (ctaEl) {
-      ctaEl.textContent = info.ctaText;
-      ctaEl.setAttribute('href', info.ctaRoute);
-    }
 
     document.querySelectorAll('.hero-scene-btn').forEach((btn, idx) => {
       btn.classList.toggle('active', idx === index);
@@ -708,19 +697,19 @@ window.ZubbyHero3D = (function createHero3DController() {
     let currentEnv = createStudioEnvironment(THREE, renderer, state.isDark);
     scene.environment = currentEnv;
 
-    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 60);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
     function updateCameraResponsive(w) {
       if (w < 640) {
-        // Mobile portrait: lift model cleanly into upper 60% of hero — ZERO overlap with floating bottom text!
-        camera.position.set(0, 1.05, 8.9);
-        camera.lookAt(0, -0.78, 0);
+        // Mobile full-bleed backdrop: centered cleanly behind transparent floating typography so laptop & phone shine right through!
+        camera.position.set(0, 1.15, 7.35);
+        camera.lookAt(0, -0.05, 0);
       } else if (w < 1000) {
-        camera.position.set(0, 1.05, 7.2);
-        camera.lookAt(0, -0.45, 0);
+        camera.position.set(0, 1.1, 6.4);
+        camera.lookAt(0, 0.02, 0);
       } else {
-        // Desktop widescreen: frame hero model cleanly centered-right, floating text unobstructed at bottom-left!
-        camera.position.set(0, 1.08, 5.95);
-        camera.lookAt(-0.42, -0.14, 0);
+        // Desktop full-width cinematic backdrop framing
+        camera.position.set(0, 1.08, 5.75);
+        camera.lookAt(-0.22, 0.02, 0);
       }
     }
     updateCameraResponsive(width);

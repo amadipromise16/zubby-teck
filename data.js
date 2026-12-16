@@ -6,11 +6,13 @@
 
 window.ZUBBY_STORE = {
   name: 'ZUBBY TECK',
-  tagline: 'Original devices. Premium gadgets. Reliable service.',
-  phoneDisplay: '+234 812 450 9821',
-  phoneRaw: '2348124509821',
-  email: 'sales@zubbyteck.com',
-  location: 'Zubby Teck Store, Wetheral Road, Owerri, Imo State',
+  tagline: 'Reliable Laptops, Smartphones & Tech Accessories Across Nigeria.',
+  whatsappDisplay: '09013007188',
+  phoneRaw: '2349013007188',
+  officePhoneDisplay: '08144158418',
+  officePhoneRaw: '+2348144158418',
+  email: 'Zubbyzdx@gmail.com',
+  location: 'Zubby Teck Store, Owerri, Imo State',
   deliveryFee: 3500,
   hours: 'Mon – Sat: 8:30 AM – 7:00 PM WAT'
 };
@@ -1155,46 +1157,46 @@ window.ZUBBY_PRODUCTS = [
 window.ZUBBY_REVIEWS = [
   {
     name: 'Chinedu Okafor',
-    role: 'Full-Stack Engineer · Owerri, Imo',
+    role: 'Owerri, Imo State',
     product: 'MacBook Pro 14" M4 (2025)',
-    text: 'Walked into Zubby Teck Store in Owerri, checked the serial number live on Apple’s portal, and picked up my sealed MacBook Pro M4. Zero stories, 100% legit!'
+    text: 'Picked up my MacBook Pro directly at Zubby Teck Store in Owerri. Everything was clean, original, and checked right in front of me before payment. Very reliable people.'
   },
   {
     name: 'Amina Abdullahi',
-    role: 'Product Designer · Wuse II, Abuja',
+    role: 'Abuja',
     product: 'iPhone 17 Pro Max',
-    text: 'Ordered the Cosmic Orange 256GB via WhatsApp after a quick live video call. Arrived in Abuja the very next day sealed and factory unlocked.'
+    text: 'Chatted with Zubby Teck on WhatsApp, saw a clear video of the exact phone before dispatch, and got it in Abuja the next day sealed and factory unlocked.'
   },
   {
     name: 'Tunde Adeyemi',
-    role: 'Video Producer · Port Harcourt',
+    role: 'Port Harcourt',
     product: 'Dell XPS 15 OLED',
-    text: 'Cleanest Dell XPS deal I found anywhere in Nigeria. Battery health was spotless and their team helped me choose the right 1TB spec.'
+    text: 'Honest pricing and very clean laptop condition. Battery lasts long, original charger came with it, and customer care followed up after delivery.'
   },
   {
     name: 'Ngozi Eze',
-    role: 'Brand Strategist · Lagos',
+    role: 'Lagos',
     product: 'MacBook Air M3 (2024)',
-    text: 'Switching between Brand New and UK Used pricing right on the site made budgeting effortless. Easily my #1 trusted tech store.'
+    text: 'Bought my laptop and AirPods from Zubby Teck. Easy communication on WhatsApp, straightforward prices, and no hidden issues at all.'
   }
 ];
 
 window.ZUBBY_FAQS = [
   {
-    q: 'Are Zubby Teck devices 100% original and factory unlocked?',
-    a: 'Yes — every iPhone, MacBook, laptop, and accessory undergoes a 40-point hardware & IMEI/serial verification before reaching you, backed by a stamped Zubby Teck warranty receipt.'
+    q: 'Are Zubby Teck laptops and phones original and unlocked?',
+    a: 'Yes. Every laptop, iPhone, Samsung phone, and accessory sold at Zubby Teck is carefully inspected for original parts, clean battery health, and full Nigerian network compatibility before delivery.'
   },
   {
     q: 'How does Pay on Delivery (Owerri) work?',
-    a: 'If you are in Owerri, Imo State, you can select Pay on Delivery (Owerri) at checkout or choose Pickup at Zubby Teck Store to inspect your device physically before paying.'
+    a: 'Customers in Owerri can select Pay on Delivery (Owerri) at checkout or choose Pickup at Zubby Teck Store to inspect their device physically before making payment.'
   },
   {
-    q: 'Can I order from Lagos, Abuja, Port Harcourt, or other Nigerian states?',
-    a: 'Yes! Select Order via WhatsApp or Standard Delivery at checkout. We do a live video inspection of your exact device and ship insured within 1–2 days to major cities and 2–5 days nationwide.'
+    q: 'Can I order from Lagos, Abuja, Port Harcourt, or other states?',
+    a: 'Yes. Place your order through WhatsApp or Standard Delivery at checkout. We show you the exact device on video if requested and send it securely to your city within 1–5 days.'
   },
   {
-    q: 'What is the difference between Brand New and UK Used on Zubby Teck?',
-    a: 'Brand New items are factory-sealed with 12-month warranty. Our UK Used devices are direct Grade-A mint units with untouched original screens, Face ID/True Tone intact, strong battery health, and 6-month Zubby Teck warranty.'
+    q: 'What is the difference between Brand New and UK Used?',
+    a: 'Brand New devices come factory sealed with full manufacturer & store warranty. UK Used devices are clean, carefully graded foreign-used units with original screens, working Face ID/True Tone, strong battery life, and Zubby Teck store warranty.'
   }
 ];
 
