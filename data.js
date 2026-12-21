@@ -13,6 +13,8 @@ window.ZUBBY_STORE = {
   officePhoneDisplay: '08144158418',
   officePhoneRaw: '+2348144158418',
   email: 'zubbyteckcomputers@gmail.com',
+  // Paste your FREE Google OAuth 2.0 Web Client ID from console.cloud.google.com to activate live 1-tap Google Account Picker popup:
+  googleClientId: '',
   shops: [
     {
       id: 'shop-1',

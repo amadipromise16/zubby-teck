@@ -513,9 +513,11 @@
         <div class="zt-auth-body">
           ${msgHtml}
           <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:16px;">
-            <div style="width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;">
-              ${esc((state.user.name || 'Z').charAt(0).toUpperCase())}
-            </div>
+            ${
+              state.user.picture
+                ? `<img src="${esc(state.user.picture)}" alt="${esc(state.user.name)}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+                : `<div style="width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc((state.user.name || 'Z').charAt(0).toUpperCase())}</div>`
+            }
             <div style="min-width:0;">
               <div style="font-weight:800;font-size:15px;">${esc(state.user.name)}</div>
               <div style="font-size:12.5px;color:var(--muted);word-break:break-all;">${esc(state.user.email)}</div>
@@ -609,20 +611,42 @@
       `;
     } else if (state.authView === 'social') {
       const prov = state.authSocialProvider;
+      const savedProfiles = loadJSON('zubby_teck_quick_' + prov.toLowerCase(), []);
       box.innerHTML = `
-        ${headBlock(`Continue with ${prov}`, `Quick sign in using your ${prov} email`)}
+        ${headBlock(`Continue with ${prov}`, `Choose or enter your ${prov} email — no password needed`)}
         <div class="zt-auth-body">
           ${msgHtml}
-          <form id="auth-social-form">
-            <label class="zt-auth-label" for="soc-name">Your Name</label>
-            <div class="zt-auth-input-wrap">
-              <input class="zt-auth-input" type="text" id="soc-name" required maxlength="80" />
+          ${
+            savedProfiles.length
+              ? `
+            <div style="margin-bottom:14px;">
+              <div class="zt-auth-label">Choose an account</div>
+              <div style="display:grid;gap:8px;">
+                ${savedProfiles
+                  .map(
+                    (prof) => `
+                  <button type="button" class="zt-social-btn" style="justify-content:flex-start;padding:10px 12px;" data-quick-prof="${esc(prof.email)}">
+                    <span style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${esc((prof.name || prof.email).charAt(0).toUpperCase())}</span>
+                    <span style="text-align:left;min-width:0;overflow:hidden;">
+                      <strong style="display:block;font-size:13px;line-height:1.2;">${esc(prof.name)}</strong>
+                      <span style="display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;">${esc(prof.email)}</span>
+                    </span>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
             </div>
+            <div class="zt-auth-divider">OR USE ANOTHER ACCOUNT</div>
+          `
+              : ''
+          }
+          <form id="auth-social-form" autocomplete="on">
             <label class="zt-auth-label" for="soc-email">${esc(prov)} Email</label>
             <div class="zt-auth-input-wrap">
-              <input class="zt-auth-input" type="email" id="soc-email" required maxlength="100" />
+              <input class="zt-auth-input" type="email" id="soc-email" required maxlength="100" autocomplete="email" />
             </div>
-            <button type="submit" class="zt-btn-orange" style="width:100%;">Continue as ${esc(prov)} User</button>
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Continue with ${esc(prov)}</button>
           </form>
           <div class="zt-auth-switch">
             <button type="button" class="zt-auth-orange-link" data-auth-nav="signin">Back to Sign In</button>
@@ -705,10 +729,27 @@
 
     box.querySelectorAll('[data-social]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.authSocialProvider = btn.getAttribute('data-social');
+        const provider = btn.getAttribute('data-social');
+        if (provider === 'Google' && launchRealGoogleOAuth()) {
+          return;
+        }
+        state.authSocialProvider = provider;
         state.authView = 'social';
         state.authMessage = null;
         renderAuthModal();
+      });
+    });
+
+    box.querySelectorAll('[data-quick-prof]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const email = btn.getAttribute('data-quick-prof');
+        const list = loadJSON('zubby_teck_quick_' + state.authSocialProvider.toLowerCase(), []);
+        const found = list.find((p) => p.email === email);
+        if (found) {
+          saveSession({ name: found.name, email: found.email, provider: state.authSocialProvider }, true);
+          showToast(`Signed in with ${state.authSocialProvider} as ${found.name}`);
+          closeAuthModal();
+        }
       });
     });
 
@@ -854,22 +895,77 @@
       });
     }
 
-    // Handle Social Sign In (Google / Facebook)
+    // Handle Social Sign In (1-tap Google / Facebook fallback when OAuth Client ID is not yet set)
     const socForm = box.querySelector('#auth-social-form');
     if (socForm) {
       socForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = box.querySelector('#soc-name').value.trim();
         const email = box.querySelector('#soc-email').value.trim().toLowerCase();
-        if (name.length < 2 || !isValidEmail(email)) {
-          state.authMessage = { type: 'error', text: 'Please enter a valid name and email address.' };
+        if (!isValidEmail(email)) {
+          state.authMessage = { type: 'error', text: 'Please enter a valid email address.' };
           renderAuthModal();
           return;
         }
-        saveSession({ name, email, provider: state.authSocialProvider }, true);
-        showToast(`Signed in with ${state.authSocialProvider} as ${name}`);
+        const rawLocal = email.split('@')[0].replace(/[._-]+/g, ' ').trim();
+        const derivedName = rawLocal
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ') || 'Zubby Customer';
+
+        const qKey = 'zubby_teck_quick_' + state.authSocialProvider.toLowerCase();
+        const existingList = loadJSON(qKey, []).filter((p) => p.email !== email);
+        existingList.unshift({ name: derivedName, email });
+        saveJSON(qKey, existingList.slice(0, 4));
+
+        saveSession({ name: derivedName, email, provider: state.authSocialProvider }, true);
+        showToast(`Signed in with ${state.authSocialProvider} as ${derivedName}`);
         closeAuthModal();
       });
+    }
+  }
+
+  /**
+   * Real Google Identity Services (GIS) OAuth 2.0 Popup Launcher
+   * Opens Google's official "Choose an account" screen when STORE.googleClientId is configured.
+   */
+  function launchRealGoogleOAuth() {
+    const clientId = (STORE.googleClientId || '').trim();
+    if (!clientId || !window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+      return false;
+    }
+    try {
+      const client = window.google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'openid email profile',
+        prompt: 'select_account',
+        callback: async (resp) => {
+          if (!resp || resp.error || !resp.access_token) {
+            state.authMessage = { type: 'error', text: 'Google Sign-In was cancelled. Please try again.' };
+            renderAuthModal();
+            return;
+          }
+          try {
+            const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+              headers: { Authorization: 'Bearer ' + resp.access_token }
+            });
+            const info = await r.json();
+            if (info && info.email) {
+              const name = info.name || info.given_name || info.email.split('@')[0];
+              saveSession({ name, email: info.email, picture: info.picture || '', provider: 'Google' }, true);
+              showToast(`Signed in with Google as ${name}`);
+              closeAuthModal();
+            }
+          } catch (_) {
+            state.authMessage = { type: 'error', text: 'Could not read Google profile. Please try again.' };
+            renderAuthModal();
+          }
+        }
+      });
+      client.requestAccessToken();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
