@@ -1461,6 +1461,168 @@ window.ZUBBY_PRODUCTS = [
       'Rugged business-grade Lenovo ThinkPad T14 built to run fast all day.'
   },
 
+  /* ===================== IPADS (Apple iPad Pro M5, Pro M4, Air M3, 11th Gen) ===================== */
+  {
+    id: 'ipad-pro-13-m5',
+    name: 'Apple iPad Pro 13" M5 (2026)',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '256GB • Space Black • Tandem OLED',
+    price: 1620000,
+    originalPrice: 1760000,
+    rating: 5.0,
+    reviews: 31,
+    badge: 'New',
+    badgeType: 'orange',
+    flagship: false,
+    trending: true,
+    hotDeal: true,
+    newArrival: true,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 240000, '1TB': 490000 },
+    colors: ['Space Black', 'Silver'],
+    colorImages: {
+      'Space Black': './assets/ipad-pro.jpg',
+      Silver: './assets/ipad-air.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.8,
+    boxTheme: 'apple-dark',
+    image: './assets/ipad-pro.jpg',
+    gallery: ['./assets/ipad-pro.jpg', './assets/ipad-air.jpg'],
+    specs: {
+      Display: '13" Ultra Retina XDR Tandem OLED 120Hz',
+      Chip: 'Apple M5 Chip · Apple Pencil Pro Ready',
+      Connectivity: 'Wi-Fi 7 + Optional 5G Cellular',
+      Warranty: '12 Months Official + Zubby Teck Care'
+    },
+    description:
+      'Ultra-thin flagship iPad Pro built for illustrators, video editors, architects, and mobile executives — available Brand New sealed or clean UK Used.'
+  },
+  {
+    id: 'ipad-pro-11-m4',
+    name: 'Apple iPad Pro 11" M4',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '256GB • Space Black • ProMotion',
+    price: 1350000,
+    originalPrice: 1480000,
+    rating: 4.9,
+    reviews: 44,
+    badge: 'Popular',
+    badgeType: 'dark',
+    flagship: false,
+    trending: false,
+    hotDeal: true,
+    newArrival: false,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 440000 },
+    colors: ['Space Black', 'Silver'],
+    colorImages: {
+      'Space Black': './assets/ipad-pro.jpg',
+      Silver: './assets/ipad-air.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.78,
+    boxTheme: 'apple-dark',
+    image: './assets/ipad-pro.jpg',
+    gallery: ['./assets/ipad-pro.jpg', './assets/ipad-air.jpg'],
+    specs: {
+      Display: '11" Ultra Retina XDR OLED 120Hz',
+      Chip: 'Apple M4 Chip',
+      Camera: '12MP Pro Camera + LiDAR Scanner'
+    },
+    description:
+      'Compact 11-inch OLED iPad Pro with desktop-class M4 performance and razor-thin aluminum build.'
+  },
+  {
+    id: 'ipad-air-11-m3',
+    name: 'Apple iPad Air 11" (M3)',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '128GB • Sky Blue / Starlight',
+    price: 780000,
+    originalPrice: 860000,
+    rating: 4.9,
+    reviews: 58,
+    badge: 'Hot Deal',
+    badgeType: 'orange',
+    flagship: false,
+    trending: true,
+    hotDeal: true,
+    newArrival: true,
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 120000, '512GB': 270000 },
+    colors: ['Sky Blue', 'Starlight', 'Space Grey'],
+    colorImages: {
+      'Sky Blue': './assets/ipad-air.jpg',
+      Starlight: './assets/ipad-air.jpg',
+      'Space Grey': './assets/ipad-pro.jpg'
+    },
+    colorFilters: {
+      Starlight: 'sepia(0.24) saturate(1.15) brightness(1.03)'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.77,
+    boxTheme: 'apple-light',
+    image: './assets/ipad-air.jpg',
+    gallery: ['./assets/ipad-air.jpg', './assets/ipad-pro.jpg'],
+    specs: {
+      Display: '11" Liquid Retina Display',
+      Chip: 'Apple M3 Chip · Touch ID',
+      Support: 'Works with Magic Keyboard & Apple Pencil'
+    },
+    description:
+      'Best-selling iPad Air powered by Apple M3 — crisp Liquid Retina screen, light aluminum design, and great battery life.'
+  },
+  {
+    id: 'ipad-11th-gen-a16',
+    name: 'Apple iPad (11th Gen · A16)',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '128GB • Silver / Blue',
+    price: 585000,
+    originalPrice: 650000,
+    rating: 4.8,
+    reviews: 71,
+    badge: 'Value',
+    badgeType: 'dark',
+    flagship: false,
+    trending: false,
+    hotDeal: true,
+    newArrival: true,
+    storages: ['128GB', '256GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 115000 },
+    colors: ['Silver', 'Sky Blue'],
+    colorImages: {
+      Silver: './assets/ipad-air.jpg',
+      'Sky Blue': './assets/ipad-air.jpg'
+    },
+    colorFilters: {
+      Silver: 'saturate(0.3) brightness(1.05)'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.76,
+    boxTheme: 'apple-light',
+    image: './assets/ipad-air.jpg',
+    gallery: ['./assets/ipad-air.jpg'],
+    specs: {
+      Display: '10.9" All-Screen Liquid Retina',
+      Chip: 'Apple A16 Bionic · USB-C',
+      Camera: '12MP Landscape Center Stage Camera'
+    },
+    description:
+      'All-screen everyday iPad ideal for university study, note-taking, Netflix, and creative drawing.'
+  },
+
   /* ===================== AUDIO (Oraimo, itel, Apple, Sony — Rich Selection!) ===================== */
   {
     id: 'oraimo-freepods-4',
@@ -1480,8 +1642,8 @@ window.ZUBBY_PRODUCTS = [
     defaultStorage: 'Standard',
     colors: ['Midnight Black', 'Nebula Blue'],
     colorImages: {
-      'Midnight Black': './assets/oraimo-freepods.svg',
-      'Nebula Blue': './assets/oraimo-freepods.svg'
+      'Midnight Black': './assets/oraimo-freepods-photo.jpg',
+      'Nebula Blue': './assets/oraimo-freepods-photo.jpg'
     },
     colorFilters: {
       'Nebula Blue': 'hue-rotate(190deg) saturate(1.25)'
@@ -1489,8 +1651,8 @@ window.ZUBBY_PRODUCTS = [
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
     boxTheme: 'oraimo-dark',
-    image: './assets/oraimo-freepods.svg',
-    gallery: ['./assets/oraimo-freepods.svg'],
+    image: './assets/oraimo-freepods-photo.jpg',
+    gallery: ['./assets/oraimo-freepods-photo.jpg'],
     specs: {
       ANC: '30dB Active Noise Cancellation + Transparency',
       Battery: 'Up to 35.5 Hours Playtime (Fast Charge)',
@@ -1517,14 +1679,14 @@ window.ZUBBY_PRODUCTS = [
     defaultStorage: 'Standard',
     colors: ['Space Black', 'Pearl White'],
     colorImages: {
-      'Space Black': './assets/oraimo-freepods.svg',
-      'Pearl White': './assets/itel-budsace.svg'
+      'Space Black': './assets/oraimo-freepods-photo.jpg',
+      'Pearl White': './assets/itel-budsace-photo.jpg'
     },
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
     boxTheme: 'oraimo-dark',
-    image: './assets/oraimo-freepods.svg',
-    gallery: ['./assets/oraimo-freepods.svg'],
+    image: './assets/oraimo-freepods-photo.jpg',
+    gallery: ['./assets/oraimo-freepods-photo.jpg'],
     specs: {
       Sound: 'Signature Oraimo HavyBass + 4-Mic ENC Calls',
       Battery: '30 Hours Total Playtime'
@@ -1550,14 +1712,14 @@ window.ZUBBY_PRODUCTS = [
     defaultStorage: 'Standard',
     colors: ['Glossy White', 'Midnight Black'],
     colorImages: {
-      'Glossy White': './assets/itel-budsace.svg',
-      'Midnight Black': './assets/oraimo-freepods.svg'
+      'Glossy White': './assets/itel-budsace-photo.jpg',
+      'Midnight Black': './assets/oraimo-freepods-photo.jpg'
     },
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
     boxTheme: 'apple-light',
-    image: './assets/itel-budsace.svg',
-    gallery: ['./assets/itel-budsace.svg'],
+    image: './assets/itel-budsace-photo.jpg',
+    gallery: ['./assets/itel-budsace-photo.jpg'],
     specs: {
       Battery: 'Up to 35 Hours Total Playtime',
       Bluetooth: 'Bluetooth 5.3 Low-Latency Mode',
@@ -1584,14 +1746,14 @@ window.ZUBBY_PRODUCTS = [
     defaultStorage: 'Standard',
     colors: ['White', 'Black'],
     colorImages: {
-      White: './assets/itel-budsace.svg',
-      Black: './assets/oraimo-freepods.svg'
+      White: './assets/itel-budsace-photo.jpg',
+      Black: './assets/oraimo-freepods-photo.jpg'
     },
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
     boxTheme: 'apple-light',
-    image: './assets/itel-budsace.svg',
-    gallery: ['./assets/itel-budsace.svg'],
+    image: './assets/itel-budsace-photo.jpg',
+    gallery: ['./assets/itel-budsace-photo.jpg'],
     specs: {
       Bluetooth: 'Bluetooth 5.3 Instant Pair',
       Battery: '24 Hours with Charging Case'
@@ -1717,13 +1879,13 @@ window.ZUBBY_PRODUCTS = [
     storages: ['1TB'],
     defaultStorage: '1TB',
     colors: ['Glacier White'],
-    colorImages: { 'Glacier White': './assets/ps5-slim.svg' },
+    colorImages: { 'Glacier White': './assets/ps5-slim-photo.jpg' },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
     ukUsedFactor: 0.8,
     boxTheme: 'ps5-blue',
-    image: './assets/ps5-slim.svg',
-    gallery: ['./assets/ps5-slim.svg', './assets/gaming-controller.jpg'],
+    image: './assets/ps5-slim-photo.jpg',
+    gallery: ['./assets/ps5-slim-photo.jpg', './assets/gaming-controller.jpg'],
     specs: {
       Storage: '1TB Ultra-High-Speed NVMe SSD',
       Output: '4K 120Hz Ray Tracing HDR Gaming',
@@ -1751,13 +1913,13 @@ window.ZUBBY_PRODUCTS = [
     defaultStorage: '1TB',
     storageDelta: { '512GB': -40000, '1TB': 0 },
     colors: ['Jet Black'],
-    colorImages: { 'Jet Black': './assets/ps4-pro.svg' },
+    colorImages: { 'Jet Black': './assets/ps4-pro-photo.jpg' },
     conditions: ['UK Used', 'Brand New'],
     defaultCondition: 'UK Used',
     brandNewFactor: 1.32,
     boxTheme: 'ps5-blue',
-    image: './assets/ps4-pro.svg',
-    gallery: ['./assets/ps4-pro.svg'],
+    image: './assets/ps4-pro-photo.jpg',
+    gallery: ['./assets/ps4-pro-photo.jpg'],
     specs: {
       Storage: '1TB Hard Drive · 4K HDR Gaming',
       Included: 'PS4 Pro Console + Original DualShock 4 + Power & HDMI Cables',
