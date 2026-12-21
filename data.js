@@ -1,22 +1,108 @@
 /**
- * ZUBBY TECK — Full Nigerian Market Catalog (46 Products)
- * Realistic Naira Pricing · Distinct Model Images · Live Color Switching · Brand New Carton vs UK Used
+ * ZUBBY TECK — Curated Nigerian Tech Store Catalog (36 Unique Products)
+ * Every single product has its own dedicated studio photograph (zero duplicate thumbnails)
+ * and cross-checked Nigerian Naira (₦) pricing with live Storage & Condition pricing.
  */
 
 window.ZUBBY_STORE = {
   name: 'ZUBBY TECK',
-  tagline: 'Reliable Laptops, Smartphones, Audio, Gaming & Tech Accessories.',
+  tagline: 'Authentic iPhones, Androids, Laptops, iPads, PlayStation & Accessories in Owerri.',
   whatsappDisplay: '09013007188',
-  phoneRaw: '2349013007188',
+  whatsappRaw: '2349013007188',
   officePhoneDisplay: '08144158418',
   officePhoneRaw: '+2348144158418',
   email: 'Zubbyzdx@gmail.com',
-  location: 'Zubby Teck Store, Owerri, Imo State',
+  location: 'Zubby Teck Store, Owerri',
   deliveryFee: 3500
 };
 
+window.ZUBBY_CATEGORIES = [
+  { id: 'iphones', label: 'iPhones', shortLabel: 'iPhones', route: '#/iphones', image: './assets/iphone-17-orange.jpg', desc: 'iPhone XS Max to 18 Pro Max' },
+  { id: 'laptops', label: 'MacBooks & Laptops', shortLabel: 'Laptops', route: '#/laptops', image: './assets/macbook-spaceblack.jpg', desc: 'MacBook, HP, Dell, Lenovo & Gaming' },
+  { id: 'ipads', label: 'iPads', shortLabel: 'iPads', route: '#/ipads', image: './assets/ipad-pro.jpg', desc: 'iPad Pro M4 & iPad Air M3' },
+  { id: 'smartphones', label: 'Android Phones', shortLabel: 'Android', route: '#/smartphones', image: './assets/samsung-s25-ultra.jpg', desc: 'Samsung Galaxy & Redmi 5G' },
+  { id: 'gaming', label: 'PlayStation & Gaming', shortLabel: 'PS5 Gaming', route: '#/gaming', image: './assets/ps5-slim-photo.jpg', desc: 'PS5 Slim, PS4 Pro & DualSense' },
+  { id: 'audio', label: 'AirPods & Audio', shortLabel: 'Audio', route: '#/audio', image: './assets/airpods-pro-studio.jpg', desc: 'AirPods Pro, Headphones & Oraimo' },
+  { id: 'accessories', label: 'Chargers & Hubs', shortLabel: 'Accessories', route: '#/accessories', image: './assets/gan-fast-charger-65w.jpg', desc: 'Fast Chargers, Power Banks & Hubs' },
+  { id: 'hot-deals', label: 'Hot Deals', shortLabel: 'Hot Deals', route: '#/hot-deals', image: './assets/iphone-18-burgundy.jpg', desc: 'Top Naira Price Drops Today' },
+  { id: 'shop', label: 'Shop All Tech', shortLabel: 'Shop All', route: '#/shop', image: './assets/dell-latitude-7430.jpg', desc: 'Browse Full Catalog with Filters' }
+];
+
+window.ZUBBY_HERO_SLIDES = [
+  {
+    id: 'slide-iphones',
+    route: '#/iphones',
+    tag: 'FLAGSHIP IPHONES • IN STOCK',
+    title: 'iPhone 18 & 17 Pro Max',
+    subtitle: 'Brand New Sealed & Grade-A UK Used • Verified Warranty',
+    priceNote: 'From ₦245,000',
+    cta: 'Shop iPhones',
+    themeClass: 'slide-burgundy',
+    image: './assets/iphone-18-burgundy.jpg',
+    imageAlt: 'Apple iPhone 18 Pro Max',
+    secondaryImage: './assets/iphone-17-orange.jpg',
+    secondaryAlt: 'Apple iPhone 17 Pro Max'
+  },
+  {
+    id: 'slide-ps5',
+    route: '#/gaming',
+    tag: 'PLAYSTATION GAMING HUB',
+    title: 'PlayStation 5 Slim & DualSense',
+    subtitle: '1TB Ultra-Fast SSD Consoles, PS4 Pro & Authentic Controllers',
+    priceNote: 'From ₦95,000',
+    cta: 'Explore Gaming',
+    themeClass: 'slide-psblue',
+    image: './assets/ps5-slim-photo.jpg',
+    imageAlt: 'Sony PlayStation 5 Slim Console',
+    secondaryImage: './assets/gaming-controller.jpg',
+    secondaryAlt: 'DualSense Wireless Controller'
+  },
+  {
+    id: 'slide-ipads',
+    route: '#/ipads',
+    tag: 'APPLE IPAD COLLECTION',
+    title: 'iPad Pro M4 & iPad Air M3',
+    subtitle: 'Ultra Retina OLED & M-Series Power for Work, Study & Design',
+    priceNote: 'From ₦780,000',
+    cta: 'Shop iPads',
+    themeClass: 'slide-indigo',
+    image: './assets/ipad-pro.jpg',
+    imageAlt: 'Apple iPad Pro M4',
+    secondaryImage: './assets/ipad-air.jpg',
+    secondaryAlt: 'Apple iPad Air M3'
+  },
+  {
+    id: 'slide-laptops',
+    route: '#/laptops',
+    tag: 'MACBOOKS & PRO LAPTOPS',
+    title: 'MacBook M4, HP & Dell Latitude',
+    subtitle: 'Creator Powerhouses & Clean Business Ultrabooks Ready for Pickup',
+    priceNote: 'From ₦465,000',
+    cta: 'Shop Laptops',
+    themeClass: 'slide-graphite',
+    image: './assets/macbook-spaceblack.jpg',
+    imageAlt: 'Apple MacBook Pro M4',
+    secondaryImage: './assets/dell-latitude-7430.jpg',
+    secondaryAlt: 'Dell Latitude 7430'
+  },
+  {
+    id: 'slide-android-audio',
+    route: '#/smartphones',
+    tag: 'SAMSUNG GALAXY & AUDIO',
+    title: 'Galaxy S25 Ultra & AirPods Pro',
+    subtitle: 'Titanium Android Flagships, Authentic Earbuds & 65W GaN Chargers',
+    priceNote: 'From ₦16,500',
+    cta: 'Shop Android',
+    themeClass: 'slide-emerald',
+    image: './assets/samsung-s25-ultra.jpg',
+    imageAlt: 'Samsung Galaxy S25 Ultra',
+    secondaryImage: './assets/airpods-pro-studio.jpg',
+    secondaryAlt: 'Apple AirPods Pro 3'
+  }
+];
+
 /**
- * Dynamic variant pricing engine: recalculates live when user taps Storage (64GB–1TB) or Condition (Brand New / UK Used)
+ * Dynamic variant pricing engine: recalculates live when user selects Storage (64GB–1TB) or Condition (Brand New / UK Used)
  */
 window.getVariantPricing = function getVariantPricing(product, storage, condition) {
   const base = product.price;
@@ -26,17 +112,17 @@ window.getVariantPricing = function getVariantPricing(product, storage, conditio
   if (product.conditions && product.conditions.includes('Brand New') && product.conditions.includes('UK Used')) {
     const defaultCond = product.defaultCondition || 'Brand New';
     if (defaultCond === 'Brand New' && condition === 'UK Used') {
-      price = Math.round((price * (product.ukUsedFactor || 0.76)) / 5000) * 5000;
+      price = Math.round((price * (product.ukUsedFactor || 0.78)) / 5000) * 5000;
     } else if (defaultCond === 'UK Used' && condition === 'Brand New') {
-      price = Math.round((price * (product.brandNewFactor || 1.36)) / 5000) * 5000;
+      price = Math.round((price * (product.brandNewFactor || 1.32)) / 5000) * 5000;
     }
   }
 
   let originalPrice = product.originalPrice ? product.originalPrice + storageDelta : null;
   if (originalPrice && product.defaultCondition === 'Brand New' && condition === 'UK Used') {
-    originalPrice = Math.round((originalPrice * (product.ukUsedFactor || 0.76)) / 5000) * 5000;
+    originalPrice = Math.round((originalPrice * (product.ukUsedFactor || 0.78)) / 5000) * 5000;
   } else if (originalPrice && product.defaultCondition === 'UK Used' && condition === 'Brand New') {
-    originalPrice = Math.round((originalPrice * (product.brandNewFactor || 1.36)) / 5000) * 5000;
+    originalPrice = Math.round((originalPrice * (product.brandNewFactor || 1.32)) / 5000) * 5000;
   }
 
   const discountPct =
@@ -47,9 +133,6 @@ window.getVariantPricing = function getVariantPricing(product, storage, conditio
   return { price, originalPrice, discountPct };
 };
 
-/**
- * Resolve exact image & subtle finish grade for the selected Color pill so every color click visibly changes the product!
- */
 window.getColorVisual = function getColorVisual(product, color) {
   const img = (product.colorImages && product.colorImages[color]) || product.image;
   const filter = (product.colorFilters && product.colorFilters[color]) || 'none';
@@ -57,749 +140,570 @@ window.getColorVisual = function getColorVisual(product, color) {
 };
 
 window.ZUBBY_PRODUCTS = [
-  /* ===================== IPHONES (iPhone X → 18 Pro Max) ===================== */
+  /* ======================= 1. IPHONES (11 Unique Models / 11 Unique Photos) ======================= */
   {
     id: 'iphone-18-pro-max',
-    name: 'iPhone 18 Pro Max',
+    name: 'Apple iPhone 18 Pro Max',
     brand: 'Apple',
     category: 'iphones',
     subtitle: '256GB • Deep Burgundy',
     price: 2150000,
     originalPrice: 2300000,
     rating: 5.0,
-    reviews: 28,
+    reviews: 29,
     badge: 'New',
-    badgeType: 'orange',
-    flagship: true,
-    trending: true,
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 220000, '1TB': 460000 },
-    colors: ['Deep Burgundy', 'Pearl White', 'Cosmic Orange', 'Black Titanium'],
+    colors: ['Deep Burgundy', 'Pearl White', 'Cosmic Orange', 'Space Black'],
     colorImages: {
       'Deep Burgundy': './assets/iphone-18-burgundy.jpg',
       'Pearl White': './assets/iphone-17-silver.jpg',
       'Cosmic Orange': './assets/iphone-17-orange.jpg',
-      'Black Titanium': './assets/iphone-black.jpg'
+      'Space Black': './assets/iphone-black.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.81,
-    boxTheme: 'apple-dark',
+    ukUsedFactor: 0.82,
     image: './assets/iphone-18-burgundy.jpg',
-    gallery: ['./assets/iphone-18-burgundy.jpg', './assets/iphone-17-silver.jpg', './assets/iphone-17-orange.jpg'],
     specs: {
       Display: '6.9" Super Retina XDR 120Hz ProMotion',
       Chip: 'Next-Gen Apple Pro Silicon',
-      Camera: '48MP Wide Bar Triple Pro Camera System',
+      Camera: '48MP Triple Pro Fusion Camera System',
       Network: '5G Factory Unlocked (All Nigerian Networks)',
-      Warranty: '12 Months Store & Official Warranty (Brand New)'
+      Warranty: '12 Months Verified Store Warranty'
     },
-    description:
-      'Finished in signature Deep Burgundy titanium with the wide Pro camera plateau. Available Brand New sealed with retail box or clean Grade-A UK Used.'
+    description: 'Signature Deep Burgundy Titanium flagship with wide Pro camera plateau, all-day battery life, and factory-unlocked 5G performance.'
   },
   {
     id: 'iphone-17-pro-max',
-    name: 'iPhone 17 Pro Max',
+    name: 'Apple iPhone 17 Pro Max',
     brand: 'Apple',
     category: 'iphones',
     subtitle: '256GB • Cosmic Orange',
-    price: 1880000,
-    originalPrice: 2020000,
+    price: 1845000,
+    originalPrice: 1980000,
     rating: 4.9,
-    reviews: 34,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: true,
-    trending: true,
+    reviews: 41,
+    badge: 'Hot Deal',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 200000, '1TB': 420000 },
-    colors: ['Cosmic Orange', 'Pearl White', 'Black Titanium', 'Deep Burgundy'],
+    storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 440000 },
+    colors: ['Cosmic Orange', 'Pearl White', 'Deep Burgundy', 'Space Black'],
     colorImages: {
       'Cosmic Orange': './assets/iphone-17-orange.jpg',
       'Pearl White': './assets/iphone-17-silver.jpg',
-      'Black Titanium': './assets/iphone-black.jpg',
-      'Deep Burgundy': './assets/iphone-18-burgundy.jpg'
+      'Deep Burgundy': './assets/iphone-18-burgundy.jpg',
+      'Space Black': './assets/iphone-black.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'apple-light',
+    ukUsedFactor: 0.80,
     image: './assets/iphone-17-orange.jpg',
-    gallery: ['./assets/iphone-17-orange.jpg', './assets/iphone-17-silver.jpg', './assets/iphone-black.jpg'],
     specs: {
-      Display: '6.9" Super Retina XDR 120Hz',
-      Chip: 'Apple A19 Pro',
-      Camera: '48MP Triple Pro Optical System',
-      Network: '5G Factory Unlocked'
+      Display: '6.9" Super Retina XDR OLED 120Hz',
+      Chip: 'Apple A19 Pro Chip',
+      Camera: '48MP Triple Pro Telephoto & Spatial Video',
+      Network: '5G Factory Unlocked (eSIM + Nano-SIM)',
+      Warranty: '12 Months Official & Store Warranty'
     },
-    description:
-      'Cosmic Orange titanium flagship with vapor-cooled performance, Pro camera plateau, and crisp 120Hz OLED display.'
+    description: 'The iconic Cosmic Orange iPhone 17 Pro Max delivering pro-grade photography, smooth 120Hz display, and fast USB-C transfers.'
   },
   {
     id: 'iphone-17-pro',
-    name: 'iPhone 17 Pro',
+    name: 'Apple iPhone 17 Pro',
     brand: 'Apple',
     category: 'iphones',
-    subtitle: '256GB • Pearl White',
-    price: 1620000,
-    originalPrice: 1740000,
+    subtitle: '256GB • Pearl White Titanium',
+    price: 1802000,
+    originalPrice: 1920000,
     rating: 4.9,
-    reviews: 29,
+    reviews: 24,
     badge: 'New',
-    badgeType: 'orange',
-    flagship: true,
-    trending: false,
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 380000 },
-    colors: ['Pearl White', 'Cosmic Orange', 'Black Titanium'],
+    storageDelta: { '256GB': 0, '512GB': 190000, '1TB': 390000 },
+    colors: ['Pearl White', 'Cosmic Orange', 'Space Black'],
     colorImages: {
       'Pearl White': './assets/iphone-17-silver.jpg',
       'Cosmic Orange': './assets/iphone-17-orange.jpg',
-      'Black Titanium': './assets/iphone-black.jpg'
+      'Space Black': './assets/iphone-black.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'apple-light',
+    ukUsedFactor: 0.80,
     image: './assets/iphone-17-silver.jpg',
-    gallery: ['./assets/iphone-17-silver.jpg', './assets/iphone-17-orange.jpg'],
     specs: {
-      Display: '6.3" Super Retina XDR 120Hz',
-      Chip: 'Apple A19 Pro',
-      Camera: '48MP Triple Pro Array',
-      Network: '5G Factory Unlocked'
+      Display: '6.3" Super Retina XDR 120Hz ProMotion',
+      Chip: 'Apple A19 Pro Chip',
+      Camera: '48MP Main + 48MP Ultra Wide + 5x Telephoto',
+      Network: '5G Factory Unlocked',
+      Warranty: '12 Months Store Warranty'
     },
-    description:
-      'Clean Pearl White silver-titanium finish with flagship Pro performance in a compact 6.3-inch body.'
-  },
-  {
-    id: 'iphone-17',
-    name: 'iPhone 17',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '128GB • Midnight Black',
-    price: 1220000,
-    originalPrice: 1320000,
-    rating: 4.8,
-    reviews: 41,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['128GB', '256GB', '512GB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 135000, '512GB': 285000 },
-    colors: ['Midnight Black', 'Pearl White', 'Sierra Blue'],
-    colorImages: {
-      'Midnight Black': './assets/iphone-black.jpg',
-      'Pearl White': './assets/iphone-17-silver.jpg',
-      'Sierra Blue': './assets/iphone-13-blue.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.79,
-    boxTheme: 'apple-light',
-    image: './assets/iphone-black.jpg',
-    gallery: ['./assets/iphone-black.jpg', './assets/iphone-17-silver.jpg'],
-    specs: {
-      Display: '6.3" OLED 120Hz',
-      Chip: 'Apple A19',
-      Camera: '48MP Dual Fusion Camera',
-      Network: '5G Factory Unlocked'
-    },
-    description:
-      'Sleek matte Midnight Black iPhone 17 with smooth 120Hz display and all-day battery life.'
+    description: 'Compact Pro power in Pearl White Titanium with crisp 6.3-inch ProMotion display and flagship camera versatility.'
   },
   {
     id: 'iphone-16-pro-max',
-    name: 'iPhone 16 Pro Max',
+    name: 'Apple iPhone 16 Pro Max',
     brand: 'Apple',
     category: 'iphones',
     subtitle: '256GB • Natural Titanium',
-    price: 1650000,
-    originalPrice: 1790000,
-    rating: 5.0,
-    reviews: 82,
+    price: 1520000,
+    originalPrice: 1650000,
+    rating: 4.9,
+    reviews: 53,
     badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 190000, '1TB': 380000 },
-    colors: ['Natural Titanium', 'White Titanium', 'Black Titanium', 'Desert Titanium'],
+    storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 375000 },
+    colors: ['Natural Titanium', 'Space Black', 'Blue Titanium'],
     colorImages: {
       'Natural Titanium': './assets/iphone-16-pro.jpg',
-      'White Titanium': './assets/iphone-17-silver.jpg',
-      'Black Titanium': './assets/iphone-black.jpg',
-      'Desert Titanium': './assets/iphone-16-pro.jpg'
-    },
-    colorFilters: {
-      'Desert Titanium': 'sepia(0.28) saturate(1.18) brightness(1.02)'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.76,
-    boxTheme: 'apple-dark',
-    image: './assets/iphone-16-pro.jpg',
-    gallery: ['./assets/iphone-16-pro.jpg', './assets/iphone-black.jpg', './assets/iphone-17-silver.jpg'],
-    specs: {
-      Display: '6.9" Super Retina XDR 120Hz',
-      Chip: 'Apple A18 Pro',
-      Camera: '48MP Fusion + 5× Telephoto',
-      Body: 'Grade 5 Aerospace Titanium'
-    },
-    description:
-      'Authentic Natural Titanium iPhone 16 Pro Max — switch between Brand New Sealed (₦1,650,000) and clean UK Used (₦1,255,000).'
-  },
-  {
-    id: 'iphone-15-pro-max',
-    name: 'iPhone 15 Pro Max',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '256GB • Natural Titanium',
-    price: 980000,
-    originalPrice: 1080000,
-    rating: 4.9,
-    reviews: 67,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 155000, '1TB': 310000 },
-    colors: ['Natural Titanium', 'Blue Titanium', 'Black Titanium'],
-    colorImages: {
-      'Natural Titanium': './assets/iphone-16-pro.jpg',
-      'Blue Titanium': './assets/iphone-13-blue.jpg',
-      'Black Titanium': './assets/iphone-black.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.45,
-    boxTheme: 'apple-dark',
-    image: './assets/iphone-16-pro.jpg',
-    gallery: ['./assets/iphone-16-pro.jpg', './assets/iphone-13-blue.jpg'],
-    specs: {
-      Display: '6.7" Super Retina XDR 120Hz',
-      Chip: 'Apple A17 Pro · USB-C',
-      Camera: '48MP + 5× Optical Zoom',
-      Status: 'Factory Unlocked · Clean Battery Health'
-    },
-    description:
-      'Clean UK Used iPhone 15 Pro Max starting at ₦980,000, or choose Brand New Sealed with carton.'
-  },
-  {
-    id: 'iphone-14-pro-max',
-    name: 'iPhone 14 Pro Max',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '128GB • Deep Purple',
-    price: 780000,
-    originalPrice: 860000,
-    rating: 4.9,
-    reviews: 59,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['128GB', '256GB', '512GB', '1TB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 95000, '512GB': 195000, '1TB': 320000 },
-    colors: ['Deep Purple', 'Space Black', 'Silver', 'Gold'],
-    colorImages: {
-      'Deep Purple': './assets/iphone-14-purple.jpg',
       'Space Black': './assets/iphone-black.jpg',
-      Silver: './assets/iphone-17-silver.jpg',
-      Gold: './assets/iphone-16-pro.jpg'
-    },
-    colorFilters: {
-      Gold: 'sepia(0.35) saturate(1.3) brightness(1.03)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.48,
-    boxTheme: 'apple-dark',
-    image: './assets/iphone-14-purple.jpg',
-    gallery: ['./assets/iphone-14-purple.jpg', './assets/iphone-black.jpg'],
-    specs: {
-      Display: '6.7" Dynamic Island ProMotion 120Hz',
-      Chip: 'Apple A16 Bionic',
-      Camera: '48MP Triple Pro Camera',
-      Status: 'Clean UK Used · Original Screen & Face ID'
-    },
-    description:
-      'Iconic Deep Purple iPhone 14 Pro Max with Dynamic Island and crisp 48MP triple lenses.'
-  },
-  {
-    id: 'iphone-13-pro',
-    name: 'iPhone 13 Pro',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '128GB • Sierra Blue',
-    price: 485000,
-    originalPrice: 540000,
-    rating: 4.8,
-    reviews: 73,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['128GB', '256GB', '512GB', '1TB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 65000, '512GB': 140000, '1TB': 220000 },
-    colors: ['Sierra Blue', 'Graphite', 'Silver'],
-    colorImages: {
-      'Sierra Blue': './assets/iphone-13-blue.jpg',
-      Graphite: './assets/iphone-black.jpg',
-      Silver: './assets/iphone-16-pro.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.45,
-    boxTheme: 'apple-dark',
-    image: './assets/iphone-13-blue.jpg',
-    gallery: ['./assets/iphone-13-blue.jpg', './assets/iphone-black.jpg'],
-    specs: {
-      Display: '6.1" 120Hz ProMotion OLED',
-      Chip: 'Apple A15 Bionic',
-      Camera: 'Triple 12MP Macro & Cinematic Mode',
-      Status: 'Direct Clean UK Used · Factory Unlocked'
-    },
-    description:
-      'Signature Sierra Blue iPhone 13 Pro with smooth 120Hz ProMotion display and strong battery life.'
-  },
-  {
-    id: 'iphone-12-pro',
-    name: 'iPhone 12 Pro',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '128GB • Pacific Blue',
-    price: 375000,
-    originalPrice: 425000,
-    rating: 4.8,
-    reviews: 64,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['128GB', '256GB', '512GB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 50000, '512GB': 110000 },
-    colors: ['Pacific Blue', 'Graphite', 'Silver'],
-    colorImages: {
-      'Pacific Blue': './assets/iphone-13-blue.jpg',
-      Graphite: './assets/iphone-black.jpg',
-      Silver: './assets/iphone-16-pro.jpg'
-    },
-    colorFilters: {
-      'Pacific Blue': 'brightness(0.92) saturate(1.18)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.42,
-    boxTheme: 'apple-dark',
-    image: './assets/iphone-13-blue.jpg',
-    gallery: ['./assets/iphone-13-blue.jpg', './assets/iphone-black.jpg'],
-    specs: {
-      Display: '6.1" Super Retina XDR OLED',
-      Chip: 'Apple A14 Bionic · 5G',
-      Camera: 'Triple 12MP + LiDAR Scanner'
-    },
-    description:
-      'Stainless-steel Pro iPhone with triple camera array, LiDAR portrait focus, and 5G connectivity.'
-  },
-  {
-    id: 'iphone-12',
-    name: 'iPhone 12',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '64GB • Glossy Black',
-    price: 305000,
-    originalPrice: 345000,
-    rating: 4.7,
-    reviews: 88,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['64GB', '128GB', '256GB'],
-    defaultStorage: '64GB',
-    storageDelta: { '64GB': 0, '128GB': 45000, '256GB': 95000 },
-    colors: ['Black', 'Blue', 'White'],
-    colorImages: {
-      Black: './assets/iphone-11-12-dual.jpg',
-      Blue: './assets/iphone-11-12-dual.jpg',
-      White: './assets/iphone-11-12-dual.jpg'
-    },
-    colorFilters: {
-      Blue: 'hue-rotate(195deg) saturate(1.5) brightness(1.06)',
-      White: 'brightness(1.22) contrast(0.95)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.42,
-    boxTheme: 'apple-light',
-    image: './assets/iphone-11-12-dual.jpg',
-    gallery: ['./assets/iphone-11-12-dual.jpg'],
-    specs: {
-      Display: '6.1" Super Retina XDR OLED',
-      Chip: 'Apple A14 Bionic · 5G',
-      Camera: 'Dual 12MP Wide & Ultra-Wide'
-    },
-    description:
-      'Flat-edge dual-camera iPhone 12 with crisp OLED screen, MagSafe, and clean UK-used grading.'
-  },
-  {
-    id: 'iphone-11',
-    name: 'iPhone 11',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '64GB • Black',
-    price: 255000,
-    originalPrice: 290000,
-    rating: 4.8,
-    reviews: 112,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['64GB', '128GB', '256GB'],
-    defaultStorage: '64GB',
-    storageDelta: { '64GB': 0, '128GB': 40000, '256GB': 85000 },
-    colors: ['Black', 'Purple', 'White'],
-    colorImages: {
-      Black: './assets/iphone-11-12-dual.jpg',
-      Purple: './assets/iphone-11-12-dual.jpg',
-      White: './assets/iphone-11-12-dual.jpg'
-    },
-    colorFilters: {
-      Purple: 'hue-rotate(255deg) saturate(1.35) brightness(1.08)',
-      White: 'brightness(1.2) contrast(0.94)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.44,
-    boxTheme: 'apple-light',
-    image: './assets/iphone-11-12-dual.jpg',
-    gallery: ['./assets/iphone-11-12-dual.jpg'],
-    specs: {
-      Display: '6.1" Liquid Retina HD',
-      Chip: 'Apple A13 Bionic',
-      Camera: 'Dual 12MP 4K60 Camera'
-    },
-    description:
-      'Reliable dual-camera everyday iPhone with strong battery life, untouched screen, and working Face ID.'
-  },
-  {
-    id: 'iphone-xs-max',
-    name: 'iPhone XS Max',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '64GB • Space Grey',
-    price: 220000,
-    originalPrice: 250000,
-    rating: 4.7,
-    reviews: 54,
-    badge: 'Budget Pick',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['64GB', '256GB', '512GB'],
-    defaultStorage: '64GB',
-    storageDelta: { '64GB': 0, '256GB': 40000, '512GB': 80000 },
-    colors: ['Space Grey', 'Gold', 'Silver'],
-    colorImages: {
-      'Space Grey': './assets/iphone-x-xs.jpg',
-      Gold: './assets/iphone-x-xs.jpg',
-      Silver: './assets/iphone-x-xs.jpg'
-    },
-    colorFilters: {
-      Gold: 'sepia(0.38) saturate(1.35) brightness(1.08)',
-      Silver: 'brightness(1.18) saturate(0.75)'
-    },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/iphone-x-xs.jpg',
-    gallery: ['./assets/iphone-x-xs.jpg'],
-    specs: {
-      Display: '6.5" Super Retina OLED',
-      Chip: 'Apple A12 Bionic',
-      Camera: 'Vertical Dual 12MP Portrait Camera'
-    },
-    description:
-      'Large 6.5-inch OLED display with classic stainless-steel vertical dual-lens camera design.'
-  },
-  {
-    id: 'iphone-x',
-    name: 'iPhone X',
-    brand: 'Apple',
-    category: 'iphones',
-    subtitle: '64GB • Space Grey',
-    price: 180000,
-    originalPrice: 205000,
-    rating: 4.6,
-    reviews: 49,
-    badge: 'Entry',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['64GB', '256GB'],
-    defaultStorage: '64GB',
-    storageDelta: { '64GB': 0, '256GB': 35000 },
-    colors: ['Space Grey', 'Silver'],
-    colorImages: {
-      'Space Grey': './assets/iphone-x-xs.jpg',
-      Silver: './assets/iphone-x-xs.jpg'
-    },
-    colorFilters: {
-      Silver: 'brightness(1.2) saturate(0.7)'
-    },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/iphone-x-xs.jpg',
-    gallery: ['./assets/iphone-x-xs.jpg'],
-    specs: {
-      Display: '5.8" Super Retina OLED',
-      Chip: 'Apple A11 Bionic',
-      Camera: 'Vertical Dual 12MP OIS'
-    },
-    description:
-      'Clean, compact OLED iPhone tested for screen clarity, Face ID, and smooth daily use.'
-  },
-
-  /* ===================== SAMSUNG SMARTPHONES ===================== */
-  {
-    id: 'samsung-s25-ultra',
-    name: 'Samsung Galaxy S25 Ultra 5G',
-    brand: 'Samsung',
-    category: 'smartphones',
-    subtitle: '256GB • Titanium Grey',
-    price: 1680000,
-    originalPrice: 1820000,
-    rating: 4.9,
-    reviews: 44,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 390000 },
-    colors: ['Titanium Grey', 'Titanium Black', 'Titanium Silver'],
-    colorImages: {
-      'Titanium Grey': './assets/samsung-s25-ultra.jpg',
-      'Titanium Black': './assets/samsung-s25-ultra.jpg',
-      'Titanium Silver': './assets/samsung-s25-ultra.jpg'
-    },
-    colorFilters: {
-      'Titanium Black': 'brightness(0.84) contrast(1.12)',
-      'Titanium Silver': 'brightness(1.1) saturate(0.75)'
+      'Blue Titanium': './assets/iphone-15-pro-max.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
     ukUsedFactor: 0.78,
-    boxTheme: 'samsung-dark',
-    image: './assets/samsung-s25-ultra.jpg',
-    gallery: ['./assets/samsung-s25-ultra.jpg'],
+    image: './assets/iphone-16-pro.jpg',
     specs: {
-      Display: '6.9" Dynamic AMOLED 2X 120Hz',
-      Processor: 'Snapdragon 8 Elite for Galaxy',
-      Camera: '200MP Quad Telephoto + S-Pen',
-      Battery: '5000mAh · 45W Fast Charge'
+      Display: '6.9" Super Retina XDR 120Hz',
+      Chip: 'Apple A18 Pro Chip',
+      Camera: '48MP Fusion + Dedicated Camera Control',
+      Battery: 'Up to 33 hrs Video Playback',
+      Network: '5G Factory Unlocked'
     },
-    description:
-      'Samsung’s flagship powerhouse with 200MP camera, integrated S-Pen, and full Nigerian 5G support.'
+    description: 'Grade-5 Natural Titanium chassis with dedicated Camera Control button, 4K 120fps Dolby Vision, and industry-leading battery life.'
   },
   {
-    id: 'samsung-s24-ultra',
-    name: 'Samsung Galaxy S24 Ultra 5G',
-    brand: 'Samsung',
-    category: 'smartphones',
-    subtitle: '256GB • Titanium Grey',
-    price: 1260000,
-    originalPrice: 1380000,
-    rating: 4.9,
-    reviews: 52,
-    badge: 'Popular',
+    id: 'iphone-15-pro-max',
+    name: 'Apple iPhone 15 Pro Max',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '256GB • Blue Titanium',
+    price: 1220000,
+    originalPrice: 1340000,
+    rating: 4.8,
+    reviews: 67,
+    badge: 'Top Seller',
     badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    hotDeal: true,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 150000, '1TB': 320000 },
-    colors: ['Titanium Grey', 'Titanium Black', 'Titanium Violet'],
+    storageDelta: { '256GB': 0, '512GB': 160000, '1TB': 320000 },
+    colors: ['Blue Titanium', 'Natural Titanium', 'Space Black'],
     colorImages: {
-      'Titanium Grey': './assets/samsung-s25-ultra.jpg',
-      'Titanium Black': './assets/samsung-s25-ultra.jpg',
-      'Titanium Violet': './assets/samsung-s25-ultra.jpg'
-    },
-    colorFilters: {
-      'Titanium Black': 'brightness(0.84) contrast(1.12)',
-      'Titanium Violet': 'hue-rotate(250deg) saturate(1.25)'
+      'Blue Titanium': './assets/iphone-15-pro-max.jpg',
+      'Natural Titanium': './assets/iphone-16-pro.jpg',
+      'Space Black': './assets/iphone-black.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.76,
-    boxTheme: 'samsung-dark',
-    image: './assets/samsung-s25-ultra.jpg',
-    gallery: ['./assets/samsung-s25-ultra.jpg'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.24,
+    image: './assets/iphone-15-pro-max.jpg',
     specs: {
-      Display: '6.8" Flat Anti-Reflective AMOLED',
-      Processor: 'Snapdragon 8 Gen 3 · Galaxy AI',
-      Camera: '200MP Quad Camera + S-Pen'
+      Display: '6.7" Super Retina XDR 120Hz Dynamic Island',
+      Chip: 'Apple A17 Pro (3nm)',
+      Camera: '48MP Main + 5x Tetraprism Optical Zoom',
+      Port: 'USB-C 10Gb/s + Action Button',
+      Condition: 'Clean Grade-A UK Used or Brand New Sealed'
     },
-    description:
-      'Titanium build with Galaxy AI, crisp flat anti-glare AMOLED display, and S-Pen included.'
+    description: 'Brushed Blue Titanium build with USB-C, customizable Action Button, and 5x optical telephoto zoom tested for 100% Face ID and battery health.'
   },
   {
-    id: 'samsung-s23-ultra',
-    name: 'Samsung Galaxy S23 Ultra 5G',
-    brand: 'Samsung',
-    category: 'smartphones',
-    subtitle: '256GB • Phantom Black',
-    price: 720000,
-    originalPrice: 790000,
+    id: 'iphone-14-pro-max',
+    name: 'Apple iPhone 14 Pro Max',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '256GB • Space Black',
+    price: 865000,
+    originalPrice: 940000,
     rating: 4.8,
-    reviews: 61,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB'],
+    reviews: 59,
+    badge: 'UK Used',
+    badgeType: 'dark',
+    hotDeal: false,
+    featured: true,
+    storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 110000 },
-    colors: ['Phantom Black', 'Cream', 'Green'],
+    storageDelta: { '128GB': -75000, '256GB': 0, '512GB': 125000 },
+    colors: ['Space Black', 'Deep Purple'],
     colorImages: {
-      'Phantom Black': './assets/samsung-s25-ultra.jpg',
-      Cream: './assets/samsung-s25-ultra.jpg',
-      Green: './assets/samsung-s25-ultra.jpg'
-    },
-    colorFilters: {
-      'Phantom Black': 'brightness(0.84) contrast(1.1)',
-      Cream: 'sepia(0.22) brightness(1.08)',
-      Green: 'hue-rotate(85deg) saturate(1.15)'
+      'Space Black': './assets/iphone-black.jpg',
+      'Deep Purple': './assets/iphone-14-purple.jpg'
     },
     conditions: ['UK Used', 'Brand New'],
     defaultCondition: 'UK Used',
-    brandNewFactor: 1.35,
-    boxTheme: 'samsung-dark',
-    image: './assets/samsung-s25-ultra.jpg',
-    gallery: ['./assets/samsung-s25-ultra.jpg'],
+    brandNewFactor: 1.28,
+    image: './assets/iphone-black.jpg',
     specs: {
-      Display: '6.8" Dynamic AMOLED 2X 120Hz',
-      Processor: 'Snapdragon 8 Gen 2',
-      Camera: '200MP + 10× Optical Periscope Zoom'
+      Display: '6.7" Always-On Super Retina XDR 120Hz',
+      Chip: 'Apple A16 Bionic',
+      Camera: '48MP ProRAW Triple Camera System',
+      Security: '100% Working Face ID & True Tone',
+      Network: '5G Factory Unlocked'
     },
-    description:
-      'Incredible value flagship Samsung with 100× Space Zoom, S-Pen, and spotless UK Used condition.'
+    description: 'Matte Space Black stainless steel flagship with Dynamic Island, 48MP main sensor, and big 6.7-inch display — verified clean UK Used.'
   },
   {
-    id: 'galaxy-z-flip-6',
-    name: 'Samsung Galaxy Z Flip 6 5G',
+    id: 'iphone-14-pro',
+    name: 'Apple iPhone 14 Pro',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '128GB • Deep Purple',
+    price: 746000,
+    originalPrice: 810000,
+    rating: 4.8,
+    reviews: 48,
+    badge: 'Hot Deal',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 75000, '512GB': 160000 },
+    colors: ['Deep Purple', 'Space Black'],
+    colorImages: {
+      'Deep Purple': './assets/iphone-14-purple.jpg',
+      'Space Black': './assets/iphone-black.jpg'
+    },
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.28,
+    image: './assets/iphone-14-purple.jpg',
+    specs: {
+      Display: '6.1" Super Retina XDR 120Hz Dynamic Island',
+      Chip: 'Apple A16 Bionic',
+      Camera: '48MP Main + Telephoto + Ultra Wide',
+      Network: '5G Factory Unlocked',
+      Inspection: 'Full Diagnostics & Battery Checked'
+    },
+    description: 'Signature Deep Purple iPhone 14 Pro with smooth 120Hz display, Dynamic Island, and crisp 48MP portraits.'
+  },
+  {
+    id: 'iphone-13-pro',
+    name: 'Apple iPhone 13 Pro',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '256GB • Sierra Blue',
+    price: 645000,
+    originalPrice: 705000,
+    rating: 4.8,
+    reviews: 62,
+    badge: 'Popular',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '128GB': -55000, '256GB': 0, '512GB': 110000 },
+    colors: ['Sierra Blue', 'Space Black'],
+    colorImages: {
+      'Sierra Blue': './assets/iphone-13-blue.jpg',
+      'Space Black': './assets/iphone-black.jpg'
+    },
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.30,
+    image: './assets/iphone-13-blue.jpg',
+    specs: {
+      Display: '6.1" ProMotion 120Hz OLED',
+      Chip: 'Apple A15 Bionic (5-core GPU)',
+      Camera: 'Triple 12MP Pro System w/ Macro Mode',
+      Network: '5G Factory Unlocked',
+      Inspection: 'Clean Original Parts • No Repairs'
+    },
+    description: 'Fan-favorite Sierra Blue iPhone 13 Pro with 120Hz ProMotion screen, Cinematic video mode, and surgical-grade stainless steel frame.'
+  },
+  {
+    id: 'iphone-12-pro-max',
+    name: 'Apple iPhone 12 Pro Max',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '128GB • Pacific Blue',
+    price: 484000,
+    originalPrice: 530000,
+    rating: 4.7,
+    reviews: 74,
+    badge: 'Hot Deal',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 55000, '512GB': 110000 },
+    colors: ['Pacific Blue', 'Space Black'],
+    colorImages: {
+      'Pacific Blue': './assets/iphone-12-pro-max.jpg',
+      'Space Black': './assets/iphone-black.jpg'
+    },
+    conditions: ['UK Used'],
+    defaultCondition: 'UK Used',
+    image: './assets/iphone-12-pro-max.jpg',
+    specs: {
+      Display: '6.7" Super Retina XDR OLED',
+      Chip: 'Apple A14 Bionic 5G',
+      Camera: 'Triple 12MP Pro + LiDAR Scanner',
+      Battery: 'Strong Battery Health Verified',
+      Network: 'Factory Unlocked (All Sims)'
+    },
+    description: 'Big-screen Pacific Blue iPhone 12 Pro Max with LiDAR portrait camera, Ceramic Shield front, and dependable all-day performance.'
+  },
+  {
+    id: 'iphone-12',
+    name: 'Apple iPhone 12',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '128GB • Midnight Black',
+    price: 312000,
+    originalPrice: 350000,
+    rating: 4.7,
+    reviews: 88,
+    badge: 'Value',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
+    storages: ['64GB', '128GB', '256GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '64GB': -30000, '128GB': 0, '256GB': 45000 },
+    colors: ['Midnight Black'],
+    conditions: ['UK Used'],
+    defaultCondition: 'UK Used',
+    image: './assets/iphone-11-12-dual.jpg',
+    specs: {
+      Display: '6.1" Super Retina XDR OLED',
+      Chip: 'Apple A14 Bionic 5G',
+      Camera: 'Dual 12MP Wide & Ultra Wide (Night Mode)',
+      Charging: 'MagSafe & Fast USB-C Lightning',
+      Network: 'Factory Unlocked'
+    },
+    description: 'Flat-edge OLED iPhone 12 with 5G support, sharp dual cameras, and sleek lightweight design — thoroughly checked at Zubby Teck.'
+  },
+  {
+    id: 'iphone-xs-max',
+    name: 'Apple iPhone XS Max',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '64GB • Space Gray',
+    price: 245000,
+    originalPrice: 275000,
+    rating: 4.6,
+    reviews: 51,
+    badge: 'Budget Pro',
+    badgeType: 'dark',
+    hotDeal: false,
+    featured: false,
+    storages: ['64GB', '256GB'],
+    defaultStorage: '64GB',
+    storageDelta: { '64GB': 0, '256GB': 38000 },
+    colors: ['Space Gray'],
+    conditions: ['UK Used'],
+    defaultCondition: 'UK Used',
+    image: './assets/iphone-x-xs.jpg',
+    specs: {
+      Display: '6.5" Super Retina OLED',
+      Chip: 'Apple A12 Bionic',
+      Camera: 'Dual 12MP Telephoto + Wide',
+      Security: 'Verified Face ID & True Tone',
+      Network: 'Factory Unlocked 4G LTE'
+    },
+    description: 'Clean Grade-A iPhone XS Max featuring a vibrant 6.5-inch OLED display, stainless steel rails, and reliable everyday speed.'
+  },
+
+  /* ======================= 2. ANDROID SMARTPHONES (5 Unique Models / 5 Unique Photos) ======================= */
+  {
+    id: 'samsung-s25-ultra',
+    name: 'Samsung Galaxy S25 Ultra',
     brand: 'Samsung',
     category: 'smartphones',
-    subtitle: '256GB • Deep Purple',
-    price: 1120000,
-    originalPrice: 1250000,
-    rating: 4.8,
-    reviews: 27,
-    badge: 'Foldable',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB'],
+    subtitle: '256GB • Titanium Gray • S-Pen',
+    price: 1350000,
+    originalPrice: 1460000,
+    rating: 5.0,
+    reviews: 37,
+    badge: 'New',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 140000 },
-    colors: ['Deep Purple', 'Silver Shadow', 'Crafted Black'],
+    storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 360000 },
+    colors: ['Titanium Gray', 'Phantom Green'],
     colorImages: {
-      'Deep Purple': './assets/galaxy-z-flip.jpg',
-      'Silver Shadow': './assets/galaxy-z-flip.jpg',
-      'Crafted Black': './assets/galaxy-z-flip.jpg'
-    },
-    colorFilters: {
-      'Silver Shadow': 'saturate(0.18) brightness(1.1)',
-      'Crafted Black': 'saturate(0.25) brightness(0.82) contrast(1.12)'
+      'Titanium Gray': './assets/samsung-s25-ultra.jpg',
+      'Phantom Green': './assets/samsung-s23-ultra.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.77,
-    boxTheme: 'samsung-dark',
-    image: './assets/galaxy-z-flip.jpg',
-    gallery: ['./assets/galaxy-z-flip.jpg'],
+    ukUsedFactor: 0.79,
+    image: './assets/samsung-s25-ultra.jpg',
     specs: {
-      Display: '6.7" Foldable AMOLED 120Hz + FlexWindow',
-      Processor: 'Snapdragon 8 Gen 3',
-      Camera: '50MP Pro FlexCam'
+      Display: '6.9" Dynamic AMOLED 2X 120Hz Anti-Reflective',
+      Processor: 'Snapdragon 8 Elite for Galaxy',
+      Camera: '200MP Quad Camera + 100x Space Zoom',
+      Stylus: 'Built-in S-Pen + Galaxy AI Suite',
+      Battery: '5,000mAh w/ 45W Super Fast Charging'
     },
-    description:
-      'Pocket-sized luxury foldable with smooth hinge and bright AMOLED cover screen.'
+    description: 'Samsung’s ultimate 200MP Titanium flagship packed with built-in S-Pen, Snapdragon 8 Elite performance, and Galaxy AI tools.'
+  },
+  {
+    id: 'samsung-z-flip-6',
+    name: 'Samsung Galaxy Z Flip 6',
+    brand: 'Samsung',
+    category: 'smartphones',
+    subtitle: '256GB • Crafted Black Foldable',
+    price: 960000,
+    originalPrice: 1050000,
+    rating: 4.8,
+    reviews: 21,
+    badge: 'Foldable',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
+    storages: ['256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 130000 },
+    colors: ['Crafted Black'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.78,
+    image: './assets/galaxy-z-flip.jpg',
+    specs: {
+      Display: '6.7" Foldable Dynamic AMOLED 2X 120Hz',
+      CoverScreen: '3.4" FlexWindow Super AMOLED',
+      Processor: 'Snapdragon 8 Gen 3 • 12GB RAM',
+      Camera: '50MP FlexCam Auto-Zoom',
+      Durability: 'Armor Aluminum & IP48 Water Resistance'
+    },
+    description: 'Pocket-sized flagship foldable with upgraded 50MP FlexCam, crisp outer cover screen, and 12GB RAM multitasking.'
+  },
+  {
+    id: 'samsung-s23-ultra',
+    name: 'Samsung Galaxy S23 Ultra',
+    brand: 'Samsung',
+    category: 'smartphones',
+    subtitle: '256GB • Phantom Green • S-Pen',
+    price: 695000,
+    originalPrice: 760000,
+    rating: 4.9,
+    reviews: 64,
+    badge: 'Hot Deal',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 95000 },
+    colors: ['Phantom Green', 'Titanium Gray'],
+    colorImages: {
+      'Phantom Green': './assets/samsung-s23-ultra.jpg',
+      'Titanium Gray': './assets/samsung-s25-ultra.jpg'
+    },
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.32,
+    image: './assets/samsung-s23-ultra.jpg',
+    specs: {
+      Display: '6.8" QHD+ Dynamic AMOLED 2X 120Hz',
+      Processor: 'Snapdragon 8 Gen 2 for Galaxy',
+      Camera: '200MP Main + 10x Optical Periscope Zoom',
+      Stylus: 'Integrated S-Pen Included',
+      Battery: '5,000mAh All-Day Endurance'
+    },
+    description: 'Nigeria’s most sought-after Android powerhouse — 200MP Nightography zoom, S-Pen productivity, and spotless UK Used grade.'
   },
   {
     id: 'samsung-a55-5g',
     name: 'Samsung Galaxy A55 5G',
     brand: 'Samsung',
     category: 'smartphones',
-    subtitle: '128GB • Awesome Navy',
-    price: 465000,
-    originalPrice: 510000,
+    subtitle: '256GB • Awesome Iceblue',
+    price: 415000,
+    originalPrice: 455000,
     rating: 4.8,
-    reviews: 49,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    reviews: 44,
+    badge: 'Popular',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
     storages: ['128GB', '256GB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 65000 },
-    colors: ['Awesome Navy', 'Awesome Iceblue', 'Awesome Lilac'],
-    colorImages: {
-      'Awesome Navy': './assets/samsung-s25-ultra.jpg',
-      'Awesome Iceblue': './assets/samsung-s25-ultra.jpg',
-      'Awesome Lilac': './assets/samsung-s25-ultra.jpg'
-    },
-    colorFilters: {
-      'Awesome Navy': 'hue-rotate(190deg) brightness(0.88)',
-      'Awesome Iceblue': 'hue-rotate(175deg) brightness(1.08) saturate(1.15)',
-      'Awesome Lilac': 'hue-rotate(255deg) brightness(1.06)'
-    },
-    conditions: ['Brand New', 'UK Used'],
+    defaultStorage: '256GB',
+    storageDelta: { '128GB': -40000, '256GB': 0 },
+    colors: ['Awesome Iceblue'],
+    conditions: ['Brand New'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.78,
-    boxTheme: 'samsung-light',
-    image: './assets/samsung-s25-ultra.jpg',
-    gallery: ['./assets/samsung-s25-ultra.jpg'],
+    image: './assets/samsung-a55.jpg',
     specs: {
-      Display: '6.6" Super AMOLED 120Hz',
-      Battery: '5000mAh · IP67 Water Resistant',
-      Camera: '50MP OIS Triple Camera'
+      Display: '6.6" 120Hz Super AMOLED Gorilla Glass Victus+',
+      Memory: '8GB RAM • Expandable microSD',
+      Camera: '50MP OIS Triple Rear + 32MP Selfie',
+      Build: 'Brushed Metal Frame • IP67 Water Resistant',
+      Battery: '5,000mAh 2-Day Battery'
     },
-    description:
-      'Brushed aluminum frame, IP67 water resistance, and 120Hz Super AMOLED at a friendly price.'
+    description: 'Metal-framed mid-range star in Awesome Iceblue with IP67 water resistance, OIS camera, and vibrant 120Hz AMOLED screen.'
+  },
+  {
+    id: 'redmi-note-14-pro',
+    name: 'Xiaomi Redmi Note 14 Pro 5G',
+    brand: 'Xiaomi',
+    category: 'smartphones',
+    subtitle: '256GB • Midnight Aurora',
+    price: 378000,
+    originalPrice: 415000,
+    rating: 4.8,
+    reviews: 39,
+    badge: '5G Value',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 58000 },
+    colors: ['Midnight Aurora'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/redmi-note-14-pro.jpg',
+    specs: {
+      Display: '6.67" 1.5K Curved AMOLED 120Hz',
+      Memory: '8GB / 12GB RAM • 5G Dual SIM',
+      Camera: '200MP Pro-Grade AI Camera w/ OIS',
+      Battery: '5,110mAh + 45W Turbo Charger in Box',
+      Protection: 'IP68 Dust & Water Resistant'
+    },
+    description: 'Curved 1.5K AMOLED display, 200MP OIS camera, and rapid 45W charging — unbeatable Android performance under ₦400k.'
   },
 
-  /* ===================== MAC & LAPTOPS (Apple 2019–2026, HP, Dell, Lenovo) ===================== */
+  /* ======================= 3. MACBOOKS & LAPTOPS (8 Unique Models / 8 Unique Photos) ======================= */
   {
-    id: 'macbook-pro-2026-m5',
-    name: 'MacBook Pro 14" M5 (2026)',
+    id: 'macbook-pro-m4',
+    name: 'Apple MacBook Pro M4 (14-inch)',
     brand: 'Apple',
     category: 'laptops',
-    subtitle: '512GB • Space Black',
-    price: 2580000,
-    originalPrice: 2780000,
+    subtitle: '16GB RAM • 512GB SSD • Space Black',
+    price: 2350000,
+    originalPrice: 2520000,
     rating: 5.0,
-    reviews: 31,
-    badge: '2026 New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: true,
+    reviews: 27,
+    badge: 'New',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 350000 },
+    storageDelta: { '512GB': 0, '1TB': 340000 },
     colors: ['Space Black', 'Silver'],
     colorImages: {
       'Space Black': './assets/macbook-spaceblack.jpg',
@@ -808,1474 +712,603 @@ window.ZUBBY_PRODUCTS = [
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
     ukUsedFactor: 0.82,
-    boxTheme: 'apple-light',
     image: './assets/macbook-spaceblack.jpg',
-    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
     specs: {
-      Model: '2026 Latest Edition · Apple M5 Chip',
-      Memory: '16GB / 24GB Unified RAM',
-      Display: '14.2" Liquid Retina XDR 120Hz',
+      Display: '14.2" Liquid Retina XDR 120Hz ProMotion',
+      Chip: 'Apple M4 (10-Core CPU, 10-Core GPU)',
+      Memory: '16GB Unified Memory • 512GB NVMe SSD',
+      Ports: 'MagSafe 3, 3x Thunderbolt 4, HDMI, SDXC',
       Battery: 'Up to 24 Hours Battery Life'
     },
-    description:
-      'The latest 2026 MacBook Pro built for developers, creators, and heavy pro workflows — available Brand New sealed with retail carton or mint UK Used.'
+    description: 'Built for video editors, engineers, and power creators in anodized Space Black with blazing M4 silicon and 24-hour battery.'
   },
   {
-    id: 'macbook-air-2026-m4',
-    name: 'MacBook Air M4 (2026)',
+    id: 'macbook-air-m3',
+    name: 'Apple MacBook Air M3 (13-inch)',
     brand: 'Apple',
     category: 'laptops',
-    subtitle: '256GB • Silver / Starlight',
-    price: 1780000,
-    originalPrice: 1920000,
-    rating: 5.0,
-    reviews: 27,
-    badge: '2026 New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 240000, '1TB': 480000 },
-    colors: ['Silver', 'Midnight', 'Starlight'],
-    colorImages: {
-      Silver: './assets/macbook-pro.jpg',
-      Midnight: './assets/macbook-spaceblack.jpg',
-      Starlight: './assets/macbook-pro.jpg'
-    },
-    colorFilters: {
-      Starlight: 'sepia(0.26) saturate(1.18) brightness(1.03)'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-pro.jpg',
-    gallery: ['./assets/macbook-pro.jpg', './assets/macbook-spaceblack.jpg'],
-    specs: {
-      Model: '2026 Edition · Apple M4 Chip',
-      Memory: '16GB Unified RAM',
-      Display: '13.6" Liquid Retina',
-      Battery: 'Up to 18 Hours Silent Power'
-    },
-    description:
-      'Latest 2026 MacBook Air M4 with 16GB standard memory, whisper-quiet design, and effortless all-day battery.'
-  },
-  {
-    id: 'macbook-pro-2025-m4',
-    name: 'MacBook Pro 14" M4 (2025)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '512GB • Space Black',
-    price: 2350000,
-    originalPrice: 2550000,
-    rating: 5.0,
-    reviews: 64,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 320000 },
-    colors: ['Space Black', 'Silver'],
-    colorImages: {
-      'Space Black': './assets/macbook-spaceblack.jpg',
-      Silver: './assets/macbook-pro.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-spaceblack.jpg',
-    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
-    specs: {
-      Model: '2025 Edition · Apple M4 Chip',
-      Memory: '16GB Unified RAM',
-      Display: '14.2" Liquid Retina XDR 120Hz',
-      Battery: 'Up to 22 Hours'
-    },
-    description:
-      'Latest 2025 MacBook Pro in matte Space Black or classic Silver — built for heavy development, video editing, and creative workloads.'
-  },
-  {
-    id: 'macbook-air-2024-m3',
-    name: 'MacBook Air M3 (2024)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '256GB • Silver / Starlight',
-    price: 1580000,
-    originalPrice: 1720000,
+    subtitle: '16GB RAM • 256GB SSD • Silver',
+    price: 1520000,
+    originalPrice: 1660000,
     rating: 4.9,
-    reviews: 57,
+    reviews: 46,
     badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 220000, '1TB': 440000 },
-    colors: ['Silver', 'Midnight', 'Starlight'],
+    colors: ['Silver', 'Space Black'],
     colorImages: {
       Silver: './assets/macbook-pro.jpg',
-      Midnight: './assets/macbook-spaceblack.jpg',
-      Starlight: './assets/macbook-pro.jpg'
-    },
-    colorFilters: {
-      Starlight: 'sepia(0.26) saturate(1.18) brightness(1.03)'
+      'Space Black': './assets/macbook-spaceblack.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.78,
-    boxTheme: 'apple-light',
+    ukUsedFactor: 0.79,
     image: './assets/macbook-pro.jpg',
-    gallery: ['./assets/macbook-pro.jpg', './assets/macbook-spaceblack.jpg'],
     specs: {
-      Model: '2024 Edition · Apple M3 Chip',
-      Memory: '16GB Unified RAM',
-      Display: '13.6" Liquid Retina',
-      Battery: '18 Hours Silent Battery'
+      Display: '13.6" Liquid Retina Display (500 nits)',
+      Chip: 'Apple M3 8-Core Silicon (Fanless Silent)',
+      Memory: '16GB Unified RAM • Fast SSD',
+      Weight: 'Ultra-thin 1.24 kg Aluminum Body',
+      Battery: 'Up to 18 Hours Battery Life'
     },
-    description:
-      'Ultra-thin fanless MacBook Air M3 — tap Silver, Midnight, or Starlight to preview each finish live.'
+    description: 'Featherlight silent powerhouse with MagSafe charging, Touch ID, and effortless all-day battery for students and professionals.'
   },
   {
-    id: 'macbook-pro-2023-m2',
-    name: 'MacBook Pro 14" M2 Pro (2023)',
-    brand: 'Apple',
+    id: 'asus-rog-zephyrus',
+    name: 'ASUS ROG Zephyrus G16 Gaming Laptop',
+    brand: 'ASUS',
     category: 'laptops',
-    subtitle: '512GB • Space Grey',
+    subtitle: '16GB RAM • 1TB SSD • RTX 4070',
+    price: 1950000,
+    originalPrice: 2120000,
+    rating: 4.9,
+    reviews: 19,
+    badge: 'RTX Gaming',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['512GB', '1TB'],
+    defaultStorage: '1TB',
+    storageDelta: { '512GB': -140000, '1TB': 0 },
+    colors: ['Eclipse Gray'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.78,
+    image: './assets/asus-rog-gaming.jpg',
+    specs: {
+      Display: '16" 2.5K 240Hz ROG Nebula OLED Display',
+      Processor: 'Intel Core Ultra 9 / Core i9 Series',
+      Graphics: 'NVIDIA GeForce RTX 4070 8GB Dedicated',
+      Memory: '16GB LPDDR5X • 1TB PCIe 4.0 SSD',
+      Cooling: 'Tri-Fan Liquid Metal Thermal Architecture'
+    },
+    description: 'Ultra-slim CNC aluminum gaming and 3D rendering monster featuring 240Hz OLED screen and dedicated NVIDIA RTX graphics.'
+  },
+  {
+    id: 'hp-spectre-x360',
+    name: 'HP Spectre x360 14 OLED Touch',
+    brand: 'HP',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • 2-in-1',
     price: 1480000,
-    originalPrice: 1640000,
+    originalPrice: 1590000,
     rating: 4.9,
-    reviews: 42,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    reviews: 23,
+    badge: '2-in-1 OLED',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 220000 },
-    colors: ['Space Grey', 'Silver'],
-    colorImages: {
-      'Space Grey': './assets/macbook-spaceblack.jpg',
-      Silver: './assets/macbook-pro.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.26,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-spaceblack.jpg',
-    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
-    specs: {
-      Model: '2023 Model · Apple M2 Pro',
-      Memory: '16GB Unified RAM',
-      Display: '14.2" XDR 120Hz'
-    },
-    description:
-      'Clean UK Used 2023 MacBook Pro M2 Pro with low battery cycle count and original MagSafe charger.'
-  },
-  {
-    id: 'macbook-air-2022-m2',
-    name: 'MacBook Air M2 (2022)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '256GB • Midnight',
-    price: 1080000,
-    originalPrice: 1200000,
-    rating: 4.9,
-    reviews: 61,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 160000 },
-    colors: ['Midnight', 'Silver', 'Starlight'],
-    colorImages: {
-      Midnight: './assets/macbook-spaceblack.jpg',
-      Silver: './assets/macbook-pro.jpg',
-      Starlight: './assets/macbook-pro.jpg'
-    },
-    colorFilters: {
-      Starlight: 'sepia(0.28) saturate(1.2) brightness(1.03)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.26,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-spaceblack.jpg',
-    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
-    specs: {
-      Model: '2022 Model · Apple M2',
-      Display: '13.6" Liquid Retina + MagSafe 3'
-    },
-    description:
-      'Modern redesigned MacBook Air M2 — clean, super light, and ready for school or remote work.'
-  },
-  {
-    id: 'macbook-pro-2021-m1-pro',
-    name: 'MacBook Pro 14" M1 Pro (2021)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '512GB • Silver',
-    price: 1050000,
-    originalPrice: 1180000,
-    rating: 4.9,
-    reviews: 53,
-    badge: 'Value Pro',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 170000 },
-    colors: ['Silver', 'Space Grey'],
-    colorImages: {
-      Silver: './assets/macbook-pro.jpg',
-      'Space Grey': './assets/macbook-spaceblack.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.25,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-pro.jpg',
-    gallery: ['./assets/macbook-pro.jpg', './assets/macbook-spaceblack.jpg'],
-    specs: {
-      Model: '2021 Model · Apple M1 Pro',
-      Memory: '16GB Unified RAM',
-      Display: '14.2" 120Hz Mini-LED XDR'
-    },
-    description:
-      'Top value pro MacBook for coding, design, and audio production.'
-  },
-  {
-    id: 'macbook-air-2020-m1',
-    name: 'MacBook Air M1 (2020)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '256GB • Silver / Gold',
-    price: 720000,
-    originalPrice: 800000,
-    rating: 4.9,
-    reviews: 94,
-    badge: 'Bestseller',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 120000 },
-    colors: ['Silver', 'Space Grey', 'Gold'],
-    colorImages: {
-      Silver: './assets/macbook-pro.jpg',
-      'Space Grey': './assets/macbook-spaceblack.jpg',
-      Gold: './assets/macbook-pro.jpg'
-    },
-    colorFilters: {
-      Gold: 'sepia(0.32) saturate(1.3) brightness(1.02)'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.3,
-    boxTheme: 'apple-light',
-    image: './assets/macbook-pro.jpg',
-    gallery: ['./assets/macbook-pro.jpg', './assets/macbook-spaceblack.jpg'],
-    specs: {
-      Model: '2020 Model · Apple M1 Chip',
-      Memory: '8GB Unified RAM',
-      Battery: 'Up to 15 Hours Tested'
-    },
-    description:
-      'Fast, silent, and ultra-reliable M1 MacBook Air with great battery life.'
-  },
-  {
-    id: 'macbook-pro-2019-i9',
-    name: 'MacBook Pro 16" Core i9 (2019)',
-    brand: 'Apple',
-    category: 'laptops',
-    subtitle: '512GB • Space Grey',
-    price: 580000,
-    originalPrice: 660000,
-    rating: 4.7,
-    reviews: 38,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 105000 },
-    colors: ['Space Grey', 'Silver'],
-    colorImages: {
-      'Space Grey': './assets/macbook-spaceblack.jpg',
-      Silver: './assets/macbook-pro.jpg'
-    },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/macbook-spaceblack.jpg',
-    gallery: ['./assets/macbook-spaceblack.jpg', './assets/macbook-pro.jpg'],
-    specs: {
-      Model: '2019 Model · Intel Core i9 · 16GB RAM',
-      Graphics: 'AMD Radeon Pro 5300M 4GB',
-      Display: '16" Retina + Touch Bar'
-    },
-    description:
-      'Large 16-inch Retina MacBook Pro with dedicated Radeon graphics — supports macOS & Windows.'
-  },
-
-  /* HP Laptops (4 Models — Top 2 on Mac & Laptops, All 4 in Shop!) */
-  {
-    id: 'hp-spectre-x360-14',
-    name: 'HP Spectre x360 14 OLED',
-    brand: 'HP',
-    category: 'laptops',
-    subtitle: '512GB • Nightfall Black',
-    price: 1380000,
-    originalPrice: 1520000,
-    rating: 4.9,
-    reviews: 39,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 140000 },
-    colors: ['Nightfall Black', 'Natural Silver'],
-    colorImages: {
-      'Nightfall Black': './assets/hp-spectre.jpg',
-      'Natural Silver': './assets/hp-elitebook-silver.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.72,
-    boxTheme: 'pro-dark',
-    image: './assets/hp-spectre.jpg',
-    gallery: ['./assets/hp-spectre.jpg', './assets/hp-elitebook-silver.jpg'],
-    specs: {
-      Processor: 'Intel Core Ultra 7 · 16GB RAM',
-      Display: '14" 2.8K OLED 360° Touchscreen'
-    },
-    description:
-      'Premium 2-in-1 convertible HP Spectre with OLED touch display and sleek aluminum chassis.'
-  },
-  {
-    id: 'hp-elitebook-840-g10',
-    name: 'HP EliteBook 840 G10',
-    brand: 'HP',
-    category: 'laptops',
-    subtitle: '512GB • Brushed Silver',
-    price: 680000,
-    originalPrice: 760000,
-    rating: 4.9,
-    reviews: 91,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '256GB': -50000, '512GB': 0, '1TB': 90000 },
-    colors: ['Brushed Silver', 'Dark Slate'],
-    colorImages: {
-      'Brushed Silver': './assets/hp-elitebook-silver.jpg',
-      'Dark Slate': './assets/hp-spectre.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.35,
-    boxTheme: 'pro-light',
-    image: './assets/hp-elitebook-silver.jpg',
-    gallery: ['./assets/hp-elitebook-silver.jpg', './assets/hp-spectre.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 13th Gen · 16GB RAM',
-      Display: '14" Full HD+ Anti-Glare IPS',
-      Keyboard: 'Backlit Keyboard + Original Type-C Charger'
-    },
-    description:
-      'Brushed aluminum HP EliteBook 840 G10 — crisp backlit keyboard and dependable all-day battery.'
-  },
-  {
-    id: 'hp-elitebook-840-g8',
-    name: 'HP EliteBook 840 G8 Core i7',
-    brand: 'HP',
-    category: 'laptops',
-    subtitle: '512GB • Brushed Silver',
-    price: 485000,
-    originalPrice: 540000,
-    rating: 4.9,
-    reviews: 104,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '256GB': -40000, '512GB': 0, '1TB': 80000 },
-    colors: ['Brushed Silver'],
-    colorImages: { 'Brushed Silver': './assets/hp-elitebook-silver.jpg' },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/hp-elitebook-silver.jpg',
-    gallery: ['./assets/hp-elitebook-silver.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 11th Gen · 16GB RAM',
-      Display: '14" Full HD IPS · Bang & Olufsen Audio'
-    },
-    description:
-      'Nigeria’s favorite office & coding ultrabook — super clean UK Used with strong battery health.'
-  },
-  {
-    id: 'hp-probook-450-g7',
-    name: 'HP ProBook 450 G7 Core i5',
-    brand: 'HP',
-    category: 'laptops',
-    subtitle: '256GB • Silver Aluminum',
-    price: 340000,
-    originalPrice: 385000,
-    rating: 4.7,
-    reviews: 63,
-    badge: 'Budget Pick',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 40000 },
-    colors: ['Silver'],
-    colorImages: { Silver: './assets/hp-elitebook-silver.jpg' },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/hp-elitebook-silver.jpg',
-    gallery: ['./assets/hp-elitebook-silver.jpg'],
-    specs: {
-      Processor: 'Intel Core i5 10th Gen · 8GB/16GB RAM',
-      Display: '15.6" Full HD with Numeric Keypad'
-    },
-    description:
-      'Affordable, solid 15.6-inch HP laptop for students, accounting, and everyday business tasks.'
-  },
-
-  /* Dell Laptops (4 Models — Top 2 on Mac & Laptops, All 4 in Shop!) */
-  {
-    id: 'dell-xps-15-oled',
-    name: 'Dell XPS 15 OLED',
-    brand: 'Dell',
-    category: 'laptops',
-    subtitle: '512GB • Platinum Silver',
-    price: 1450000,
-    originalPrice: 1620000,
-    rating: 4.9,
-    reviews: 48,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 140000 },
-    colors: ['Platinum Silver', 'Graphite'],
-    colorImages: {
-      'Platinum Silver': './assets/dell-xps.jpg',
-      Graphite: './assets/lenovo-thinkpad.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.72,
-    boxTheme: 'pro-dark',
-    image: './assets/dell-xps.jpg',
-    gallery: ['./assets/dell-xps.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 / Ultra 7 · 16GB RAM',
-      Display: '15.6" InfinityEdge OLED Touch',
-      Graphics: 'NVIDIA GeForce RTX 4050'
-    },
-    description:
-      'Machined silver Dell XPS 15 built for designers, architects, video editors, and power users.'
-  },
-  {
-    id: 'dell-latitude-7430',
-    name: 'Dell Latitude 7430 Core i7',
-    brand: 'Dell',
-    category: 'laptops',
-    subtitle: '512GB • Matte Silver',
-    price: 540000,
-    originalPrice: 610000,
-    rating: 4.8,
-    reviews: 76,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '256GB': -45000, '512GB': 0, '1TB': 85000 },
-    colors: ['Matte Silver', 'Carbon Black'],
-    colorImages: {
-      'Matte Silver': './assets/dell-xps.jpg',
-      'Carbon Black': './assets/lenovo-thinkpad.jpg'
-    },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.35,
-    boxTheme: 'pro-light',
-    image: './assets/dell-xps.jpg',
-    gallery: ['./assets/dell-xps.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 12th Gen · 16GB RAM',
-      Display: '14" Full HD ComfortView Plus'
-    },
-    description:
-      'Slim, super-fast Dell Latitude 7430 ideal for software engineers, students, and executives.'
-  },
-  {
-    id: 'dell-latitude-5420',
-    name: 'Dell Latitude 5420 Core i5',
-    brand: 'Dell',
-    category: 'laptops',
-    subtitle: '256GB • Silver Grey',
-    price: 385000,
-    originalPrice: 435000,
-    rating: 4.8,
-    reviews: 82,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 45000 },
-    colors: ['Silver Grey'],
-    colorImages: { 'Silver Grey': './assets/dell-xps.jpg' },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/dell-xps.jpg',
-    gallery: ['./assets/dell-xps.jpg'],
-    specs: {
-      Processor: 'Intel Core i5 11th Gen · 16GB RAM',
-      Display: '14" Full HD IPS · Backlit Keyboard'
-    },
-    description:
-      'Clean UK Used Dell Latitude 5420 with 16GB RAM and fast NVMe SSD.'
-  },
-  {
-    id: 'dell-latitude-7490',
-    name: 'Dell Latitude 7490 Core i7',
-    brand: 'Dell',
-    category: 'laptops',
-    subtitle: '256GB • Matte Black',
-    price: 285000,
-    originalPrice: 325000,
-    rating: 4.7,
-    reviews: 95,
-    badge: 'Budget Pick',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 35000 },
-    colors: ['Matte Black'],
-    colorImages: { 'Matte Black': './assets/lenovo-thinkpad.jpg' },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/lenovo-thinkpad.jpg',
-    gallery: ['./assets/lenovo-thinkpad.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 8th Gen · 8GB/16GB RAM',
-      Display: '14" Full HD Anti-Glare'
-    },
-    description:
-      'Dependable, budget-friendly Dell Latitude Core i7 laptop — tested and ready out of the box.'
-  },
-
-  /* Lenovo Laptops (2 Models) */
-  {
-    id: 'lenovo-thinkpad-x1',
-    name: 'Lenovo ThinkPad X1 Carbon G11',
-    brand: 'Lenovo',
-    category: 'laptops',
-    subtitle: '512GB • Carbon Black',
-    price: 920000,
-    originalPrice: 1050000,
-    rating: 4.9,
-    reviews: 54,
-    badge: 'Executive',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '512GB',
-    storageDelta: { '512GB': 0, '1TB': 110000 },
-    colors: ['Carbon Black'],
-    colorImages: { 'Carbon Black': './assets/lenovo-thinkpad.jpg' },
-    conditions: ['UK Used', 'Brand New'],
-    defaultCondition: 'UK Used',
-    brandNewFactor: 1.35,
-    boxTheme: 'pro-dark',
-    image: './assets/lenovo-thinkpad.jpg',
-    gallery: ['./assets/lenovo-thinkpad.jpg'],
-    specs: {
-      Processor: 'Intel Core i7 13th Gen · 16GB RAM',
-      Weight: '1.12 kg Carbon-Fiber Body'
-    },
-    description:
-      'Featherweight carbon-fiber executive ultrabook with legendary ThinkPad keyboard feel.'
-  },
-  {
-    id: 'lenovo-thinkpad-t14',
-    name: 'Lenovo ThinkPad T14 Core i5',
-    brand: 'Lenovo',
-    category: 'laptops',
-    subtitle: '256GB • Matte Black',
-    price: 395000,
-    originalPrice: 445000,
-    rating: 4.8,
-    reviews: 47,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    shopOnly: true,
-    storages: ['256GB', '512GB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 45000 },
-    colors: ['Matte Black'],
-    colorImages: { 'Matte Black': './assets/lenovo-thinkpad.jpg' },
-    conditions: ['UK Used'],
-    defaultCondition: 'UK Used',
-    image: './assets/lenovo-thinkpad.jpg',
-    gallery: ['./assets/lenovo-thinkpad.jpg'],
-    specs: {
-      Processor: 'Intel Core i5 11th Gen · 16GB RAM',
-      Display: '14" Full HD IPS · Spill-Resistant Keyboard'
-    },
-    description:
-      'Rugged business-grade Lenovo ThinkPad T14 built to run fast all day.'
-  },
-
-  /* ===================== IPADS (Apple iPad Pro M5, Pro M4, Air M3, 11th Gen) ===================== */
-  {
-    id: 'ipad-pro-13-m5',
-    name: 'Apple iPad Pro 13" M5 (2026)',
-    brand: 'Apple',
-    category: 'ipads',
-    subtitle: '256GB • Space Black • Tandem OLED',
-    price: 1620000,
-    originalPrice: 1760000,
-    rating: 5.0,
-    reviews: 31,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: true,
-    hotDeal: true,
-    newArrival: true,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 240000, '1TB': 490000 },
-    colors: ['Space Black', 'Silver'],
-    colorImages: {
-      'Space Black': './assets/ipad-pro.jpg',
-      Silver: './assets/ipad-air.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'apple-dark',
-    image: './assets/ipad-pro.jpg',
-    gallery: ['./assets/ipad-pro.jpg', './assets/ipad-air.jpg'],
-    specs: {
-      Display: '13" Ultra Retina XDR Tandem OLED 120Hz',
-      Chip: 'Apple M5 Chip · Apple Pencil Pro Ready',
-      Connectivity: 'Wi-Fi 7 + Optional 5G Cellular',
-      Warranty: '12 Months Official + Zubby Teck Care'
-    },
-    description:
-      'Ultra-thin flagship iPad Pro built for illustrators, video editors, architects, and mobile executives — available Brand New sealed or clean UK Used.'
-  },
-  {
-    id: 'ipad-pro-11-m4',
-    name: 'Apple iPad Pro 11" M4',
-    brand: 'Apple',
-    category: 'ipads',
-    subtitle: '256GB • Space Black • ProMotion',
-    price: 1350000,
-    originalPrice: 1480000,
-    rating: 4.9,
-    reviews: 44,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    hotDeal: true,
-    newArrival: false,
-    storages: ['256GB', '512GB', '1TB'],
-    defaultStorage: '256GB',
-    storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 440000 },
-    colors: ['Space Black', 'Silver'],
-    colorImages: {
-      'Space Black': './assets/ipad-pro.jpg',
-      Silver: './assets/ipad-air.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.78,
-    boxTheme: 'apple-dark',
-    image: './assets/ipad-pro.jpg',
-    gallery: ['./assets/ipad-pro.jpg', './assets/ipad-air.jpg'],
-    specs: {
-      Display: '11" Ultra Retina XDR OLED 120Hz',
-      Chip: 'Apple M4 Chip',
-      Camera: '12MP Pro Camera + LiDAR Scanner'
-    },
-    description:
-      'Compact 11-inch OLED iPad Pro with desktop-class M4 performance and razor-thin aluminum build.'
-  },
-  {
-    id: 'ipad-air-11-m3',
-    name: 'Apple iPad Air 11" (M3)',
-    brand: 'Apple',
-    category: 'ipads',
-    subtitle: '128GB • Sky Blue / Starlight',
-    price: 780000,
-    originalPrice: 860000,
-    rating: 4.9,
-    reviews: 58,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: true,
-    hotDeal: true,
-    newArrival: true,
-    storages: ['128GB', '256GB', '512GB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 120000, '512GB': 270000 },
-    colors: ['Sky Blue', 'Starlight', 'Space Grey'],
-    colorImages: {
-      'Sky Blue': './assets/ipad-air.jpg',
-      Starlight: './assets/ipad-air.jpg',
-      'Space Grey': './assets/ipad-pro.jpg'
-    },
-    colorFilters: {
-      Starlight: 'sepia(0.24) saturate(1.15) brightness(1.03)'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.77,
-    boxTheme: 'apple-light',
-    image: './assets/ipad-air.jpg',
-    gallery: ['./assets/ipad-air.jpg', './assets/ipad-pro.jpg'],
-    specs: {
-      Display: '11" Liquid Retina Display',
-      Chip: 'Apple M3 Chip · Touch ID',
-      Support: 'Works with Magic Keyboard & Apple Pencil'
-    },
-    description:
-      'Best-selling iPad Air powered by Apple M3 — crisp Liquid Retina screen, light aluminum design, and great battery life.'
-  },
-  {
-    id: 'ipad-11th-gen-a16',
-    name: 'Apple iPad (11th Gen · A16)',
-    brand: 'Apple',
-    category: 'ipads',
-    subtitle: '128GB • Silver / Blue',
-    price: 585000,
-    originalPrice: 650000,
-    rating: 4.8,
-    reviews: 71,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    hotDeal: true,
-    newArrival: true,
-    storages: ['128GB', '256GB'],
-    defaultStorage: '128GB',
-    storageDelta: { '128GB': 0, '256GB': 115000 },
-    colors: ['Silver', 'Sky Blue'],
-    colorImages: {
-      Silver: './assets/ipad-air.jpg',
-      'Sky Blue': './assets/ipad-air.jpg'
-    },
-    colorFilters: {
-      Silver: 'saturate(0.3) brightness(1.05)'
-    },
+    storageDelta: { '512GB': 0, '1TB': 180000 },
+    colors: ['Nightfall Black'],
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
     ukUsedFactor: 0.76,
-    boxTheme: 'apple-light',
-    image: './assets/ipad-air.jpg',
-    gallery: ['./assets/ipad-air.jpg'],
+    image: './assets/hp-spectre.jpg',
     specs: {
-      Display: '10.9" All-Screen Liquid Retina',
-      Chip: 'Apple A16 Bionic · USB-C',
-      Camera: '12MP Landscape Center Stage Camera'
+      Display: '14" 2.8K 120Hz OLED Touchscreen (360° Hinge)',
+      Processor: 'Intel Core Ultra 7 / Core i7 Evo',
+      Memory: '16GB RAM • 512GB NVMe SSD',
+      Audio: 'Poly Studio Quad Speakers + 9MP IR Camera',
+      Stylus: 'HP Rechargeable MPP2.0 Tilt Pen Included'
     },
-    description:
-      'All-screen everyday iPad ideal for university study, note-taking, Netflix, and creative drawing.'
-  },
-
-  /* ===================== AUDIO (Oraimo, itel, Apple, Sony — Rich Selection!) ===================== */
-  {
-    id: 'oraimo-freepods-4',
-    name: 'Oraimo FreePods 4 (ANC)',
-    brand: 'Oraimo',
-    category: 'audio',
-    subtitle: 'Active Noise Cancellation • Black',
-    price: 38000,
-    originalPrice: 45000,
-    rating: 4.9,
-    reviews: 128,
-    badge: 'Popular',
-    badgeType: 'orange',
-    flagship: false,
-    trending: true,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Midnight Black', 'Nebula Blue'],
-    colorImages: {
-      'Midnight Black': './assets/oraimo-freepods-photo.jpg',
-      'Nebula Blue': './assets/oraimo-freepods-photo.jpg'
-    },
-    colorFilters: {
-      'Nebula Blue': 'hue-rotate(190deg) saturate(1.25)'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'oraimo-dark',
-    image: './assets/oraimo-freepods-photo.jpg',
-    gallery: ['./assets/oraimo-freepods-photo.jpg'],
-    specs: {
-      ANC: '30dB Active Noise Cancellation + Transparency',
-      Battery: 'Up to 35.5 Hours Playtime (Fast Charge)',
-      Waterproof: 'IPX5 Sweat & Splash Resistant'
-    },
-    description:
-      'Original Oraimo FreePods 4 with deep HavyBass, active noise cancellation, and 35-hour battery.'
+    description: 'Executive gem-cut 2-in-1 convertible with dazzling OLED touchscreen, 360-degree tablet hinge, and premium Nightfall finish.'
   },
   {
-    id: 'oraimo-spacepods',
-    name: 'Oraimo SpacePods Wireless Earbuds',
-    brand: 'Oraimo',
-    category: 'audio',
-    subtitle: 'HavyBass • Clear Calls • Black',
-    price: 24000,
-    originalPrice: 29000,
+    id: 'dell-xps-13',
+    name: 'Dell XPS 13 Plus (Core i7)',
+    brand: 'Dell',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • Platinum',
+    price: 1390000,
+    originalPrice: 1495000,
     rating: 4.8,
-    reviews: 84,
+    reviews: 22,
+    badge: 'Executive',
+    badgeType: 'dark',
+    hotDeal: false,
+    featured: true,
+    storages: ['512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '512GB': 0, '1TB': 160000 },
+    colors: ['Platinum Silver'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.75,
+    image: './assets/dell-xps.jpg',
+    specs: {
+      Display: '13.4" InfinityEdge 3.5K OLED Touch',
+      Processor: 'Intel Core i7 13th Gen / Ultra 7',
+      Memory: '16GB LPDDR5 • 512GB Gen4 SSD',
+      Design: 'Machined Aluminum + Seamless Glass Touchpad',
+      OS: 'Windows 11 Pro Activated'
+    },
+    description: 'Borderless InfinityEdge ultrabook sculpted from CNC aluminum — razor-thin, fast, and built for executives and developers.'
+  },
+  {
+    id: 'lenovo-thinkpad-x1',
+    name: 'Lenovo ThinkPad X1 Carbon Gen 11',
+    brand: 'Lenovo',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • Carbon Black',
+    price: 720000,
+    originalPrice: 795000,
+    rating: 4.9,
+    reviews: 35,
+    badge: 'Business Pro',
+    badgeType: 'dark',
+    hotDeal: false,
+    featured: true,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '256GB': -65000, '512GB': 0, '1TB': 115000 },
+    colors: ['Carbon Black'],
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.48,
+    image: './assets/lenovo-thinkpad.jpg',
+    specs: {
+      Display: '14" Anti-Glare FHD+ IPS (100% sRGB)',
+      Processor: 'Intel Core i7 vPro',
+      Memory: '16GB RAM • 512GB NVMe SSD',
+      Keyboard: 'Legendary Backlit Spill-Resistant ThinkPad Keyboard',
+      Build: 'MIL-STD-810H Carbon Fiber Chassis (1.12 kg)'
+    },
+    description: 'Ultralight carbon-fiber ThinkPad trusted by software engineers and business leaders worldwide — tested Grade-A clean.'
+  },
+  {
+    id: 'dell-latitude-7430',
+    name: 'Dell Latitude 7430 FHD Laptop',
+    brand: 'Dell',
+    category: 'laptops',
+    subtitle: '16GB RAM • 256GB SSD • Core i5/i7',
+    price: 494000,
+    originalPrice: 545000,
+    rating: 4.8,
+    reviews: 54,
     badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Space Black', 'Pearl White'],
-    colorImages: {
-      'Space Black': './assets/oraimo-freepods-photo.jpg',
-      'Pearl White': './assets/itel-budsace-photo.jpg'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'oraimo-dark',
-    image: './assets/oraimo-freepods-photo.jpg',
-    gallery: ['./assets/oraimo-freepods-photo.jpg'],
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 55000, '1TB': 120000 },
+    colors: ['Carbon Gray'],
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.45,
+    image: './assets/dell-latitude-7430.jpg',
     specs: {
-      Sound: 'Signature Oraimo HavyBass + 4-Mic ENC Calls',
-      Battery: '30 Hours Total Playtime'
+      Display: '14" Full HD Anti-Glare IPS',
+      Processor: 'Intel Core i5 / i7 12th Gen vPro',
+      Memory: '16GB RAM • Fast NVMe SSD',
+      Ports: '2x Thunderbolt 4 USB-C, HDMI 2.0, USB-A',
+      Extras: 'Backlit Keyboard + Original USB-C Charger'
     },
-    description:
-      'Punchy bass, clear call microphones, and fast Type-C charging at a pocket-friendly price.'
+    description: 'Sleek 12th-Gen Dell Latitude 7430 in Carbon Gray — fast boot times, strong battery life, and ideal for office, coding, and school.'
   },
   {
-    id: 'itel-budsace',
-    name: 'itel BudsAce Wireless Earbuds',
-    brand: 'itel',
-    category: 'audio',
-    subtitle: '35-Hr Battery • Compact Case',
-    price: 14500,
-    originalPrice: 18000,
-    rating: 4.7,
-    reviews: 96,
-    badge: 'Budget Pick',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Glossy White', 'Midnight Black'],
-    colorImages: {
-      'Glossy White': './assets/itel-budsace-photo.jpg',
-      'Midnight Black': './assets/oraimo-freepods-photo.jpg'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'apple-light',
-    image: './assets/itel-budsace-photo.jpg',
-    gallery: ['./assets/itel-budsace-photo.jpg'],
-    specs: {
-      Battery: 'Up to 35 Hours Total Playtime',
-      Bluetooth: 'Bluetooth 5.3 Low-Latency Mode',
-      Charging: 'USB-C Fast Charge'
-    },
-    description:
-      'Original itel BudsAce — reliable everyday wireless earbuds with loud clear audio and 35-hour battery.'
-  },
-  {
-    id: 'itel-t11-pro',
-    name: 'itel T11 Pro True Wireless Buds',
-    brand: 'itel',
-    category: 'audio',
-    subtitle: 'Compact Everyday Earbuds • White',
-    price: 11500,
-    originalPrice: 14000,
-    rating: 4.6,
-    reviews: 67,
-    badge: 'Value',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['White', 'Black'],
-    colorImages: {
-      White: './assets/itel-budsace-photo.jpg',
-      Black: './assets/oraimo-freepods-photo.jpg'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'apple-light',
-    image: './assets/itel-budsace-photo.jpg',
-    gallery: ['./assets/itel-budsace-photo.jpg'],
-    specs: {
-      Bluetooth: 'Bluetooth 5.3 Instant Pair',
-      Battery: '24 Hours with Charging Case'
-    },
-    description:
-      'Ultra-affordable original itel wireless earbuds for music, podcasts, and voice calls.'
-  },
-  {
-    id: 'airpods-pro-2',
-    name: 'AirPods Pro 2 (USB-C)',
-    brand: 'Apple',
-    category: 'audio',
-    subtitle: 'Adaptive ANC • MagSafe USB-C',
-    price: 285000,
-    originalPrice: 325000,
-    rating: 4.9,
-    reviews: 72,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['White'],
-    colorImages: { White: './assets/audio-bundle.jpg' },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.72,
-    boxTheme: 'apple-light',
-    image: './assets/audio-bundle.jpg',
-    gallery: ['./assets/audio-bundle.jpg'],
-    specs: {
-      Chip: 'Apple H2 Audio Chip · Adaptive ANC',
-      Case: 'MagSafe USB-C Precision Find My',
-      Battery: 'Up to 30 Hours Listening'
-    },
-    description:
-      'Authentic Apple AirPods Pro 2 with active noise cancellation and crisp call isolation.'
-  },
-  {
-    id: 'airpods-4-anc',
-    name: 'AirPods 4 (ANC)',
-    brand: 'Apple',
-    category: 'audio',
-    subtitle: 'Open-Ear ANC • USB-C',
-    price: 215000,
-    originalPrice: 245000,
+    id: 'hp-elitebook-840',
+    name: 'HP EliteBook 840 G8 (Core i7)',
+    brand: 'HP',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • Silver',
+    price: 465000,
+    originalPrice: 515000,
     rating: 4.8,
-    reviews: 33,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['White'],
-    colorImages: { White: './assets/audio-bundle.jpg' },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'apple-light',
-    image: './assets/audio-bundle.jpg',
-    gallery: ['./assets/audio-bundle.jpg'],
+    reviews: 61,
+    badge: 'Best Value',
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '256GB': -45000, '512GB': 0, '1TB': 95000 },
+    colors: ['Natural Silver'],
+    conditions: ['UK Used'],
+    defaultCondition: 'UK Used',
+    image: './assets/hp-elitebook-silver.jpg',
     specs: {
-      Chip: 'Apple H2 · Spatial Audio',
-      Resistance: 'IP54 Dust & Sweat Resistant'
+      Display: '14" Full HD BrightView / Anti-Glare IPS',
+      Processor: 'Intel Core i7 11th Gen (4.7GHz Turbo)',
+      Memory: '16GB DDR4 RAM • 512GB NVMe SSD',
+      Audio: 'Bang & Olufsen Dual Stereo Speakers',
+      Extras: 'Backlit Keyboard + Fingerprint Reader + Charger'
     },
-    description:
-      'Lightweight open-fit AirPods 4 with Active Noise Cancellation and USB-C charging.'
-  },
-  {
-    id: 'sony-wh1000xm5',
-    name: 'Sony WH-1000XM5 Headphones',
-    brand: 'Sony',
-    category: 'audio',
-    subtitle: 'Flagship Over-Ear ANC • Silver / Black',
-    price: 395000,
-    originalPrice: 450000,
-    rating: 4.9,
-    reviews: 46,
-    badge: 'Studio',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Platinum Silver', 'Midnight Black'],
-    colorImages: {
-      'Platinum Silver': './assets/audio-bundle.jpg',
-      'Midnight Black': './assets/audio-bundle.jpg'
-    },
-    colorFilters: {
-      'Midnight Black': 'brightness(0.75) contrast(1.2)'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.74,
-    boxTheme: 'pro-dark',
-    image: './assets/audio-bundle.jpg',
-    gallery: ['./assets/audio-bundle.jpg'],
-    specs: {
-      ANC: 'Industry-Leading 8-Mic Noise Cancellation',
-      Battery: '30 Hours + Quick Charge'
-    },
-    description:
-      'Studio-grade Sony wireless headphones with multipoint pairing for laptop + phone together.'
+    description: 'Clean silver aluminum HP EliteBook 840 G8 with Bang & Olufsen audio, backlit keyboard, and verified strong battery health.'
   },
 
-  /* ===================== GAMING (PS5, PS4 Pro, DualSense, HyperX, ASUS ROG — NO GTA!) ===================== */
+  /* ======================= 4. IPADS (2 Unique Models / 2 Unique Photos) ======================= */
+  {
+    id: 'ipad-pro-m4',
+    name: 'Apple iPad Pro M4 (13-inch)',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '256GB • Space Black • Tandem OLED',
+    price: 1380000,
+    originalPrice: 1490000,
+    rating: 5.0,
+    reviews: 26,
+    badge: 'M4 OLED',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 450000 },
+    colors: ['Space Black', 'Starlight Silver'],
+    colorImages: {
+      'Space Black': './assets/ipad-pro.jpg',
+      'Starlight Silver': './assets/ipad-air.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.80,
+    image: './assets/ipad-pro.jpg',
+    specs: {
+      Display: '13" Ultra Retina XDR Tandem OLED 120Hz',
+      Chip: 'Apple M4 Chip',
+      Thickness: 'Ultra-thin 5.1mm Aluminum Design',
+      Connectivity: 'Wi-Fi 6E + Thunderbolt / USB 4',
+      Support: 'Apple Pencil Pro & Magic Keyboard Ready'
+    },
+    description: 'Apple’s thinnest, most powerful iPad ever with Tandem OLED brilliance and desktop-class M4 performance.'
+  },
+  {
+    id: 'ipad-air-m3',
+    name: 'Apple iPad Air M3 (11-inch)',
+    brand: 'Apple',
+    category: 'ipads',
+    subtitle: '128GB • Starlight Blue',
+    price: 780000,
+    originalPrice: 845000,
+    rating: 4.9,
+    reviews: 33,
+    badge: 'Popular',
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 125000, '512GB': 250000 },
+    colors: ['Starlight Blue', 'Space Black'],
+    colorImages: {
+      'Starlight Blue': './assets/ipad-air.jpg',
+      'Space Black': './assets/ipad-pro.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.79,
+    image: './assets/ipad-air.jpg',
+    specs: {
+      Display: '11" Liquid Retina Display (True Tone, P3)',
+      Chip: 'Apple M3 8-Core Chip',
+      Camera: '12MP Landscape Center Stage + 12MP Back',
+      Security: 'Touch ID in Top Button',
+      Support: 'Apple Pencil Pro Compatible'
+    },
+    description: 'Fast, lightweight M3 iPad Air ideal for students, digital artists, remote work, and crystal-clear entertainment.'
+  },
+
+  /* ======================= 5. PLAYSTATION & GAMING (3 Unique Models / 3 Unique Photos) ======================= */
   {
     id: 'ps5-slim-1tb',
-    name: 'PlayStation 5 Slim (1TB Disc Edition)',
+    name: 'Sony PlayStation 5 Slim (1TB Disc)',
     brand: 'Sony',
     category: 'gaming',
-    subtitle: '1TB SSD • 1× DualSense Controller',
-    price: 860000,
-    originalPrice: 940000,
+    subtitle: '1TB SSD • 4K 120Hz • 1 DualSense Pad',
+    price: 815000,
+    originalPrice: 875000,
     rating: 5.0,
-    reviews: 58,
-    badge: 'Popular',
-    badgeType: 'orange',
-    flagship: false,
-    trending: true,
+    reviews: 57,
+    badge: 'Hot Deal',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
     storages: ['1TB'],
     defaultStorage: '1TB',
     colors: ['Glacier White'],
-    colorImages: { 'Glacier White': './assets/ps5-slim-photo.jpg' },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
-    ukUsedFactor: 0.8,
-    boxTheme: 'ps5-blue',
+    ukUsedFactor: 0.80,
     image: './assets/ps5-slim-photo.jpg',
-    gallery: ['./assets/ps5-slim-photo.jpg', './assets/gaming-controller.jpg'],
     specs: {
-      Storage: '1TB Ultra-High-Speed NVMe SSD',
-      Output: '4K 120Hz Ray Tracing HDR Gaming',
-      Included: 'PS5 Slim Console + DualSense Controller + HDMI 2.1 Cable',
-      Options: 'Brand New Sealed (With Retail Carton) or Clean UK Used'
+      Storage: '1TB Custom Ultra-High Speed NVMe SSD',
+      Video: 'Up to 4K 120fps • Ray Tracing • HDR10',
+      Edition: 'Disc Edition (4K UHD Blu-ray Drive)',
+      Included: '1x Original DualSense Controller + HDMI 2.1 Cable',
+      Warranty: 'Verified Store Warranty'
     },
-    description:
-      'Original Sony PlayStation 5 Slim 1TB Disc Edition — choose Brand New sealed with retail carton (₦860,000) or clean UK Used (₦690,000).'
+    description: 'Slimmer next-gen PlayStation 5 Disc Edition with 1TB storage, haptic DualSense immersion, and lightning-fast game loading.'
   },
   {
     id: 'ps4-pro-1tb',
-    name: 'PlayStation 4 Pro (1TB)',
+    name: 'Sony PlayStation 4 Pro (1TB)',
     brand: 'Sony',
     category: 'gaming',
-    subtitle: '1TB HDD • 4K HDR • 1× DualShock 4',
-    price: 340000,
-    originalPrice: 385000,
+    subtitle: '1TB HDD • 4K Gaming • DualShock 4',
+    price: 310000,
+    originalPrice: 345000,
     rating: 4.8,
-    reviews: 74,
-    badge: 'Hot Deal',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
+    reviews: 43,
+    badge: 'UK Used',
+    badgeType: 'dark',
+    hotDeal: false,
+    featured: true,
+    storages: ['1TB'],
     defaultStorage: '1TB',
-    storageDelta: { '512GB': -40000, '1TB': 0 },
     colors: ['Jet Black'],
-    colorImages: { 'Jet Black': './assets/ps4-pro-photo.jpg' },
-    conditions: ['UK Used', 'Brand New'],
+    conditions: ['UK Used'],
     defaultCondition: 'UK Used',
-    brandNewFactor: 1.32,
-    boxTheme: 'ps5-blue',
     image: './assets/ps4-pro-photo.jpg',
-    gallery: ['./assets/ps4-pro-photo.jpg'],
     specs: {
-      Storage: '1TB Hard Drive · 4K HDR Gaming',
-      Included: 'PS4 Pro Console + Original DualShock 4 + Power & HDMI Cables',
-      Status: 'Quiet Fan · Clean Tested Console'
+      Storage: '1TB Internal Hard Drive',
+      Output: 'Dynamic 4K Gaming & HDR Support',
+      Included: '1x DualShock 4 Wireless Controller + Cables',
+      Testing: 'Quiet Fan & Disc Drive Verified',
+      Pickup: 'Ready for In-Store Testing in Owerri'
     },
-    description:
-      'Clean UK Used PlayStation 4 Pro 1TB tested for quiet cooling and smooth gameplay — ready to plug and play.'
+    description: 'Clean Grade-A PS4 Pro 1TB console delivering smooth high-frame gaming and huge library compatibility at an unbeatable price.'
   },
   {
-    id: 'dualsense-ps5-controller',
-    name: 'DualSense PS5 Wireless Controller',
+    id: 'ps5-dualsense',
+    name: 'Sony DualSense PS5 Wireless Controller',
     brand: 'Sony',
     category: 'gaming',
-    subtitle: 'Original Sony • Haptic Feedback',
+    subtitle: 'Haptic Feedback • Adaptive Triggers',
     price: 95000,
-    originalPrice: 110000,
+    originalPrice: 108000,
     rating: 4.9,
-    reviews: 62,
-    badge: 'Popular',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
+    reviews: 65,
+    badge: 'Authentic',
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
     storages: ['Standard'],
     defaultStorage: 'Standard',
-    colors: ['White', 'Midnight Black', 'Cobalt Blue'],
-    colorImages: {
-      White: './assets/gaming-controller.jpg',
-      'Midnight Black': './assets/gaming-controller.jpg',
-      'Cobalt Blue': './assets/gaming-controller.jpg'
-    },
-    colorFilters: {
-      'Midnight Black': 'brightness(0.68) contrast(1.25)',
-      'Cobalt Blue': 'hue-rotate(195deg) saturate(1.45)'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.72,
-    boxTheme: 'ps5-blue',
-    image: './assets/gaming-controller.jpg',
-    gallery: ['./assets/gaming-controller.jpg'],
-    specs: {
-      Compatibility: 'PS5, PC, Mac & Mobile',
-      Features: 'Adaptive Triggers & Haptic Feedback'
-    },
-    description:
-      '100% original Sony DualSense controller — zero stick drift, crisp adaptive triggers.'
-  },
-  {
-    id: 'hyperx-cloud-ii',
-    name: 'HyperX Cloud II Gaming Headset',
-    brand: 'HyperX',
-    category: 'gaming',
-    subtitle: '7.1 Surround • Detachable Mic',
-    price: 95000,
-    originalPrice: 112000,
-    rating: 4.8,
-    reviews: 37,
-    badge: 'Gaming',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Black / Red', 'Gunmetal'],
-    colorImages: {
-      'Black / Red': './assets/audio-bundle.jpg',
-      Gunmetal: './assets/audio-bundle.jpg'
-    },
+    colors: ['Midnight White/Black'],
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
-    boxTheme: 'pro-dark',
-    image: './assets/audio-bundle.jpg',
-    gallery: ['./assets/audio-bundle.jpg'],
+    image: './assets/gaming-controller.jpg',
     specs: {
-      Audio: '53mm Drivers · 7.1 Virtual Surround',
-      Compatibility: 'PS5, PS4, PC, Xbox & Mobile'
+      Features: 'Haptic Feedback + Dynamic Adaptive Triggers',
+      Audio: 'Built-in Microphone Array + 3.5mm Jack',
+      Connectivity: 'PS5, PC, Mac & Mobile Bluetooth',
+      Charging: 'USB-C Fast Charging Port',
+      Authenticity: '100% Original Sealed Controller'
     },
-    description:
-      'Comfortable memory-foam gaming headset with clear team chat microphone.'
-  },
-  {
-    id: 'asus-rog-zephyrus-g14',
-    name: 'ASUS ROG Zephyrus G14 RTX 4060',
-    brand: 'ASUS',
-    category: 'gaming',
-    subtitle: '1TB • Ryzen 9 • RTX 4060',
-    price: 1880000,
-    originalPrice: 2080000,
-    rating: 4.9,
-    reviews: 31,
-    badge: 'RTX Gaming',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['512GB', '1TB'],
-    defaultStorage: '1TB',
-    storageDelta: { '512GB': -120000, '1TB': 0 },
-    colors: ['Eclipse Grey', 'Moonlight White'],
-    colorImages: {
-      'Eclipse Grey': './assets/asus-rog-gaming.jpg',
-      'Moonlight White': './assets/macbook-pro.jpg'
-    },
-    conditions: ['Brand New', 'UK Used'],
-    defaultCondition: 'Brand New',
-    ukUsedFactor: 0.78,
-    boxTheme: 'pro-dark',
-    image: './assets/asus-rog-gaming.jpg',
-    gallery: ['./assets/asus-rog-gaming.jpg'],
-    specs: {
-      Processor: 'AMD Ryzen 9 · 16GB RAM',
-      Graphics: 'NVIDIA GeForce RTX 4060 8GB',
-      Display: '14" 3K OLED 120Hz'
-    },
-    description:
-      'Portable CNC aluminum gaming & 3D rendering laptop built for smooth frame rates.'
+    description: 'Original Sony DualSense controller with responsive adaptive triggers and immersive haptic feedback for PS5 and PC gaming.'
   },
 
-  /* ===================== ACCESSORIES (Anker, Oraimo, Apple — Rich Everyday Selection!) ===================== */
+  /* ======================= 6. AIRPODS & AUDIO (4 Unique Models / 4 Unique Photos) ======================= */
   {
-    id: 'zubby-140w-gan-kit',
-    name: 'Anker 140W GaN Fast Power Kit',
-    brand: 'Anker',
-    category: 'accessories',
-    subtitle: '140W Charger • 7-in-1 Hub • Cable',
-    price: 115000,
-    originalPrice: 138000,
+    id: 'airpods-pro-3',
+    name: 'Apple AirPods Pro 3 (USB-C Authentic)',
+    brand: 'Apple',
+    category: 'audio',
+    subtitle: 'Active Noise Cancellation • MagSafe',
+    price: 340000,
+    originalPrice: 375000,
     rating: 4.9,
-    reviews: 69,
-    badge: 'Popular',
+    reviews: 49,
+    badge: 'Authentic',
+    badgeType: 'blue',
+    hotDeal: true,
+    featured: true,
+    storages: ['USB-C Case'],
+    defaultStorage: 'USB-C Case',
+    colors: ['Gloss White'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/airpods-pro-studio.jpg',
+    specs: {
+      Audio: 'Adaptive Active Noise Cancellation & Transparency',
+      Chip: 'Apple H-Series Spatial Audio Chip',
+      Case: 'MagSafe USB-C Case w/ Precision Finding Speaker',
+      Resistance: 'IP54 Dust, Sweat & Water Resistant',
+      Battery: 'Up to 30 Hours Total Listening'
+    },
+    description: 'Authentic sealed Apple AirPods Pro with studio-grade noise cancellation, Spatial Audio, and MagSafe USB-C charging case.'
+  },
+  {
+    id: 'anc-headphones-silver',
+    name: 'Studio Pro ANC Wireless Headphones',
+    brand: 'Sony',
+    category: 'audio',
+    subtitle: 'Over-Ear ANC • 40hr Battery • Silver',
+    price: 185000,
+    originalPrice: 210000,
+    rating: 4.8,
+    reviews: 31,
+    badge: 'ANC Pro',
     badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Matte Black', 'Titanium Silver'],
-    colorImages: {
-      'Matte Black': './assets/tech-accessories.jpg',
-      'Titanium Silver': './assets/tech-accessories.jpg'
-    },
-    colorFilters: { 'Titanium Silver': 'brightness(1.12) saturate(0.8)' },
+    hotDeal: false,
+    featured: true,
+    storages: ['Bluetooth 5.3'],
+    defaultStorage: 'Bluetooth 5.3',
+    colors: ['Platinum Silver'],
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
-    boxTheme: 'pro-light',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
+    image: './assets/anc-headphones-silver.jpg',
     specs: {
-      Output: '140W USB-C PD 3.1 (MacBook + iPhone)',
-      Protection: 'Built-in Voltage & Surge Guard'
+      Cancellation: 'Hybrid Active Noise Cancellation (-42dB)',
+      Drivers: '40mm Hi-Res Acoustic Drivers',
+      Battery: 'Up to 40 Hours Playback + USB-C Fast Charge',
+      Comfort: 'Memory Foam Ear Cushions + Multipoint Pairing',
+      Compatibility: 'iPhone, Android, MacBook & Windows'
     },
-    description:
-      'Fast-charge your laptop and smartphone safely at the same time with built-in surge protection.'
+    description: 'Plush silver over-ear ANC wireless headphones delivering deep rich bass, crystal calls, and all-week battery endurance.'
   },
   {
-    id: 'oraimo-powerbank-20k',
-    name: 'Oraimo Traveler 20,000mAh Power Bank',
+    id: 'oraimo-freepods-4',
+    name: 'Oraimo FreePods 4 ANC Earbuds',
     brand: 'Oraimo',
-    category: 'accessories',
-    subtitle: '20,000mAh • 22.5W AniFast Charge',
-    price: 26500,
-    originalPrice: 32000,
-    rating: 4.9,
-    reviews: 142,
-    badge: 'Bestseller',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
+    category: 'audio',
+    subtitle: '35.5hr Playtime • Heavy Bass • ANC',
+    price: 32000,
+    originalPrice: 38000,
+    rating: 4.8,
+    reviews: 92,
+    badge: 'Best Seller',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
     storages: ['Standard'],
     defaultStorage: 'Standard',
-    colors: ['Black'],
-    colorImages: { Black: './assets/tech-accessories.jpg' },
+    colors: ['Phantom Black'],
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
-    boxTheme: 'oraimo-dark',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
+    image: './assets/oraimo-freepods-photo.jpg',
     specs: {
-      Capacity: '20,000mAh (4–5 Full Phone Charges)',
-      Ports: 'USB-C PD + Dual USB-A + Built-in LED Torch'
+      Audio: 'HavyBass™ Tuning + Active Noise Cancellation',
+      Playtime: 'Up to 35.5 Hours with Charging Case',
+      Calls: '4-Mic Environmental Noise Cancellation',
+      Waterproof: 'IPX5 Sweat & Splash Resistant',
+      Warranty: '365 Days Official Oraimo Warranty'
     },
-    description:
-      'Dependable 20,000mAh Oraimo backup power bank with fast charging and multi-device ports.'
+    description: 'Original Oraimo FreePods 4 with punchy bass, active noise cancellation, slide-open case, and AniFast quick charging.'
   },
   {
-    id: 'apple-20w-charger',
-    name: 'Apple 20W Original USB-C Charger + Cable',
+    id: 'itel-budsace-2',
+    name: 'itel BudsAce 2 Wireless Earbuds',
+    brand: 'itel',
+    category: 'audio',
+    subtitle: '35hr Battery • AI Call Clarity',
+    price: 16500,
+    originalPrice: 20000,
+    rating: 4.7,
+    reviews: 78,
+    badge: 'Budget Hit',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
+    storages: ['Standard'],
+    defaultStorage: 'Standard',
+    colors: ['Midnight Black'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/itel-budsace-photo.jpg',
+    specs: {
+      Battery: 'Up to 35 Hours Combined Playtime',
+      Bluetooth: 'Bluetooth 5.3 Ultra-Low Latency Mode',
+      Calls: 'AI ENC Clear Voice Calling',
+      Charge: 'USB-C Fast Charge (10 min = 3 hrs)',
+      Authenticity: '100% Genuine Sealed Pack'
+    },
+    description: 'Affordable, long-lasting wireless earbuds with clear calls, quick USB-C top-up, and comfortable everyday fit.'
+  },
+
+  /* ======================= 7. CHARGERS & ACCESSORIES (3 Unique Models / 3 Unique Photos) ======================= */
+  {
+    id: 'magsafe-powerbank',
+    name: 'Titanium MagSafe 10,000mAh Power Bank',
     brand: 'Apple',
     category: 'accessories',
-    subtitle: 'Genuine 20W Fast Adapter • Braided Cable',
+    subtitle: '15W Wireless + 20W USB-C PD',
+    price: 42000,
+    originalPrice: 49000,
+    rating: 4.8,
+    reviews: 45,
+    badge: 'MagSafe',
+    badgeType: 'blue',
+    hotDeal: false,
+    featured: true,
+    storages: ['10,000mAh'],
+    defaultStorage: '10,000mAh',
+    colors: ['Natural Titanium'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/magsafe-powerbank.jpg',
+    specs: {
+      Capacity: '10,000mAh High-Density Li-Polymer Cell',
+      Wireless: 'Strong N52 Magnetic Snap 15W Qi Charging',
+      Wired: '20W Bi-Directional USB-C Power Delivery',
+      Compatibility: 'iPhone 12–18 Series & Qi Android Phones',
+      Finish: 'Slim Anodized Titanium Aluminum Shell'
+    },
+    description: 'Snap-on metallic MagSafe battery pack that charges your iPhone wirelessly on the move without bulky cables.'
+  },
+  {
+    id: 'gan-charger-65w',
+    name: '65W 3-Port GaN USB-C Fast Charger',
+    brand: 'Oraimo',
+    category: 'accessories',
+    subtitle: 'Charges MacBook, iPad & iPhone Fast',
     price: 28000,
-    originalPrice: 35000,
+    originalPrice: 34000,
     rating: 4.9,
-    reviews: 118,
+    reviews: 63,
+    badge: 'Fast Charge',
+    badgeType: 'hot',
+    hotDeal: true,
+    featured: true,
+    storages: ['65W GaN'],
+    defaultStorage: '65W GaN',
+    colors: ['Matte Black'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/gan-fast-charger-65w.jpg',
+    specs: {
+      Output: '65W Max Power Delivery (PD 3.0 & PPS)',
+      Ports: 'Triple USB-C Fast Charging Ports',
+      Technology: 'Cool-Running Gallium Nitride (GaN) Chip',
+      Compatibility: 'MacBook Air/Pro, Dell/HP USB-C, iPhone, Samsung',
+      Safety: 'Surge, Over-Voltage & Thermal Protection'
+    },
+    description: 'Compact 65W triple-USB-C GaN wall charger capable of powering a laptop, iPhone, and earbuds simultaneously.'
+  },
+  {
+    id: 'usbc-hub-7in1',
+    name: '7-in-1 Aluminum USB-C Laptop Docking Hub',
+    brand: 'Dell',
+    category: 'accessories',
+    subtitle: '4K HDMI • 100W PD • USB 3.0 • SD',
+    price: 18000,
+    originalPrice: 23000,
+    rating: 4.8,
+    reviews: 52,
     badge: 'Essential',
     badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['White'],
-    colorImages: { White: './assets/tech-accessories.jpg' },
+    hotDeal: false,
+    featured: true,
+    storages: ['7-in-1'],
+    defaultStorage: '7-in-1',
+    colors: ['Space Gray'],
     conditions: ['Brand New'],
     defaultCondition: 'Brand New',
-    boxTheme: 'apple-light',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
+    image: './assets/usbc-hub-7in1.jpg',
     specs: {
-      Output: '20W Power Delivery (0–50% in 30 mins)',
-      Compatibility: 'All iPhone Models & iPads'
+      Video: '4K Ultra HD HDMI Display Output',
+      Data: '3x SuperSpeed USB 3.0 (5Gbps) + SD/TF Reader',
+      Charging: '100W USB-C Power Delivery Pass-Through',
+      Cable: 'Reinforced Braided Nylon Host Cable',
+      Compatibility: 'MacBook, iPad Pro, Dell, HP & Lenovo USB-C'
     },
-    description:
-      'Protect your iPhone battery health with a 100% genuine Apple 20W fast charging brick and cable.'
-  },
-  {
-    id: 'magsafe-10k-powerbank',
-    name: 'Anker MagSafe 10,000mAh Power Bank',
-    brand: 'Anker',
-    category: 'accessories',
-    subtitle: 'Qi2 Magnetic Snap • 20W USB-C',
-    price: 54000,
-    originalPrice: 64000,
-    rating: 4.8,
-    reviews: 41,
-    badge: 'New',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Titanium Grey', 'Obsidian Black'],
-    colorImages: {
-      'Titanium Grey': './assets/tech-accessories.jpg',
-      'Obsidian Black': './assets/tech-accessories.jpg'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'pro-light',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
-    specs: {
-      Capacity: '10,000mAh Slim Alloy',
-      Charging: '15W MagSafe Snap + 20W Wired PD'
-    },
-    description:
-      'Snap straight onto the back of your iPhone 12–18 for sleek cable-free fast charging.'
-  },
-  {
-    id: 'usbc-7in1-hub',
-    name: 'Anker 7-in-1 Aluminum USB-C Hub',
-    brand: 'Anker',
-    category: 'accessories',
-    subtitle: '4K HDMI • 100W Pass-Through • SD/USB',
-    price: 32000,
-    originalPrice: 39000,
-    rating: 4.8,
-    reviews: 55,
-    badge: 'Laptop Gear',
-    badgeType: 'dark',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Space Grey'],
-    colorImages: { 'Space Grey': './assets/tech-accessories.jpg' },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'pro-light',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
-    specs: {
-      Ports: '4K HDMI, 100W PD, 3× USB 3.0, SD & MicroSD',
-      Compatibility: 'MacBook, Dell XPS, HP & Lenovo USB-C'
-    },
-    description:
-      'Expand your MacBook or ultrabook ports cleanly in one brushed aluminum hub.'
-  },
-  {
-    id: 'laptop-sleeve-mouse-kit',
-    name: 'Laptop Sleeve & Silent Wireless Mouse Kit',
-    brand: 'Anker',
-    category: 'accessories',
-    subtitle: '13"–16" Shockproof Bag + Dual-Mode Mouse',
-    price: 22000,
-    originalPrice: 28000,
-    rating: 4.8,
-    reviews: 62,
-    badge: 'Bundle',
-    badgeType: 'orange',
-    flagship: false,
-    trending: false,
-    storages: ['Standard'],
-    defaultStorage: 'Standard',
-    colors: ['Charcoal Grey', 'Midnight Black'],
-    colorImages: {
-      'Charcoal Grey': './assets/tech-accessories.jpg',
-      'Midnight Black': './assets/tech-accessories.jpg'
-    },
-    conditions: ['Brand New'],
-    defaultCondition: 'Brand New',
-    boxTheme: 'pro-light',
-    image: './assets/tech-accessories.jpg',
-    gallery: ['./assets/tech-accessories.jpg'],
-    specs: {
-      Protection: 'Water-Resistant Padded Microfiber Interior',
-      Mouse: 'Bluetooth + 2.4GHz Rechargeable Silent Mouse'
-    },
-    description:
-      'Keep your MacBook, HP, or Dell protected daily with a padded sleeve and silent wireless mouse.'
+    description: 'Brushed space-gray aluminum 7-in-1 multiport adapter expanding your MacBook, iPad, or Windows ultrabook instantly.'
   }
 ];
-
-window.ZUBBY_REVIEWS = [
-  {
-    name: 'Chinedu Okafor',
-    role: 'Owerri, Imo State',
-    product: 'MacBook Pro 14" M4 (2025)',
-    text: 'Picked up my MacBook Pro directly at Zubby Teck Store in Owerri. Everything was clean, original, and checked right in front of me before payment. Very reliable people.'
-  },
-  {
-    name: 'Amina Abdullahi',
-    role: 'Abuja',
-    product: 'iPhone 17 Pro Max',
-    text: 'Chatted with Zubby Teck on WhatsApp, saw a clear video of the exact phone before dispatch, and got it in Abuja the next day sealed and factory unlocked.'
-  },
-  {
-    name: 'Tunde Adeyemi',
-    role: 'Port Harcourt',
-    product: 'HP EliteBook 840 G10',
-    text: 'Honest pricing and very clean laptop condition. Battery lasts long, original charger came with it, and customer care followed up after delivery.'
-  },
-  {
-    name: 'Ngozi Eze',
-    role: 'Lagos',
-    product: 'PlayStation 5 Slim (1TB)',
-    text: 'Ordered a Brand New sealed PS5 Slim and Oraimo FreePods 4. Easy communication on WhatsApp, fast shipping, and zero stories.'
-  }
-];
-
-window.ZUBBY_FAQS = [
-  {
-    q: 'Are Zubby Teck laptops, phones, and consoles original?',
-    a: 'Yes. Every laptop, iPhone, Samsung phone, PS5/PS4 console, and audio accessory sold at Zubby Teck is carefully inspected for original parts, clean battery health, and full reliability before delivery.'
-  },
-  {
-    q: 'How does Pay on Delivery (Owerri) work?',
-    a: 'Customers in Owerri can select Pay on Delivery (Owerri) at checkout or choose Pickup at Zubby Teck Store to inspect their device physically before paying.'
-  },
-  {
-    q: 'Can I order from Lagos, Abuja, Port Harcourt, or other states?',
-    a: 'Yes. Place your order through WhatsApp (09013007188) or Standard Delivery at checkout. We show you the exact device on video if requested and send it securely to your city within 1–5 days.'
-  },
-  {
-    q: 'What is the difference between Brand New and UK Used?',
-    a: 'Brand New devices come factory sealed in their original retail carton with full warranty. UK Used devices are clean, carefully graded foreign-used units (device only, no carton) at a lower price with strong battery life and Zubby Teck store warranty.'
-  }
-];
-
-window.formatNaira = function formatNaira(amount) {
-  return '₦' + Number(amount).toLocaleString('en-NG');
-};

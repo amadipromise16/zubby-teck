@@ -1,115 +1,60 @@
 /**
- * ZUBBY TECK — Modern E-Commerce Storefront SPA
- *
- * Features:
- * - Zero 3D WebGL: Replaced with Auto-Sliding Promo Hero Carousel + Smooth Auto-Moving Category & Product Carousels
- * - Full Departments: Laptops (2019–2026 MacBooks, HP, Dell, Lenovo), iPhones (X–18 Pro Max), iPads, Android (Samsung), Gaming (PS5/PS4), Audio (Oraimo/itel/AirPods/Sony), Accessories
- * - Direct "Add to Cart" on every product card + Dedicated Product Detail Page with Live Color, Storage & Brand New Retail Carton vs UK Used switching
- * - Shop-Only Left Sidebar Filters (Category, Brand, Price Slider, Storage, Condition)
- * - Account System Modal: Sign In, Create Account, Continue with Google, Continue with Facebook, Forgot Password & Saved Order History
- * - Checkout: Pickup at Zubby Teck Store, Pay on Delivery (Owerri), Order via WhatsApp (09013007188)
+ * ZUBBY TECK — Fresh Compact Responsive Storefront Engine
+ * Smooth Hero Slider · Category Strip · Bidirectional CSS Marquees · Direct Add-to-Cart · WhatsApp & Pay-on-Delivery Checkout
  */
 
-(function initZubbyApp() {
-  const PRODUCTS = window.ZUBBY_PRODUCTS || [];
+(function () {
+  'use strict';
+
   const STORE = window.ZUBBY_STORE;
-  const REVIEWS = window.ZUBBY_REVIEWS || [];
-  const FAQS = window.ZUBBY_FAQS || [];
-  const formatNaira = window.formatNaira;
-  const getVariantPricing = window.getVariantPricing;
-  const getColorVisual = window.getColorVisual;
+  const PRODUCTS = window.ZUBBY_PRODUCTS || [];
+  const CATEGORIES = window.ZUBBY_CATEGORIES || [];
+  const HERO_SLIDES = window.ZUBBY_HERO_SLIDES || [];
 
-  const CART_KEY = 'zubby_teck_cart_v4';
-  const WISHLIST_KEY = 'zubby_teck_wishlist_v4';
-  const USER_KEY = 'zubby_teck_user_v1';
-  const ORDERS_KEY = 'zubby_teck_orders_v1';
+  const CART_KEY = 'zubby_teck_cart_v5';
+  const WISH_KEY = 'zubby_teck_wish_v5';
 
-  const HERO_SLIDES = [
-    {
-      theme: 'theme-cobalt',
-      pill: '2026 ARRIVALS · BRAND NEW & UK USED',
-      title: 'Work Faster With 2026 MacBooks, HP & Dell.',
-      desc: 'Clean, tested MacBook Pro M5 (2026), MacBook Air M4, HP EliteBook, Dell XPS, and ThinkPad — ready for pickup in Owerri or nationwide dispatch.',
-      ctaPrimary: { text: 'Shop Laptops', href: '#/laptops' },
-      ctaSecondary: { text: 'View Hot Deals', href: '#/hot-deals' },
-      mainImg: './assets/macbook-spaceblack.jpg',
-      miniImg: './assets/hp-elitebook-silver.jpg'
-    },
-    {
-      theme: 'theme-burgundy',
-      pill: 'FACTORY UNLOCKED · IPHONE X TO 18 PRO MAX',
-      title: 'Every iPhone. Genuine & Transparently Priced.',
-      desc: 'Choose 64GB to 1TB, preview colors live, and switch between Brand New sealed (with carton) or clean Grade-A UK Used.',
-      ctaPrimary: { text: 'Shop iPhones', href: '#/iphones' },
-      ctaSecondary: { text: 'Browse All', href: '#/shop' },
-      mainImg: './assets/iphone-18-burgundy.jpg',
-      miniImg: './assets/iphone-17-silver.jpg'
-    },
-    {
-      theme: 'theme-slate',
-      pill: 'APPLE IPAD PRO M5 · IPAD AIR M3 · IPAD 11TH GEN',
-      title: 'Create, Study & Present Anywhere on iPad.',
-      desc: 'Ultra-thin Tandem OLED iPad Pro and M3 iPad Air with honest Nigerian Naira prices and reliable Zubby Teck support.',
-      ctaPrimary: { text: 'Shop iPads', href: '#/ipads' },
-      ctaSecondary: { text: 'New Arrivals', href: '#/new-arrivals' },
-      mainImg: './assets/ipad-pro.jpg',
-      miniImg: './assets/ipad-air.jpg'
-    },
-    {
-      theme: 'theme-obsidian',
-      pill: 'PLAYSTATION 5 SLIM · PS4 PRO · ORAIMO & ITEL AUDIO',
-      title: 'Level Up Your Gaming & Everyday Sound.',
-      desc: 'Original PS5 Slim (Brand New with carton or clean UK Used), PS4 Pro, DualSense controllers, Oraimo FreePods ANC, and itel BudsAce.',
-      ctaPrimary: { text: 'Shop Gaming', href: '#/gaming' },
-      ctaSecondary: { text: 'Shop Audio', href: '#/audio' },
-      mainImg: './assets/ps5-slim-photo.jpg',
-      miniImg: './assets/oraimo-freepods-photo.jpg'
-    }
-  ];
+  const DEPT_META = {
+    iphones: { title: 'iPhones', desc: 'Authentic Brand New & clean Grade-A UK Used iPhones from XS Max to 18 Pro Max.' },
+    laptops: { title: 'MacBooks & Laptops', desc: 'Apple MacBook Pro/Air, HP EliteBook & Spectre, Dell XPS & Latitude, Lenovo ThinkPad & RTX Gaming.' },
+    ipads: { title: 'Apple iPads', desc: 'Ultra Retina OLED iPad Pro M4 and fast iPad Air M3 for study, design & productivity.' },
+    smartphones: { title: 'Android Smartphones', desc: 'Samsung Galaxy S25 Ultra, Z Flip 6, S23 Ultra, Galaxy A55 5G & Xiaomi Redmi Note 14 Pro.' },
+    gaming: { title: 'PlayStation & Gaming', desc: 'PlayStation 5 Slim 1TB, PS4 Pro & authentic Sony DualSense wireless controllers.' },
+    audio: { title: 'AirPods & Audio', desc: 'Authentic Apple AirPods Pro, Studio ANC wireless headphones, Oraimo FreePods & itel earbuds.' },
+    accessories: { title: 'Chargers & Laptop Hubs', desc: '65W GaN multi-port fast chargers, MagSafe wireless power banks & 7-in-1 aluminum USB-C hubs.' },
+    'hot-deals': { title: 'Hot Deals', desc: 'Top Naira price drops across flagship phones, laptops, consoles & accessories today.' }
+  };
 
-  function defaultFilters() {
-    return {
-      query: '',
+  /* -------------------- STATE -------------------- */
+  let state = {
+    cart: loadJSON(CART_KEY, []),
+    wishlist: loadJSON(WISH_KEY, []),
+    homeTab: 'all',
+    homePage: 1,
+    deptSort: 'featured',
+    shopFilters: {
+      q: '',
       categories: [],
       brands: [],
       storages: [],
       conditions: [],
-      maxPrice: 3000000,
-      sortBy: 'featured'
-    };
-  }
-
-  const state = {
-    route: 'home',
-    lastRoute: null,
-    deptQuery: '',
-    deptSort: 'featured',
-    heroIndex: 0,
-    heroTimer: null,
-    carouselTimers: [],
-    cart: loadJSON(CART_KEY, []),
-    wishlist: loadJSON(WISHLIST_KEY, []),
-    user: loadJSON(USER_KEY, null),
-    orders: loadJSON(ORDERS_KEY, []),
-    filters: defaultFilters(),
-    mobileFilterOpen: false,
-    authTab: 'signin', // 'signin' | 'register' | 'forgot' | 'google' | 'facebook'
-    pdp: {
-      productId: null,
-      storage: null,
-      condition: null,
-      color: null,
-      qty: 1
+      maxPrice: 2600000,
+      sort: 'featured',
+      mobileOpen: false
     },
+    pdpSelection: {},
     checkout: {
-      deliveryMethod: 'standard',
-      paymentMethod: 'pod_owerri'
+      delivery: 'pickup',
+      payment: 'cod'
     }
   };
 
+  let heroTimer = null;
+
+  /* -------------------- UTILITIES -------------------- */
   function loadJSON(key, fallback) {
     try {
-      const raw = window.localStorage.getItem(key);
+      const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
     } catch (_) {
       return fallback;
@@ -118,1604 +63,1526 @@
 
   function saveJSON(key, value) {
     try {
-      window.localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(key, JSON.stringify(value));
     } catch (_) {}
   }
 
-  let toastTimer = null;
+  function formatNaira(amount) {
+    const num = Math.round(Number(amount) || 0);
+    return '₦' + num.toLocaleString('en-NG');
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function waUrl(message) {
+    return 'https://wa.me/' + STORE.whatsappRaw + '?text=' + encodeURIComponent(message);
+  }
+
+  function getProductById(id) {
+    return PRODUCTS.find((p) => p.id === id) || null;
+  }
+
   function showToast(msg) {
-    const el = document.getElementById('toast');
-    if (!el) return;
+    const root = document.getElementById('toast-root');
+    if (!root) return;
+    const el = document.createElement('div');
+    el.className = 'zt-toast';
     el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    root.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 2600);
   }
 
-  window.addEventListener('zubby:themechange', (ev) => {
-    if (ev.detail && ev.detail.announce) {
-      showToast(ev.detail.theme === 'dark' ? 'ZUBBY TECK · Dark Mode' : 'ZUBBY TECK · Light Mode');
-    }
-  });
-
-  function getProduct(id) {
-    return PRODUCTS.find((p) => p.id === id);
+  function bumpCartBadge() {
+    const btn = document.getElementById('open-cart-btn');
+    if (!btn) return;
+    btn.classList.remove('bump');
+    void btn.offsetWidth;
+    btn.classList.add('bump');
   }
 
-  function makeVariantKey(id, storage, condition, color) {
-    return `${id}__${storage}__${condition}__${color}`;
+  /* -------------------- CART & WISHLIST ACTIONS -------------------- */
+  function updateHeaderBadges() {
+    const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+    const cartCountEl = document.getElementById('cart-count');
+    const wishCountEl = document.getElementById('wishlist-count');
+    if (cartCountEl) cartCountEl.textContent = String(totalQty);
+    if (wishCountEl) wishCountEl.textContent = String(state.wishlist.length);
   }
 
-  function addVariantToCart(productId, opts = {}, openDrawer = true) {
-    const p = getProduct(productId);
-    if (!p) return;
+  function addToCart(productId, opts = {}) {
+    const product = getProductById(productId);
+    if (!product) return;
 
-    const storage = opts.storage || p.defaultStorage || 'Standard';
-    const condition = opts.condition || p.defaultCondition || 'Brand New';
-    const color = opts.color || (p.colors && p.colors[0]) || 'Default';
-    const qty = Math.max(1, opts.qty || 1);
-    const { price } = getVariantPricing(p, storage, condition);
-    const { img } = getColorVisual(p, color);
-    const key = makeVariantKey(p.id, storage, condition, color);
+    const storage = opts.storage || product.defaultStorage || (product.storages && product.storages[0]) || 'Standard';
+    const condition = opts.condition || product.defaultCondition || (product.conditions && product.conditions[0]) || 'Brand New';
+    const color = opts.color || (product.colors && product.colors[0]) || 'Standard';
+    const pricing = window.getVariantPricing(product, storage, condition);
+    const visual = window.getColorVisual(product, color);
 
-    const existing = state.cart.find((c) => c.key === key);
+    const key = [product.id, storage, condition, color].join('__');
+    const existing = state.cart.find((item) => item.key === key);
+
     if (existing) {
-      existing.qty += qty;
-      existing.unitPrice = price;
+      existing.qty += 1;
     } else {
       state.cart.push({
         key,
-        id: p.id,
-        name: p.name,
-        image: img,
+        id: product.id,
+        name: product.name,
         storage,
         condition,
         color,
-        unitPrice: price,
-        qty
+        price: pricing.price,
+        image: visual.img,
+        qty: 1
       });
     }
 
     saveJSON(CART_KEY, state.cart);
-    updateBadges();
+    updateHeaderBadges();
+    bumpCartBadge();
     renderCartDrawer();
-    showToast(`Added ${p.name} to cart`);
-    if (openDrawer) openOverlayDrawer('cart-drawer');
+    showToast(`Added ${product.name} to cart`);
   }
 
   function updateCartQty(key, delta) {
-    const idx = state.cart.findIndex((c) => c.key === key);
+    const idx = state.cart.findIndex((i) => i.key === key);
     if (idx === -1) return;
     state.cart[idx].qty += delta;
-    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    if (state.cart[idx].qty <= 0) {
+      state.cart.splice(idx, 1);
+    }
     saveJSON(CART_KEY, state.cart);
-    updateBadges();
+    updateHeaderBadges();
     renderCartDrawer();
-    if (state.route === 'checkout') renderApp(true);
-  }
-
-  function removeCartItem(key) {
-    state.cart = state.cart.filter((c) => c.key !== key);
-    saveJSON(CART_KEY, state.cart);
-    updateBadges();
-    renderCartDrawer();
-    if (state.route === 'checkout') renderApp(true);
-  }
-
-  function getCartSubtotal() {
-    return state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    if (getCurrentRoute().path === '/checkout') renderRoute();
   }
 
   function toggleWishlist(productId) {
-    const idx = state.wishlist.indexOf(productId);
-    const p = getProduct(productId);
-    if (idx === -1) {
+    const product = getProductById(productId);
+    if (!product) return;
+    const exists = state.wishlist.includes(productId);
+    if (exists) {
+      state.wishlist = state.wishlist.filter((id) => id !== productId);
+      showToast(`Removed ${product.name} from saved`);
+    } else {
       state.wishlist.push(productId);
-      if (p) showToast(`Saved ${p.name}`);
-    } else {
-      state.wishlist.splice(idx, 1);
-      if (p) showToast(`Removed ${p.name}`);
+      showToast(`Saved ${product.name}`);
     }
-    saveJSON(WISHLIST_KEY, state.wishlist);
-    updateBadges();
+    saveJSON(WISH_KEY, state.wishlist);
+    updateHeaderBadges();
     renderWishlistDrawer();
-    document.querySelectorAll(`.heart-circle[data-id="${productId}"]`).forEach((btn) => {
-      const active = state.wishlist.includes(productId);
-      btn.classList.toggle('active', active);
-      btn.innerHTML = heartSVG(active);
+    // Refresh visible heart buttons in DOM without full re-render
+    document.querySelectorAll(`[data-wish-id="${productId}"]`).forEach((btn) => {
+      btn.classList.toggle('saved', !exists);
+      btn.setAttribute('aria-pressed', String(!exists));
     });
   }
 
-  function updateBadges() {
-    const cartQty = state.cart.reduce((s, i) => s + i.qty, 0);
-    const cEl = document.getElementById('cart-badge');
-    const wEl = document.getElementById('wishlist-badge');
-    if (cEl) {
-      cEl.textContent = cartQty;
-      cEl.classList.toggle('hidden', cartQty === 0);
-    }
-    if (wEl) {
-      wEl.textContent = state.wishlist.length;
-      wEl.classList.toggle('hidden', state.wishlist.length === 0);
-    }
-  }
-
-  function updateAccountHeader() {
-    const avatar = document.getElementById('header-account-avatar');
-    const label = document.getElementById('header-account-label');
-    if (!avatar || !label) return;
-    if (state.user) {
-      const initials = (state.user.name || state.user.email || 'U').slice(0, 1).toUpperCase();
-      avatar.textContent = initials;
-      label.textContent = state.user.name.split(' ')[0];
+  /* -------------------- DRAWERS -------------------- */
+  function openDrawer(type) {
+    const backdrop = document.getElementById('drawer-backdrop');
+    const cartD = document.getElementById('cart-drawer');
+    const wishD = document.getElementById('wishlist-drawer');
+    if (backdrop) backdrop.hidden = false;
+    if (type === 'cart') {
+      renderCartDrawer();
+      if (wishD) { wishD.classList.remove('open'); wishD.setAttribute('aria-hidden', 'true'); }
+      if (cartD) { cartD.classList.add('open'); cartD.setAttribute('aria-hidden', 'false'); }
     } else {
-      avatar.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>`;
-      label.textContent = 'Sign In';
+      renderWishlistDrawer();
+      if (cartD) { cartD.classList.remove('open'); cartD.setAttribute('aria-hidden', 'true'); }
+      if (wishD) { wishD.classList.add('open'); wishD.setAttribute('aria-hidden', 'false'); }
     }
   }
 
-  function heartSVG(filled) {
-    return filled
-      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`
-      : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+  function closeDrawers() {
+    const backdrop = document.getElementById('drawer-backdrop');
+    const cartD = document.getElementById('cart-drawer');
+    const wishD = document.getElementById('wishlist-drawer');
+    if (backdrop) backdrop.hidden = true;
+    if (cartD) { cartD.classList.remove('open'); cartD.setAttribute('aria-hidden', 'true'); }
+    if (wishD) { wishD.classList.remove('open'); wishD.setAttribute('aria-hidden', 'true'); }
   }
 
-  /* ========================================================================
-     Product Card — Always Includes Direct "Add to Cart" Button!
-     ======================================================================== */
-  function renderProductCard(p) {
-    const isWished = state.wishlist.includes(p.id);
-    const { price, originalPrice, discountPct } = getVariantPricing(p, p.defaultStorage, p.defaultCondition);
-
-    return `
-      <article class="product-card">
-        <div class="product-media" data-action="go-product" data-id="${p.id}">
-          ${p.badge ? `<span class="card-badge-left ${p.badgeType === 'orange' ? 'orange' : ''}">${p.badge}</span>` : ''}
-          <div class="card-top-right">
-            ${discountPct > 0 ? `<span class="discount-pill">-${discountPct}%</span>` : ''}
-            <button
-              class="heart-circle ${isWished ? 'active' : ''}"
-              data-action="toggle-wishlist"
-              data-id="${p.id}"
-              aria-label="Save ${p.name}"
-            >${heartSVG(isWished)}</button>
-          </div>
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-        </div>
-        <div class="product-body">
-          <span class="product-brand-tag">${p.brand} · ${p.defaultCondition}</span>
-          <h3 class="product-name" data-action="go-product" data-id="${p.id}">${p.name}</h3>
-          <p class="product-sub">${p.subtitle}</p>
-          <div class="product-price-line">
-            <span class="price-now">${formatNaira(price)}</span>
-            ${originalPrice ? `<span class="price-was">${formatNaira(originalPrice)}</span>` : ''}
-          </div>
-          <div class="card-btn-row">
-            <button class="btn btn-primary btn-sm add-btn" data-action="quick-add" data-id="${p.id}">Add to Cart</button>
-          </div>
-        </div>
-      </article>
-    `;
+  function getCartSubtotal() {
+    return state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   }
 
-  /* ========================================================================
-     1. HOME PAGE — Auto-Sliding Hero + Moving Category Strip + Horizontal Carousels
-     ======================================================================== */
-  function renderHorizontalCarouselSection(id, eyebrow, title, seeAllHref, seeAllText, items) {
-    return `
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <div class="section-eyebrow">${eyebrow}</div>
-              <h2 class="section-title">${title}</h2>
-            </div>
-            <div class="carousel-controls">
-              <button class="carousel-arrow" data-action="scroll-carousel" data-target="${id}" data-dir="-1" aria-label="Scroll left">‹</button>
-              <button class="carousel-arrow" data-action="scroll-carousel" data-target="${id}" data-dir="1" aria-label="Scroll right">›</button>
-              <a href="${seeAllHref}" class="see-all-link" style="margin-left: 8px;">${seeAllText} →</a>
-            </div>
-          </div>
-          <div class="carousel-shell">
-            <div class="h-carousel-track" id="${id}" data-autoscroll="true">
-              ${items.map(renderProductCard).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  function renderHomePage() {
-    const categories = [
-      { name: 'Laptops', count: 'Mac, HP, Dell', img: './assets/macbook-spaceblack.jpg', href: '#/laptops' },
-      { name: 'iPhones', count: 'X to 18 Pro Max', img: './assets/iphone-18-burgundy.jpg', href: '#/iphones' },
-      { name: 'iPads', count: 'Pro, Air & 11th', img: './assets/ipad-pro.jpg', href: '#/ipads' },
-      { name: 'Android', count: 'Samsung Galaxy', img: './assets/samsung-s25-ultra.jpg', href: '#/smartphones' },
-      { name: 'Gaming', count: 'PS5, PS4 & RTX', img: './assets/ps5-slim-photo.jpg', href: '#/gaming' },
-      { name: 'Audio', count: 'Oraimo, itel, AirPods', img: './assets/oraimo-freepods-photo.jpg', href: '#/audio' },
-      { name: 'Accessories', count: 'Chargers & Hubs', img: './assets/tech-accessories.jpg', href: '#/accessories' },
-      { name: 'Hot Deals', count: 'Save More', img: './assets/iphone-17-orange.jpg', href: '#/hot-deals' }
-    ];
-
-    const hotDeals = PRODUCTS.filter((p) => p.badge === 'Hot Deal' || p.badge === 'New' || p.badge === '2026 New' || p.hotDeal).slice(0, 10);
-    const iphones = PRODUCTS.filter((p) => p.category === 'iphones').slice(0, 10);
-    const laptops = PRODUCTS.filter((p) => p.category === 'laptops' && !p.shopOnly);
-    const ipads = PRODUCTS.filter((p) => p.category === 'ipads');
-    const gamingAndAudio = [
-      ...PRODUCTS.filter((p) => p.category === 'gaming'),
-      ...PRODUCTS.filter((p) => p.category === 'audio').slice(0, 4)
-    ];
-
-    return `
-      <!-- AUTO-SLIDING PROMO HERO BANNER CAROUSEL -->
-      <section class="hero-section">
-        <div class="container">
-          <div class="hero-slider-shell" id="hero-slider-shell">
-            <div class="hero-track" id="hero-track">
-              ${HERO_SLIDES.map(
-                (s) => `
-                <div class="hero-slide ${s.theme}">
-                  <div>
-                    <div class="hero-pill">${s.pill}</div>
-                    <h1>${s.title}</h1>
-                    <p>${s.desc}</p>
-                    <div class="hero-btn-group">
-                      <a href="${s.ctaPrimary.href}" class="btn btn-orange">${s.ctaPrimary.text}</a>
-                      <a href="${s.ctaSecondary.href}" class="btn btn-ghost-white">${s.ctaSecondary.text}</a>
-                    </div>
-                  </div>
-                  <div class="hero-visual-collage">
-                    <img src="${s.mainImg}" alt="${s.title}" class="hero-showcase-img" />
-                    <img src="${s.miniImg}" alt="Featured Zubby Teck gadget" class="hero-showcase-mini" />
-                  </div>
-                </div>`
-              ).join('')}
-            </div>
-
-            <button class="hero-nav-btn prev" data-action="hero-step" data-dir="-1" aria-label="Previous Slide">‹</button>
-            <button class="hero-nav-btn next" data-action="hero-step" data-dir="1" aria-label="Next Slide">›</button>
-
-            <div class="hero-dots" id="hero-dots">
-              ${HERO_SLIDES.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" data-action="hero-goto" data-idx="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MOVING HORIZONTAL CATEGORY STRIP (Tap iPads, Laptops, iPhones, etc.) -->
-      <section class="section" style="padding: 18px 0 8px;">
-        <div class="container">
-          <div class="section-header" style="margin-bottom: 14px;">
-            <div>
-              <h2 class="section-title" style="font-size: 1.28rem;">Browse by Category</h2>
-            </div>
-            <div class="carousel-controls">
-              <button class="carousel-arrow" data-action="scroll-carousel" data-target="cat-strip-track" data-dir="-1" aria-label="Scroll categories left">‹</button>
-              <button class="carousel-arrow" data-action="scroll-carousel" data-target="cat-strip-track" data-dir="1" aria-label="Scroll categories right">›</button>
-            </div>
-          </div>
-          <div class="cat-marquee-wrap">
-            <div class="cat-scroll-track" id="cat-strip-track" data-autoscroll="true">
-              ${categories
-                .map(
-                  (c) => `
-                <a href="${c.href}" class="cat-tile">
-                  <img src="${c.img}" alt="${c.name}" class="cat-tile-img" loading="lazy" />
-                  <div>
-                    <div class="cat-tile-name">${c.name}</div>
-                    <div class="cat-tile-count">${c.count}</div>
-                  </div>
-                </a>`
-                )
-                .join('')}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- AUTO-MOVING HORIZONTAL CAROUSELS -->
-      ${renderHorizontalCarouselSection('carousel-deals', 'LIMITED OFFERS', 'Hot Deals & New Arrivals', '#/hot-deals', 'See All Deals', hotDeals)}
-      ${renderHorizontalCarouselSection('carousel-laptops', 'CORE SPECIALTY · 2019–2026', 'MacBooks, HP, Dell & Lenovo', '#/laptops', 'All Laptops', laptops)}
-      ${renderHorizontalCarouselSection('carousel-iphones', 'FACTORY UNLOCKED', 'Apple iPhones (X – 18 Pro Max)', '#/iphones', 'All iPhones', iphones)}
-
-      <!-- DEDICATED IPADS SHOWCASE -->
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <div class="section-eyebrow accent">APPLE IPADS</div>
-              <h2 class="section-title">iPad Pro, iPad Air &amp; Everyday iPads</h2>
-            </div>
-            <a href="#/ipads" class="see-all-link">View All iPads →</a>
-          </div>
-          <div class="product-grid">
-            ${ipads.map(renderProductCard).join('')}
-          </div>
-        </div>
-      </section>
-
-      ${renderHorizontalCarouselSection('carousel-gaming-audio', 'PS5 · PS4 · ORAIMO · ITEL · AIRPODS', 'Gaming Consoles & Audio', '#/gaming', 'Explore Gaming', gamingAndAudio)}
-
-      <!-- WHY SHOP ZUBBY TECK TRUST STRIP -->
-      <section class="section">
-        <div class="container">
-          <div class="trust-strip">
-            <div class="trust-item">
-              <div class="trust-icon">✓</div>
-              <div><h3>Tested &amp; Authentic</h3><p>Original Brand New sealed devices &amp; clean graded UK Used options.</p></div>
-            </div>
-            <div class="trust-item">
-              <div class="trust-icon">⚡</div>
-              <div><h3>Pay on Delivery (Owerri)</h3><p>Inspect your device in Owerri or walk into Zubby Teck Store for pickup.</p></div>
-            </div>
-            <div class="trust-item">
-              <div class="trust-icon">🚚</div>
-              <div><h3>Nationwide Shipping</h3><p>Fast insured delivery to Lagos, Abuja, Port Harcourt &amp; all states.</p></div>
-            </div>
-            <div class="trust-item">
-              <div class="trust-icon">💬</div>
-              <div><h3>Direct WhatsApp Desk</h3><p>Order or ask for a live device video anytime on 09013007188.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CUSTOMER REVIEWS -->
-      <section class="section" style="padding-top: 8px;">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <div class="section-eyebrow">VERIFIED BUYERS</div>
-              <h2 class="section-title">What Customers Say About Zubby Teck</h2>
-            </div>
-            <a href="#/about" class="see-all-link">About Us →</a>
-          </div>
-          <div class="reviews-grid">
-            ${REVIEWS.map(
-              (r) => `
-              <div class="review-card">
-                <div style="color: var(--accent); font-size: 0.9rem;">★★★★★</div>
-                <p style="font-size: 0.86rem; color: var(--text-secondary); flex: 1;">“${r.text}”</p>
-                <div style="font-size: 0.74rem; font-weight: 700; color: var(--brand-primary);">${r.product}</div>
-                <div>
-                  <div style="font-size: 0.88rem; font-weight: 700;">${r.name}</div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted);">${r.role}</div>
-                </div>
-              </div>`
-            ).join('')}
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     HERO SLIDER & AUTO-MOVING CAROUSEL CONTROLLERS
-     ======================================================================== */
-  function stopHomeAnimations() {
-    if (state.heroTimer) {
-      clearInterval(state.heroTimer);
-      state.heroTimer = null;
-    }
-    state.carouselTimers.forEach((t) => clearInterval(t));
-    state.carouselTimers = [];
-  }
-
-  function updateHeroSlideUI() {
-    const track = document.getElementById('hero-track');
-    if (track) track.style.transform = `translateX(-${state.heroIndex * 100}%)`;
-    document.querySelectorAll('#hero-dots .hero-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === state.heroIndex);
+  function buildWhatsAppCartMessage(extra = '') {
+    const lines = ['Hello ZUBBY TECK, I would like to order:'];
+    state.cart.forEach((item, i) => {
+      lines.push(`${i + 1}. ${item.name} (${item.storage} | ${item.condition} | ${item.color}) x${item.qty} - ${formatNaira(item.price * item.qty)}`);
     });
-  }
-
-  function startHomeAnimations() {
-    stopHomeAnimations();
-    state.heroIndex = 0;
-
-    // Auto-slide Hero Banner every 5.2s
-    state.heroTimer = setInterval(() => {
-      state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
-      updateHeroSlideUI();
-    }, 5200);
-
-    // Touch swipe support for mobile Hero Slider
-    const shell = document.getElementById('hero-slider-shell');
-    if (shell) {
-      let startX = 0;
-      shell.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      shell.addEventListener('touchend', (e) => {
-        const diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 45) {
-          state.heroIndex = (state.heroIndex + (diff < 0 ? 1 : -1) + HERO_SLIDES.length) % HERO_SLIDES.length;
-          updateHeroSlideUI();
-        }
-      }, { passive: true });
-    }
-
-    // Gentle auto-gliding horizontal strips (pauses while hovering or touching!)
-    document.querySelectorAll('[data-autoscroll="true"]').forEach((track, idx) => {
-      let paused = false;
-      track.addEventListener('mouseenter', () => { paused = true; });
-      track.addEventListener('mouseleave', () => { paused = false; });
-      track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
-      track.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 3500); }, { passive: true });
-
-      const timer = setInterval(() => {
-        if (paused || !document.body.contains(track)) return;
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        if (maxScroll <= 10) return;
-        if (track.scrollLeft >= maxScroll - 12) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: idx === 0 ? 180 : 280, behavior: 'smooth' });
-        }
-      }, 3600 + idx * 550);
-      state.carouselTimers.push(timer);
-    });
-  }
-
-  /* ========================================================================
-     2A. SHOP PAGE — Left Sidebar Filters Strictly on Shop
-     ======================================================================== */
-  function getShopFilteredProducts() {
-    const f = state.filters;
-    let list = PRODUCTS.filter((p) => {
-      if (f.categories.length && !f.categories.includes(p.category)) return false;
-      if (f.brands.length && !f.brands.includes(p.brand)) return false;
-      if (f.storages.length && !f.storages.some((st) => (p.storages || []).includes(st))) return false;
-      if (f.conditions.length && !f.conditions.some((cd) => (p.conditions || []).includes(cd))) return false;
-
-      const basePrice = getVariantPricing(p, p.defaultStorage, p.defaultCondition).price;
-      if (basePrice > f.maxPrice) return false;
-
-      if (f.query.trim()) {
-        const q = f.query.trim().toLowerCase();
-        const hay = `${p.name} ${p.brand} ${p.subtitle} ${p.category} ${p.description} ${(p.storages || []).join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (f.sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-    else if (f.sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-    else if (f.sortBy === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
-    return list;
-  }
-
-  function renderShopPage() {
-    const f = state.filters;
-    const filtered = getShopFilteredProducts();
-
-    const categoryOpts = [
-      { id: 'laptops', label: 'Mac & Laptops' },
-      { id: 'iphones', label: 'iPhones' },
-      { id: 'ipads', label: 'iPads' },
-      { id: 'smartphones', label: 'Android (Samsung)' },
-      { id: 'gaming', label: 'Gaming (PS5/PS4)' },
-      { id: 'audio', label: 'Audio' },
-      { id: 'accessories', label: 'Accessories' }
-    ];
-    const brandOpts = ['Apple', 'Samsung', 'HP', 'Dell', 'Lenovo', 'Sony', 'Oraimo', 'itel', 'ASUS', 'HyperX', 'Anker'];
-    const storageOpts = ['64GB', '128GB', '256GB', '512GB', '1TB'];
-    const conditionOpts = ['Brand New', 'UK Used'];
-
-    return `
-      <section class="section">
-        <div class="container">
-          <div class="shop-top-bar">
-            <div class="shop-search-box">
-              <svg class="search-icon-abs" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-              </svg>
-              <input
-                type="search"
-                id="shop-search-input"
-                class="pill-search-input"
-                value="${f.query.replace(/"/g, '&quot;')}"
-                placeholder="Filter by name, brand, storage (e.g. iPad, HP, Dell, PS5, Oraimo)..."
-              />
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <button class="btn btn-outline btn-sm mobile-filter-toggle" data-action="toggle-mobile-filters">
-                Filters ${state.mobileFilterOpen ? '▲' : '▼'}
-              </button>
-              <select class="sort-pill-select" id="shop-sort-select" aria-label="Sort products">
-                <option value="featured" ${f.sortBy === 'featured' ? 'selected' : ''}>Sort: Featured</option>
-                <option value="price-asc" ${f.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High (₦)</option>
-                <option value="price-desc" ${f.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low (₦)</option>
-                <option value="rating" ${f.sortBy === 'rating' ? 'selected' : ''}>Top Rated</option>
-              </select>
-            </div>
-          </div>
-
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
-            Showing <strong>${filtered.length}</strong> of ${PRODUCTS.length} products
-          </p>
-
-          <div class="shop-layout">
-            <aside class="filter-sidebar ${state.mobileFilterOpen ? 'mobile-open' : ''}">
-              <h2 style="font-size: 1.02rem; font-weight: 800; margin-bottom: 16px;">Filters</h2>
-
-              <div class="filter-group">
-                <div class="filter-group-title">Category</div>
-                <div class="filter-check-list">
-                  ${categoryOpts
-                    .map(
-                      (c) => `
-                    <label class="filter-check">
-                      <input type="checkbox" data-filter="categories" value="${c.id}" ${f.categories.includes(c.id) ? 'checked' : ''} />
-                      <span>${c.label}</span>
-                    </label>`
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <div class="filter-group">
-                <div class="filter-group-title">Brand</div>
-                <div class="filter-check-list">
-                  ${brandOpts
-                    .map(
-                      (b) => `
-                    <label class="filter-check">
-                      <input type="checkbox" data-filter="brands" value="${b}" ${f.brands.includes(b) ? 'checked' : ''} />
-                      <span>${b}</span>
-                    </label>`
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <div class="filter-group">
-                <div class="filter-group-title">Price Range</div>
-                <input type="range" id="price-range-slider" class="price-slider" min="15000" max="3000000" step="15000" value="${f.maxPrice}" />
-                <div style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 600;" id="price-range-label">
-                  Up to ${formatNaira(f.maxPrice)}
-                </div>
-              </div>
-
-              <div class="filter-group">
-                <div class="filter-group-title">Storage</div>
-                <div class="filter-check-list">
-                  ${storageOpts
-                    .map(
-                      (st) => `
-                    <label class="filter-check">
-                      <input type="checkbox" data-filter="storages" value="${st}" ${f.storages.includes(st) ? 'checked' : ''} />
-                      <span>${st}</span>
-                    </label>`
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <div class="filter-group">
-                <div class="filter-group-title">Condition</div>
-                <div class="filter-check-list">
-                  ${conditionOpts
-                    .map(
-                      (cd) => `
-                    <label class="filter-check">
-                      <input type="checkbox" data-filter="conditions" value="${cd}" ${f.conditions.includes(cd) ? 'checked' : ''} />
-                      <span>${cd}</span>
-                    </label>`
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <button class="btn btn-outline" style="width: 100%;" data-action="clear-filters">Clear Filters</button>
-            </aside>
-
-            <div>
-              ${
-                filtered.length
-                  ? `<div class="product-grid cols-3">${filtered.map(renderProductCard).join('')}</div>`
-                  : `
-                <div style="text-align: center; padding: 60px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;">
-                  <h3 style="margin-bottom: 8px;">No matching gadgets found</h3>
-                  <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">Clear filters or try a broader search.</p>
-                  <button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>
-                </div>`
-              }
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     2B. CLEAN FULL-WIDTH DEPARTMENT PAGES (NO Left Sidebar!)
-     ======================================================================== */
-  function renderDepartmentPage(mode, header) {
-    let items = PRODUCTS.filter((p) => {
-      if (mode === 'hot-deals') return p.badge === 'Hot Deal' || p.hotDeal || (p.originalPrice && p.originalPrice - p.price >= 80000);
-      if (mode === 'new-arrivals') return p.badge === 'New' || p.badge === '2026 New' || p.newArrival;
-      if (mode === 'laptops') return p.category === 'laptops' && !p.shopOnly;
-      return p.category === mode;
-    });
-
-    if (state.deptQuery.trim()) {
-      const q = state.deptQuery.trim().toLowerCase();
-      items = items.filter((p) => `${p.name} ${p.brand} ${p.subtitle} ${p.description}`.toLowerCase().includes(q));
-    }
-
-    if (state.deptSort === 'price-asc') items = [...items].sort((a, b) => a.price - b.price);
-    else if (state.deptSort === 'price-desc') items = [...items].sort((a, b) => b.price - a.price);
-    else if (state.deptSort === 'rating') items = [...items].sort((a, b) => b.rating - a.rating);
-
-    return `
-      <section class="section">
-        <div class="container">
-          <div class="section-header" style="margin-bottom: 20px;">
-            <div>
-              <div class="section-eyebrow accent">${header.eyebrow}</div>
-              <h1 class="section-title">${header.title}</h1>
-              <p class="section-subtitle">${header.desc}</p>
-            </div>
-            ${
-              mode === 'laptops'
-                ? `<a href="#/shop" class="btn btn-outline btn-sm" data-action="shop-all-laptops">Filter All HP, Dell &amp; Lenovo in Shop →</a>`
-                : `<a href="#/shop" class="see-all-link">Advanced Filters in Shop →</a>`
-            }
-          </div>
-
-          <div class="shop-top-bar">
-            <div class="shop-search-box">
-              <svg class="search-icon-abs" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-              </svg>
-              <input
-                type="search"
-                id="dept-search-input"
-                class="pill-search-input"
-                value="${state.deptQuery.replace(/"/g, '&quot;')}"
-                placeholder="Search inside ${header.title}..."
-              />
-            </div>
-
-            <select class="sort-pill-select" id="dept-sort-select" aria-label="Sort products">
-              <option value="featured" ${state.deptSort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
-              <option value="price-asc" ${state.deptSort === 'price-asc' ? 'selected' : ''}>Price: Low to High (₦)</option>
-              <option value="price-desc" ${state.deptSort === 'price-desc' ? 'selected' : ''}>Price: High to Low (₦)</option>
-              <option value="rating" ${state.deptSort === 'rating' ? 'selected' : ''}>Top Rated</option>
-            </select>
-          </div>
-
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
-            Showing <strong>${items.length}</strong> ${header.title.toLowerCase()}
-          </p>
-
-          ${
-            items.length
-              ? `<div class="product-grid">${items.map(renderProductCard).join('')}</div>`
-              : `<div style="text-align: center; padding: 54px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;"><h3>No matches found</h3><button class="btn btn-primary btn-sm" style="margin-top: 12px;" data-action="clear-dept-search">Reset</button></div>`
-          }
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     3. PRODUCT DETAIL PAGE (Live Color, Storage & Brand New Box vs UK Used!)
-     ======================================================================== */
-  function renderProductDetailPage(productId) {
-    const p = getProduct(productId) || PRODUCTS[0];
-    if (state.pdp.productId !== p.id) {
-      state.pdp = {
-        productId: p.id,
-        storage: p.defaultStorage || 'Standard',
-        condition: p.defaultCondition || 'Brand New',
-        color: (p.colors && p.colors[0]) || 'Default',
-        qty: 1
-      };
-    }
-
-    const colorVis = getColorVisual(p, state.pdp.color);
-    const { price, originalPrice } = getVariantPricing(p, state.pdp.storage, state.pdp.condition);
-    const showCarton = state.pdp.condition === 'Brand New';
-
-    const waText = encodeURIComponent(
-      `Hello ZUBBY TECK! I want to order:\n• Product: ${p.name}\n• Storage: ${state.pdp.storage}\n• Condition: ${state.pdp.condition}${
-        showCarton ? ' (Sealed Box)' : ' (Device Only)'
-      }\n• Color: ${state.pdp.color}\n• Qty: ${state.pdp.qty}\n• Total: ${formatNaira(price * state.pdp.qty)}`
-    );
-
-    const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
-
-    return `
-      <section class="section">
-        <div class="container">
-          <div class="breadcrumb">
-            <a href="#/">Home</a> / <a href="#/shop">Shop</a> / <span>${p.name}</span>
-          </div>
-
-          <div class="pdp-grid">
-            <div class="pdp-gallery">
-              <div class="pdp-stage-wrap ${showCarton ? 'with-box' : ''}">
-                <img src="${colorVis.img}" alt="${p.name} in ${state.pdp.color}" class="pdp-device-img" style="filter: ${colorVis.filter};" />
-                ${
-                  showCarton
-                    ? `
-                  <div class="retail-carton ${p.boxTheme || 'apple-light'}" aria-label="Brand New Sealed Box">
-                    <span class="carton-seal-tag">SEALED BOX</span>
-                    <div>
-                      <div class="carton-brand">${p.brand}</div>
-                      <div class="carton-model">${p.name}</div>
-                    </div>
-                    <div class="carton-sub">${state.pdp.storage !== 'Standard' ? state.pdp.storage + ' · ' : ''}${state.pdp.color}</div>
-                  </div>`
-                    : ''
-                }
-              </div>
-              <div class="pdp-condition-badge ${showCarton ? 'brand-new' : ''}">
-                ${showCarton ? '✓ Brand New · Sealed Retail Carton Included' : '✓ UK Used · Clean Device Only (No Carton)'}
-              </div>
-            </div>
-
-            <div class="pdp-info">
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem;">
-                <span style="color: var(--accent);">★★★★★</span>
-                <span style="color: var(--text-muted);">${p.rating.toFixed(1)} (${p.reviews} reviews)</span>
-              </div>
-              <h1>${p.name}</h1>
-              <div class="pdp-stock">✓ In stock — ready for delivery or Pickup at Zubby Teck Store</div>
-              <div class="pdp-price-wrap">
-                <span class="pdp-price">${formatNaira(price)}</span>
-                ${originalPrice ? `<span class="pdp-old-price">${formatNaira(originalPrice)}</span>` : ''}
-              </div>
-              <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px;">${p.description}</p>
-
-              ${
-                p.storages && p.storages[0] !== 'Standard'
-                  ? `
-                <div class="variant-block">
-                  <span class="variant-label">Storage — <strong>${state.pdp.storage}</strong></span>
-                  <div class="variant-pills">
-                    ${p.storages.map((st) => `<button class="variant-pill ${state.pdp.storage === st ? 'active' : ''}" data-action="pdp-storage" data-val="${st}">${st}</button>`).join('')}
-                  </div>
-                </div>`
-                  : ''
-              }
-
-              <div class="variant-block">
-                <span class="variant-label">Condition — <strong>${state.pdp.condition}</strong></span>
-                <div class="variant-pills">
-                  ${p.conditions.map((cd) => `<button class="variant-pill ${state.pdp.condition === cd ? 'active' : ''}" data-action="pdp-condition" data-val="${cd}">${cd}</button>`).join('')}
-                </div>
-              </div>
-
-              ${
-                p.colors && p.colors.length
-                  ? `
-                <div class="variant-block">
-                  <span class="variant-label">Color — <strong>${state.pdp.color}</strong></span>
-                  <div class="variant-pills">
-                    ${p.colors.map((col) => `<button class="variant-pill ${state.pdp.color === col ? 'active' : ''}" data-action="pdp-color" data-val="${col}">${col}</button>`).join('')}
-                  </div>
-                </div>`
-                  : ''
-              }
-
-              <div class="variant-block">
-                <span class="variant-label">Quantity</span>
-                <div class="qty-pill-control">
-                  <button class="qty-pill-btn" data-action="pdp-qty" data-dir="-1">−</button>
-                  <strong style="min-width: 24px; text-align: center;">${state.pdp.qty}</strong>
-                  <button class="qty-pill-btn" data-action="pdp-qty" data-dir="1">+</button>
-                </div>
-              </div>
-
-              <div class="pdp-cta-grid">
-                <button class="btn btn-primary" data-action="pdp-add-cart">Add to Cart</button>
-                <button class="btn btn-orange" data-action="pdp-buy-now">Buy Now</button>
-              </div>
-              <a href="https://wa.me/${STORE.phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
-                Order via WhatsApp (09013007188)
-              </a>
-
-              <div class="specs-card">
-                ${Object.entries(p.specs)
-                  .map(([k, v]) => `<div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${v}</span></div>`)
-                  .join('')}
-              </div>
-            </div>
-          </div>
-
-          ${
-            related.length
-              ? `
-            <div style="margin-top: 56px;">
-              <div class="section-header">
-                <h2 class="section-title">Similar Devices</h2>
-                <a href="#/shop" class="see-all-link">Browse Shop →</a>
-              </div>
-              <div class="product-grid">${related.map(renderProductCard).join('')}</div>
-            </div>`
-              : ''
-          }
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     4. CHECKOUT PAGE (Auto-Fills Signed-In User, Owerri POD + WhatsApp Only)
-     ======================================================================== */
-  function renderCheckoutPage() {
-    if (!state.cart.length) {
-      return `
-        <section class="section">
-          <div class="container" style="text-align: center; padding: 64px 20px;">
-            <h1 class="section-title" style="margin-bottom: 10px;">Your cart is empty</h1>
-            <p class="section-subtitle" style="margin-bottom: 24px;">Add a laptop, iPhone, iPad, console, or accessory to check out.</p>
-            <a href="#/shop" class="btn btn-primary">Explore Zubby Teck Shop</a>
-          </div>
-        </section>
-      `;
-    }
-
-    const subtotal = getCartSubtotal();
-    const deliveryFee = state.checkout.deliveryMethod === 'pickup' ? 0 : STORE.deliveryFee;
-    const total = subtotal + deliveryFee;
-    const u = state.user || {};
-
-    return `
-      <section class="section">
-        <div class="container">
-          <div class="breadcrumb"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / <span>Checkout</span></div>
-          <h1 class="section-title" style="margin-bottom: 24px;">Checkout</h1>
-
-          <form id="full-checkout-form" class="checkout-grid">
-            <div>
-              <div class="checkout-card">
-                <h2>Customer Information</h2>
-                <div class="form-grid-2">
-                  <div class="form-group">
-                    <label class="form-label">Full Name</label>
-                    <input name="fullName" class="form-input" required value="${(u.name || '').replace(/"/g, '&quot;')}" placeholder="e.g. Chinedu Okafor" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Phone Number</label>
-                    <input name="phone" class="form-input" type="tel" required value="${(u.phone || '').replace(/"/g, '&quot;')}" placeholder="080..." />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Email</label>
-                  <input name="email" class="form-input" type="email" value="${(u.email || '').replace(/"/g, '&quot;')}" placeholder="you@gmail.com" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Delivery Address</label>
-                  <input name="address" class="form-input" required placeholder="House number, street, landmark" />
-                </div>
-                <div class="form-grid-2">
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">City</label>
-                    <input name="city" class="form-input" required placeholder="e.g. Owerri" />
-                  </div>
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">State</label>
-                    <input name="state" class="form-input" required placeholder="e.g. Imo State" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="checkout-card">
-                <h2>Delivery Method</h2>
-                <label class="radio-option ${state.checkout.deliveryMethod === 'standard' ? 'selected' : ''}">
-                  <input type="radio" name="deliveryMethod" value="standard" data-action="checkout-delivery" ${state.checkout.deliveryMethod === 'standard' ? 'checked' : ''} />
-                  <span>Standard Delivery — Owerri / Lagos: 1–2 days, Other states: 2–5 days (${formatNaira(STORE.deliveryFee)})</span>
-                </label>
-                <label class="radio-option ${state.checkout.deliveryMethod === 'pickup' ? 'selected' : ''}">
-                  <input type="radio" name="deliveryMethod" value="pickup" data-action="checkout-delivery" ${state.checkout.deliveryMethod === 'pickup' ? 'checked' : ''} />
-                  <span>Pickup at Zubby Teck Store (FREE)</span>
-                </label>
-              </div>
-
-              <div class="checkout-card">
-                <h2>Payment Method</h2>
-                <label class="radio-option ${state.checkout.paymentMethod === 'pod_owerri' ? 'selected' : ''}">
-                  <input type="radio" name="paymentMethod" value="pod_owerri" data-action="checkout-payment" ${state.checkout.paymentMethod === 'pod_owerri' ? 'checked' : ''} />
-                  <span>Pay on Delivery (Owerri)</span>
-                </label>
-                <label class="radio-option ${state.checkout.paymentMethod === 'whatsapp' ? 'selected' : ''}">
-                  <input type="radio" name="paymentMethod" value="whatsapp" data-action="checkout-payment" ${state.checkout.paymentMethod === 'whatsapp' ? 'checked' : ''} />
-                  <span>Order via WhatsApp</span>
-                </label>
-              </div>
-
-              <button type="submit" class="btn btn-orange" style="width: 100%; padding: 15px 24px; font-size: 0.98rem;">
-                Place Order · ${formatNaira(total)}
-              </button>
-            </div>
-
-            <div class="checkout-card" style="position: sticky; top: 132px;">
-              <h2>Order Summary</h2>
-              <div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
-                ${state.cart
-                  .map(
-                    (item) => `
-                  <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 0.87rem;">
-                    <div>
-                      <div style="font-weight: 600;">${item.name} × ${item.qty}</div>
-                      <div style="font-size: 0.75rem; color: var(--text-muted);">${item.storage !== 'Standard' ? item.storage + ' • ' : ''}${item.color} • ${item.condition}</div>
-                    </div>
-                    <div style="font-weight: 700; white-space: nowrap;">${formatNaira(item.unitPrice * item.qty)}</div>
-                  </div>`
-                  )
-                  .join('')}
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;"><span>Subtotal</span><span>${formatNaira(subtotal)}</span></div>
-              <div style="display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;"><span>Delivery</span><span>${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}</span></div>
-              <div style="display: flex; justify-content: space-between; font-size: 1.14rem; font-weight: 900; padding-top: 12px; border-top: 1px solid var(--border);"><span>Total</span><span>${formatNaira(total)}</span></div>
-            </div>
-          </form>
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     5. ABOUT ZUBBY TECK PAGE
-     ======================================================================== */
-  function renderAboutPage() {
-    return `
-      <section class="section">
-        <div class="container">
-          <div style="padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 36px;">
-            <h1 class="section-title" style="font-size: clamp(1.9rem, 3.2vw, 2.6rem);">About Zubby Teck</h1>
-            <p class="section-subtitle">${STORE.tagline}</p>
-          </div>
-
-          <div class="about-story-grid">
-            <div>
-              <div class="section-eyebrow accent">ABOUT US</div>
-              <h2 class="section-title" style="margin-bottom: 14px;">Clean Devices. Straightforward Deals. Dependable Support.</h2>
-              <p style="font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 12px;">
-                <strong>Zubby Teck</strong> is a trusted Nigerian gadget and computer store focused on delivering clean, original laptops (Apple MacBooks, HP, Dell, Lenovo, and gaming laptops), factory-unlocked iPhones, Apple iPads, Samsung Galaxy phones, PlayStation consoles, Oraimo &amp; itel audio, and accessories.
-              </p>
-              <p style="font-size: 0.94rem; color: var(--text-secondary);">
-                Every Brand New and UK Used unit is thoroughly checked before pickup or dispatch — with Pay on Delivery in Owerri, Pickup at Zubby Teck Store, and dependable delivery across Nigeria.
-              </p>
-
-              <div class="about-stats-row">
-                <div><div class="about-stat-num">3,000+</div><div class="about-stat-label">Happy Customers</div></div>
-                <div><div class="about-stat-num">100%</div><div class="about-stat-label">Tested Units</div></div>
-                <div><div class="about-stat-num">4.9★</div><div class="about-stat-label">Buyer Rating</div></div>
-              </div>
-            </div>
-
-            <div style="background: #f5f6f8; border-radius: 22px; padding: 24px; border: 1px solid var(--border);">
-              <img src="./assets/macbook-spaceblack.jpg" alt="Zubby Teck Laptops" style="width: 100%; border-radius: 14px;" />
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px;">
-            <div>
-              <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;">Frequently Asked Questions</h3>
-              ${FAQS.map((f, i) => `<div class="faq-item ${i === 0 ? 'open' : ''}"><button class="faq-q" data-action="toggle-faq"><span>${f.q}</span><span>+</span></button><div class="faq-a">${f.a}</div></div>`).join('')}
-            </div>
-
-            <div class="checkout-card">
-              <h2>Contact Zubby Teck</h2>
-              <div class="specs-card" style="margin-top: 0; margin-bottom: 18px;">
-                <div class="spec-row"><span class="spec-key">WhatsApp Orders</span><span class="spec-val"><a href="https://wa.me/${STORE.phoneRaw}" target="_blank" rel="noopener">${STORE.whatsappDisplay}</a></span></div>
-                <div class="spec-row"><span class="spec-key">Office Phone Number</span><span class="spec-val"><a href="tel:${STORE.officePhoneRaw}">${STORE.officePhoneDisplay}</a></span></div>
-                <div class="spec-row"><span class="spec-key">Email</span><span class="spec-val"><a href="mailto:${STORE.email}">${STORE.email}</a></span></div>
-                <div class="spec-row"><span class="spec-key">Store Pickup</span><span class="spec-val">${STORE.location}</span></div>
-                <div class="spec-row"><span class="spec-key">Payment Options</span><span class="spec-val">Pay on Delivery (Owerri) · Order via WhatsApp</span></div>
-              </div>
-              <a href="https://wa.me/${STORE.phoneRaw}?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20inquire%20about%20a%20device." target="_blank" rel="noopener" class="btn btn-orange" style="width: 100%;">
-                Chat on WhatsApp · ${STORE.whatsappDisplay}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  /* ========================================================================
-     6. ACCOUNT & AUTH MODAL (Sign In, Create Account, Google, Facebook, Forgot Password)
-     ======================================================================== */
-  function openAccountModal(tab = null) {
-    if (tab) state.authTab = tab;
-    renderAccountModal();
-    closeAllOverlays();
-    document.getElementById('overlay')?.classList.add('open');
-    document.getElementById('modal')?.classList.add('open');
-  }
-
-  function renderAccountModal() {
-    const card = document.getElementById('modal-card');
-    if (!card) return;
-
-    if (state.user) {
-      card.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-          <h2 style="font-size: 1.25rem; font-weight: 800;">My Zubby Teck Account</h2>
-          <button class="icon-btn" data-action="close-overlays">✕</button>
-        </div>
-
-        <div style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--bg-elevated); margin-bottom: 18px;">
-          <div class="account-avatar" style="width: 46px; height: 46px; font-size: 1.1rem;">${(state.user.name || 'U').slice(0, 1).toUpperCase()}</div>
-          <div>
-            <div style="font-weight: 800; font-size: 1rem;">${state.user.name}</div>
-            <div style="font-size: 0.82rem; color: var(--text-secondary);">${state.user.email}</div>
-            <div style="font-size: 0.74rem; color: var(--emerald); font-weight: 700;">✓ Signed in via ${state.user.provider || 'Email'}</div>
-          </div>
-        </div>
-
-        <h3 style="font-size: 0.92rem; font-weight: 800; margin-bottom: 10px;">Recent Orders (${state.orders.length})</h3>
-        <div style="max-height: 190px; overflow-y: auto; margin-bottom: 18px;">
-          ${
-            state.orders.length
-              ? state.orders
-                  .map(
-                    (o) => `
-                  <div style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 0.84rem;">
-                    <div style="display: flex; justify-content: space-between; font-weight: 700;">
-                      <span>${o.ref}</span><span>${formatNaira(o.total)}</span>
-                    </div>
-                    <div style="color: var(--text-muted); font-size: 0.76rem;">${o.date} · ${o.payment}</div>
-                  </div>`
-                  )
-                  .join('')
-              : `<p style="font-size: 0.84rem; color: var(--text-secondary); padding: 12px 0;">You have not placed any orders yet.</p>`
-          }
-        </div>
-
-        <button class="btn btn-outline" style="width: 100%;" data-action="auth-signout">Sign Out</button>
-      `;
-      return;
-    }
-
-    const googleIcon = `<svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.86-3c-1.07.72-2.44 1.15-3.42 1.15-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>`;
-    const fbIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>`;
-
-    if (state.authTab === 'google' || state.authTab === 'facebook') {
-      const isGoogle = state.authTab === 'google';
-      const provName = isGoogle ? 'Google' : 'Facebook';
-      card.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            ${isGoogle ? googleIcon : fbIcon}
-            <h2 style="font-size: 1.18rem; font-weight: 800;">Continue with ${provName}</h2>
-          </div>
-          <button class="icon-btn" data-action="close-overlays">✕</button>
-        </div>
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">
-          Enter your ${provName} email to connect your account to <strong>ZUBBY TECK</strong> for faster checkout and order tracking.
-        </p>
-        <form id="social-auth-form" data-provider="${provName}">
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input name="name" class="form-input" required placeholder="e.g. Promise Amadi" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">${provName} Email Address</label>
-            <input name="email" class="form-input" type="email" required placeholder="${isGoogle ? 'you@gmail.com' : 'you@example.com'}" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">Continue as ${provName} User</button>
-          <button type="button" class="btn btn-outline" style="width: 100%;" data-action="auth-tab" data-tab="signin">← Back to Sign In</button>
-        </form>
-      `;
-      return;
-    }
-
-    if (state.authTab === 'forgot') {
-      card.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <h2 style="font-size: 1.2rem; font-weight: 800;">Reset Password</h2>
-          <button class="icon-btn" data-action="close-overlays">✕</button>
-        </div>
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">
-          Enter the email linked to your Zubby Teck account and we will send password recovery instructions.
-        </p>
-        <form id="forgot-auth-form">
-          <div class="form-group">
-            <label class="form-label">Email Address</label>
-            <input name="email" class="form-input" type="email" required placeholder="you@gmail.com" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">Send Recovery Link</button>
-          <button type="button" class="btn btn-outline" style="width: 100%;" data-action="auth-tab" data-tab="signin">← Back to Sign In</button>
-        </form>
-      `;
-      return;
-    }
-
-    const isReg = state.authTab === 'register';
-    card.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h2 style="font-size: 1.25rem; font-weight: 800;">${isReg ? 'Create Account' : 'Sign In to Zubby Teck'}</h2>
-        <button class="icon-btn" data-action="close-overlays">✕</button>
-      </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab ${!isReg ? 'active' : ''}" data-action="auth-tab" data-tab="signin">Sign In</button>
-        <button class="auth-tab ${isReg ? 'active' : ''}" data-action="auth-tab" data-tab="register">Create Account</button>
-      </div>
-
-      <div class="social-auth-grid">
-        <button type="button" class="social-btn" data-action="auth-tab" data-tab="google">${googleIcon}<span>Google</span></button>
-        <button type="button" class="social-btn" data-action="auth-tab" data-tab="facebook">${fbIcon}<span>Facebook</span></button>
-      </div>
-
-      <div class="auth-divider">or continue with email</div>
-
-      <form id="email-auth-form" data-mode="${isReg ? 'register' : 'signin'}">
-        ${
-          isReg
-            ? `
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input name="name" class="form-input" required placeholder="Your full name" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Phone Number</label>
-            <input name="phone" class="form-input" type="tel" required placeholder="080..." />
-          </div>`
-            : ''
-        }
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input name="email" class="form-input" type="email" required placeholder="you@gmail.com" />
-        </div>
-        <div class="form-group">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <label class="form-label">Password</label>
-            ${!isReg ? `<button type="button" style="font-size: 0.78rem; color: var(--brand-primary); font-weight: 600; margin-bottom: 6px;" data-action="auth-tab" data-tab="forgot">Forgot password?</button>` : ''}
-          </div>
-          <input name="password" class="form-input" type="password" required minlength="6" placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">${isReg ? 'Create Account' : 'Sign In'}</button>
-      </form>
-    `;
-  }
-
-  /* ========================================================================
-     Cart & Wishlist Drawers
-     ======================================================================== */
-  function openOverlayDrawer(drawerId) {
-    closeAllOverlays();
-    document.getElementById('overlay')?.classList.add('open');
-    document.getElementById(drawerId)?.classList.add('open');
-  }
-
-  function closeAllOverlays() {
-    document.getElementById('overlay')?.classList.remove('open');
-    document.getElementById('cart-drawer')?.classList.remove('open');
-    document.getElementById('wishlist-drawer')?.classList.remove('open');
-    document.getElementById('modal')?.classList.remove('open');
+    lines.push(`Subtotal: ${formatNaira(getCartSubtotal())}`);
+    if (extra) lines.push(extra);
+    return lines.join('\n');
   }
 
   function renderCartDrawer() {
     const body = document.getElementById('cart-drawer-body');
-    const footer = document.getElementById('cart-drawer-footer');
-    if (!body || !footer) return;
+    const foot = document.getElementById('cart-drawer-foot');
+    const countEl = document.getElementById('drawer-cart-count');
+    if (!body || !foot) return;
 
-    if (!state.cart.length) {
-      body.innerHTML = `<div style="text-align: center; padding: 48px 16px;"><p style="font-weight: 700; margin-bottom: 6px;">Your cart is empty</p><p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px;">Explore laptops, iPhones, iPads, gaming &amp; audio.</p><a href="#/shop" class="btn btn-primary btn-sm" data-action="close-overlays">Start Shopping</a></div>`;
-      footer.innerHTML = '';
+    const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+    if (countEl) countEl.textContent = `(${totalQty})`;
+
+    if (state.cart.length === 0) {
+      body.innerHTML = `
+        <div class="zt-empty-box">
+          <p style="font-weight:700;color:var(--text);margin-bottom:6px;">Your cart is empty</p>
+          <p style="font-size:13px;margin-bottom:14px;">Tap Add to Cart on any iPhone, laptop, iPad, PS5 or accessory.</p>
+          <a href="#/shop" class="zt-btn-primary" id="empty-shop-link">Browse Store</a>
+        </div>
+      `;
+      foot.innerHTML = '';
+      const link = document.getElementById('empty-shop-link');
+      if (link) link.addEventListener('click', closeDrawers);
       return;
     }
 
     body.innerHTML = state.cart
       .map(
         (item) => `
-      <div class="cart-row">
-        <img src="${item.image}" alt="${item.name}" class="cart-thumb" />
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; justify-content: space-between; gap: 8px;">
-            <strong style="font-size: 0.88rem;">${item.name}</strong>
-            <strong style="font-size: 0.86rem; white-space: nowrap;">${formatNaira(item.unitPrice * item.qty)}</strong>
-          </div>
-          <div style="font-size: 0.76rem; color: var(--text-muted); margin: 3px 0 8px;">${item.storage !== 'Standard' ? item.storage + ' • ' : ''}${item.color} • ${item.condition}</div>
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border-strong); border-radius: 99px; padding: 2px 10px;">
-              <button data-action="cart-dec" data-key="${item.key}" style="font-weight: 700;">−</button>
-              <span style="font-size: 0.82rem; font-weight: 700;">${item.qty}</span>
-              <button data-action="cart-inc" data-key="${item.key}" style="font-weight: 700;">+</button>
+      <div class="zt-cart-item">
+        <div class="zt-cart-thumb">
+          <img src="${esc(item.image)}" alt="${esc(item.name)}" />
+        </div>
+        <div class="zt-cart-info">
+          <div class="zt-cart-title">${esc(item.name)}</div>
+          <div class="zt-cart-meta">${esc(item.storage)} &bull; ${esc(item.condition)} &bull; ${esc(item.color)}</div>
+          <div class="zt-cart-row">
+            <strong style="font-size:13.5px;">${formatNaira(item.price * item.qty)}</strong>
+            <div class="zt-qty-ctrl">
+              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="-1" aria-label="Decrease quantity">&minus;</button>
+              <span>${item.qty}</span>
+              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
             </div>
-            <button data-action="cart-remove" data-key="${item.key}" style="font-size: 0.76rem; color: var(--text-muted); text-decoration: underline;">Remove</button>
           </div>
         </div>
-      </div>`
+      </div>
+    `
       )
       .join('');
 
     const subtotal = getCartSubtotal();
-    const delivery = STORE.deliveryFee;
-    footer.innerHTML = `
-      <div style="display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 6px;"><span>Subtotal</span><span>${formatNaira(subtotal)}</span></div>
-      <div style="display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 12px;"><span>Delivery</span><span>${formatNaira(delivery)}</span></div>
-      <div style="display: flex; justify-content: space-between; font-size: 1.06rem; font-weight: 900; padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 16px;"><span>Total</span><span>${formatNaira(subtotal + delivery)}</span></div>
-      <div style="display: flex; flex-direction: column; gap: 9px;">
-        <a href="#/checkout" class="btn btn-orange" style="width: 100%;" data-action="close-overlays">Proceed to Checkout</a>
-        <a href="#/shop" class="btn btn-outline" style="width: 100%;" data-action="close-overlays">Continue Shopping</a>
+    foot.innerHTML = `
+      <div class="zt-summary-row" style="border:none;padding:0 0 10px;">
+        <span style="font-weight:700;">Subtotal</span>
+        <strong style="font-size:17px;">${formatNaira(subtotal)}</strong>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <a href="#/checkout" class="zt-btn-primary" id="drawer-checkout-btn">Proceed to Checkout</a>
+        <a href="${waUrl(buildWhatsAppCartMessage())}" target="_blank" rel="noopener" class="zt-btn-wa">Order via WhatsApp (09013007188)</a>
       </div>
     `;
+
+    body.querySelectorAll('[data-qty-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        updateCartQty(btn.getAttribute('data-qty-key'), parseInt(btn.getAttribute('data-qty-delta'), 10));
+      });
+    });
+
+    const chkBtn = document.getElementById('drawer-checkout-btn');
+    if (chkBtn) chkBtn.addEventListener('click', closeDrawers);
   }
 
   function renderWishlistDrawer() {
     const body = document.getElementById('wishlist-drawer-body');
+    const countEl = document.getElementById('drawer-wish-count');
     if (!body) return;
-    if (!state.wishlist.length) {
-      body.innerHTML = `<p style="text-align: center; padding: 48px 16px; color: var(--text-secondary);">No saved devices yet. Tap ♥ on any product to save it.</p>`;
+    if (countEl) countEl.textContent = `(${state.wishlist.length})`;
+
+    const items = state.wishlist.map(getProductById).filter(Boolean);
+    if (items.length === 0) {
+      body.innerHTML = `
+        <div class="zt-empty-box">
+          <p style="font-weight:700;color:var(--text);margin-bottom:6px;">No saved items yet</p>
+          <p style="font-size:13px;">Tap the heart icon on any device to keep it handy for later.</p>
+        </div>
+      `;
       return;
     }
-    body.innerHTML = state.wishlist
-      .map((id) => {
-        const p = getProduct(id);
-        if (!p) return '';
-        return `
-          <div class="cart-row">
-            <img src="${p.image}" alt="${p.name}" class="cart-thumb" />
-            <div style="flex: 1;">
-              <strong style="font-size: 0.88rem;">${p.name}</strong>
-              <div style="font-size: 0.84rem; font-weight: 700; margin: 4px 0 8px;">${formatNaira(p.price)}</div>
-              <div style="display: flex; gap: 8px;">
-                <a href="#/product/${p.id}" class="btn btn-primary btn-sm" data-action="close-overlays">View</a>
-                <button class="btn btn-outline btn-sm" data-action="toggle-wishlist" data-id="${p.id}">Remove</button>
+
+    body.innerHTML = items
+      .map(
+        (p) => `
+      <div class="zt-cart-item">
+        <a href="#/product/${esc(p.id)}" class="zt-cart-thumb" data-close-drawer>
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+        </a>
+        <div class="zt-cart-info">
+          <a href="#/product/${esc(p.id)}" class="zt-cart-title" data-close-drawer>${esc(p.name)}</a>
+          <div class="zt-cart-meta">${esc(p.subtitle)}</div>
+          <div class="zt-cart-row">
+            <strong style="font-size:13.5px;">${formatNaira(p.price)}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="zt-atc-btn" style="padding:5px 9px;width:auto;" data-add-cart="${esc(p.id)}">Add to Cart</button>
+              <button type="button" class="zt-link-btn" style="color:var(--danger);" data-remove-wish="${esc(p.id)}">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    body.querySelectorAll('[data-close-drawer]').forEach((a) => a.addEventListener('click', closeDrawers));
+    body.querySelectorAll('[data-add-cart]').forEach((b) =>
+      b.addEventListener('click', () => addToCart(b.getAttribute('data-add-cart')))
+    );
+    body.querySelectorAll('[data-remove-wish]').forEach((b) =>
+      b.addEventListener('click', () => toggleWishlist(b.getAttribute('data-remove-wish')))
+    );
+  }
+
+  /* -------------------- CARD BUILDERS -------------------- */
+  function renderMarqueeCard(p) {
+    return `
+      <article class="zt-mcard">
+        <a href="#/product/${esc(p.id)}" class="zt-mcard-media">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+        </a>
+        <div class="zt-mcard-body">
+          <a href="#/product/${esc(p.id)}">
+            <h3 class="zt-mcard-name">${esc(p.name)}</h3>
+          </a>
+          <div class="zt-mcard-meta">${esc(p.subtitle)}</div>
+          <div class="zt-mcard-price"><span>From</span> ${formatNaira(p.price)}</div>
+          <div class="zt-card-atc">
+            <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGridCard(p) {
+    const saved = state.wishlist.includes(p.id);
+    const tagClass =
+      p.badgeType === 'hot' ? 'zt-tag-hot' : p.badgeType === 'blue' ? 'zt-tag-blue' : 'zt-tag-dark';
+
+    return `
+      <article class="zt-pcard">
+        ${p.badge ? `<span class="zt-tag ${tagClass}">${esc(p.badge)}</span>` : ''}
+        <button
+          type="button"
+          class="zt-wish-btn ${saved ? 'saved' : ''}"
+          data-wish-id="${esc(p.id)}"
+          aria-label="Save ${esc(p.name)}"
+          aria-pressed="${saved}"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+        </button>
+
+        <a href="#/product/${esc(p.id)}" class="zt-pcard-media">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+        </a>
+
+        <div class="zt-pcard-body">
+          <a href="#/product/${esc(p.id)}">
+            <h3 class="zt-pcard-name">${esc(p.name)}</h3>
+          </a>
+          <div class="zt-pcard-sub">${esc(p.subtitle)}</div>
+          <div class="zt-pcard-prices">
+            <span class="zt-pcard-price">${formatNaira(p.price)}</span>
+            ${p.originalPrice ? `<span class="zt-pcard-old">${formatNaira(p.originalPrice)}</span>` : ''}
+          </div>
+          <div class="zt-card-atc">
+            <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderMarqueeSection(title, subtitle, viewAllRoute, items, direction) {
+    if (!items.length) return '';
+    // Duplicate list once cleanly inside marquee track for seamless infinite CSS glide
+    const trackMarkup = items.map(renderMarqueeCard).join('') + items.map(renderMarqueeCard).join('');
+    const dirClass = direction === 'right' ? 'dir-right' : 'dir-left';
+    return `
+      <section class="zt-marquee-section">
+        <div class="zt-container">
+          <div class="zt-strip-head">
+            <div>
+              <h2 class="zt-strip-title">${esc(title)}</h2>
+              <p class="zt-strip-sub">${esc(subtitle)}</p>
+            </div>
+            <a href="${esc(viewAllRoute)}" class="zt-strip-link">View All &rarr;</a>
+          </div>
+        </div>
+        <div class="zt-marquee-viewport" data-marquee>
+          <div class="zt-marquee-track ${dirClass}">
+            ${trackMarkup}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  /* -------------------- PAGE 1: HOMEPAGE -------------------- */
+  function renderHome(root) {
+    const iphones = PRODUCTS.filter((p) => p.category === 'iphones');
+    const androids = PRODUCTS.filter((p) => p.category === 'smartphones');
+    const laptopsAndIpads = PRODUCTS.filter((p) => p.category === 'laptops' || p.category === 'ipads');
+    const gamingAudioAcc = PRODUCTS.filter(
+      (p) => p.category === 'gaming' || p.category === 'audio' || p.category === 'accessories'
+    );
+
+    // Filter for Featured Paginated Grid
+    const tabPool =
+      state.homeTab === 'all'
+        ? PRODUCTS
+        : state.homeTab === 'hot-deals'
+          ? PRODUCTS.filter((p) => p.hotDeal)
+          : PRODUCTS.filter((p) => p.category === state.homeTab);
+
+    const perPage = 10;
+    const totalPages = Math.max(1, Math.ceil(tabPool.length / perPage));
+    if (state.homePage > totalPages) state.homePage = 1;
+    const startIdx = (state.homePage - 1) * perPage;
+    const pageItems = tabPool.slice(startIdx, startIdx + perPage);
+
+    const homeTabs = [
+      { id: 'all', label: 'All Tech' },
+      { id: 'iphones', label: 'iPhones' },
+      { id: 'laptops', label: 'Laptops' },
+      { id: 'ipads', label: 'iPads' },
+      { id: 'smartphones', label: 'Android' },
+      { id: 'gaming', label: 'PS5 Gaming' },
+      { id: 'audio', label: 'Audio' },
+      { id: 'accessories', label: 'Chargers & Hubs' }
+    ];
+
+    root.innerHTML = `
+      <!-- 1. Compact Clickable Hero Slider -->
+      <section class="zt-hero-section">
+        <div class="zt-container">
+          <div class="zt-hero-slider" id="zt-hero-slider">
+            <div class="zt-hero-track" id="zt-hero-track">
+              ${HERO_SLIDES.map(
+                (s) => `
+                <a href="${esc(s.route)}" class="zt-hero-slide ${esc(s.themeClass)}">
+                  <div class="zt-slide-copy">
+                    <span class="zt-slide-tag">${esc(s.tag)}</span>
+                    <h2 class="zt-slide-title">${esc(s.title)}</h2>
+                    <p class="zt-slide-sub">${esc(s.subtitle)}</p>
+                    <div class="zt-slide-foot">
+                      <span class="zt-slide-cta">${esc(s.cta)} &rarr;</span>
+                      <span class="zt-slide-price">${esc(s.priceNote)}</span>
+                    </div>
+                  </div>
+                  <div class="zt-slide-visual">
+                    <div class="zt-slide-img-card">
+                      <img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" />
+                    </div>
+                    ${
+                      s.secondaryImage
+                        ? `<div class="zt-slide-img-card secondary"><img src="${esc(s.secondaryImage)}" alt="${esc(s.secondaryAlt)}" /></div>`
+                        : ''
+                    }
+                  </div>
+                </a>
+              `
+              ).join('')}
+            </div>
+
+            <button type="button" class="zt-hero-arrow zt-hero-prev" id="zt-hero-prev" aria-label="Previous slide">&#8249;</button>
+            <button type="button" class="zt-hero-arrow zt-hero-next" id="zt-hero-next" aria-label="Next slide">&#8250;</button>
+
+            <div class="zt-hero-dots" id="zt-hero-dots">
+              ${HERO_SLIDES.map(
+                (_, i) =>
+                  `<button type="button" class="zt-hero-dot ${i === 0 ? 'active' : ''}" data-slide-idx="${i}" aria-label="Go to slide ${i + 1}"></button>`
+              ).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Main Categories Strip Immediately Below Hero -->
+      <section class="zt-catstrip-wrap" aria-label="Shop by Category">
+        <div class="zt-container">
+          <div class="zt-catstrip-box">
+            <button type="button" class="zt-catstrip-btn zt-catstrip-prev" id="zt-cat-prev" aria-label="Scroll categories left">&#8249;</button>
+            <div class="zt-catstrip-track" id="zt-cat-track">
+              ${CATEGORIES.map(
+                (cat) => `
+                <a href="${esc(cat.route)}" class="zt-cat-tile">
+                  <div class="zt-cat-thumb">
+                    <img src="${esc(cat.image)}" alt="${esc(cat.label)}" />
+                  </div>
+                  <span class="zt-cat-label">${esc(cat.shortLabel)}</span>
+                </a>
+              `
+              ).join('')}
+            </div>
+            <button type="button" class="zt-catstrip-btn zt-catstrip-next" id="zt-cat-next" aria-label="Scroll categories right">&#8250;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Continuous Auto-Moving Bidirectional Marquee Strips -->
+      ${renderMarqueeSection('Featured iPhones', 'Brand New Sealed & Grade-A UK Used • Tap to pick storage & condition', '#/iphones', iphones, 'left')}
+      ${renderMarqueeSection('Featured Androids', 'Samsung Galaxy Flagships & Xiaomi 5G Smartphones', '#/smartphones', androids, 'right')}
+      ${renderMarqueeSection('MacBooks, Laptops & iPads', 'Apple M4/M3, HP EliteBook, Dell Latitude, ThinkPad & iPad Pro', '#/laptops', laptopsAndIpads, 'left')}
+      ${renderMarqueeSection('PS5 Gaming, AirPods & Chargers', 'PlayStation 5 Slim, DualSense, AirPods Pro, Oraimo & Fast Chargers', '#/gaming', gamingAudioAcc, 'right')}
+
+      <!-- 4. Featured Products Responsive Paginated Grid -->
+      <section class="zt-grid-section" id="featured-catalog">
+        <div class="zt-container">
+          <div class="zt-grid-head">
+            <div>
+              <h2 class="zt-strip-title">Featured Products</h2>
+              <p class="zt-strip-sub">Showing ${pageItems.length} of ${tabPool.length} verified devices &bull; Direct Add to Cart</p>
+            </div>
+            <div class="zt-filter-pills" role="tablist" aria-label="Filter featured products">
+              ${homeTabs
+                .map(
+                  (t) =>
+                    `<button type="button" class="zt-pill ${state.homeTab === t.id ? 'active' : ''}" data-home-tab="${t.id}">${esc(t.label)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="zt-product-grid">
+            ${pageItems.map(renderGridCard).join('')}
+          </div>
+
+          ${
+            totalPages > 1
+              ? `
+            <nav class="zt-pager" aria-label="Product pages">
+              <button type="button" class="zt-page-btn" data-home-page="${state.homePage - 1}" ${state.homePage <= 1 ? 'disabled' : ''}>Prev</button>
+              ${Array.from({ length: totalPages }, (_, i) => i + 1)
+                .map(
+                  (num) =>
+                    `<button type="button" class="zt-page-btn ${num === state.homePage ? 'active' : ''}" data-home-page="${num}">${num}</button>`
+                )
+                .join('')}
+              <button type="button" class="zt-page-btn" data-home-page="${state.homePage + 1}" ${state.homePage >= totalPages ? 'disabled' : ''}>Next</button>
+            </nav>
+          `
+              : ''
+          }
+
+          <!-- Trust Highlights -->
+          <div class="zt-trust-strip">
+            <div class="zt-trust-card">
+              <div class="zt-trust-icon">✓</div>
+              <div>
+                <h5>100% Authentic Devices</h5>
+                <p>Checked battery, Face ID &amp; original parts</p>
               </div>
             </div>
-          </div>`;
-      })
-      .join('');
+            <div class="zt-trust-card">
+              <div class="zt-trust-icon">₦</div>
+              <div>
+                <h5>Pay on Delivery (Owerri)</h5>
+                <p>Inspect your gadget before paying</p>
+              </div>
+            </div>
+            <div class="zt-trust-card">
+              <div class="zt-trust-icon">📍</div>
+              <div>
+                <h5>Free Store Pickup</h5>
+                <p>Zubby Teck Store, Owerri</p>
+              </div>
+            </div>
+            <div class="zt-trust-card">
+              <div class="zt-trust-icon">💬</div>
+              <div>
+                <h5>Instant WhatsApp Support</h5>
+                <p>Direct replies on 09013007188</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    initHeroSlider();
+    initCategoryStrip();
+    initMarqueeTouchPause(root);
+    bindCardInteractions(root);
+
+    root.querySelectorAll('[data-home-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.homeTab = btn.getAttribute('data-home-tab');
+        state.homePage = 1;
+        renderHome(root);
+        const gridEl = document.getElementById('featured-catalog');
+        if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    root.querySelectorAll('[data-home-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = parseInt(btn.getAttribute('data-home-page'), 10);
+        if (!Number.isNaN(p)) {
+          state.homePage = p;
+          renderHome(root);
+          const gridEl = document.getElementById('featured-catalog');
+          if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
   }
 
-  /* ========================================================================
-     SPA Router
-     ======================================================================== */
-  function parseRoute() {
-    const raw = (window.location.hash || '#/').replace(/^#\/?/, '');
-    const parts = raw.split('/').filter(Boolean);
-    if (!parts.length) return { route: 'home', param: null };
-    return { route: parts[0], param: parts[1] || null };
-  }
+  function initHeroSlider() {
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+    const slider = document.getElementById('zt-hero-slider');
+    const track = document.getElementById('zt-hero-track');
+    const dots = document.querySelectorAll('#zt-hero-dots .zt-hero-dot');
+    const prevBtn = document.getElementById('zt-hero-prev');
+    const nextBtn = document.getElementById('zt-hero-next');
+    if (!slider || !track) return;
 
-  function renderApp(preserveScroll = false) {
-    const { route, param } = parseRoute();
-    if (route !== state.lastRoute) {
-      state.deptQuery = '';
-      state.deptSort = 'featured';
-      if (route === 'shop' && !state._keepShopFilterOnce) state.filters = defaultFilters();
-      state._keepShopFilterOnce = false;
-      state.lastRoute = route;
+    const total = HERO_SLIDES.length;
+    let index = 0;
+
+    function go(i) {
+      index = (i + total) % total;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
     }
 
-    state.route = route;
-    stopHomeAnimations();
+    function restart() {
+      if (heroTimer) clearInterval(heroTimer);
+      heroTimer = setInterval(() => go(index + 1), 4600);
+    }
 
+    if (prevBtn) prevBtn.addEventListener('click', () => { go(index - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { go(index + 1); restart(); });
+    dots.forEach((d) => {
+      d.addEventListener('click', () => {
+        go(parseInt(d.getAttribute('data-slide-idx'), 10));
+        restart();
+      });
+    });
+
+    // Touch swipe support on mobile
+    let startX = 0;
+    let startY = 0;
+    slider.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    slider.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? index + 1 : index - 1);
+          restart();
+        }
+      },
+      { passive: true }
+    );
+
+    go(0);
+    restart();
+  }
+
+  function initCategoryStrip() {
+    const track = document.getElementById('zt-cat-track');
+    const prev = document.getElementById('zt-cat-prev');
+    const next = document.getElementById('zt-cat-next');
+    if (!track || !prev || !next) return;
+
+    function updateArrows() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      prev.style.opacity = track.scrollLeft > 4 ? '1' : '0.35';
+      next.style.opacity = track.scrollLeft < maxScroll - 4 ? '1' : '0.35';
+    }
+
+    prev.addEventListener('click', () => {
+      track.scrollBy({ left: -Math.max(180, track.clientWidth * 0.65), behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      track.scrollBy({ left: Math.max(180, track.clientWidth * 0.65), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    setTimeout(updateArrows, 100);
+  }
+
+  function initMarqueeTouchPause(container) {
+    container.querySelectorAll('[data-marquee]').forEach((vp) => {
+      let resumeTimer = null;
+      vp.addEventListener(
+        'touchstart',
+        () => {
+          if (resumeTimer) clearTimeout(resumeTimer);
+          vp.classList.add('is-paused');
+        },
+        { passive: true }
+      );
+      vp.addEventListener(
+        'touchend',
+        () => {
+          resumeTimer = setTimeout(() => vp.classList.remove('is-paused'), 1400);
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  /* -------------------- PAGE 2: DEPARTMENT PAGES (NO SIDEBAR) -------------------- */
+  function sortProducts(list, sortKey) {
+    const arr = [...list];
+    if (sortKey === 'price-asc') arr.sort((a, b) => a.price - b.price);
+    else if (sortKey === 'price-desc') arr.sort((a, b) => b.price - a.price);
+    else if (sortKey === 'name') arr.sort((a, b) => a.name.localeCompare(b.name));
+    return arr;
+  }
+
+  function renderDepartment(root, deptKey) {
+    const meta = DEPT_META[deptKey] || { title: 'Catalog', desc: 'Authentic devices at ZUBBY TECK.' };
+    const raw = deptKey === 'hot-deals' ? PRODUCTS.filter((p) => p.hotDeal) : PRODUCTS.filter((p) => p.category === deptKey);
+    const items = sortProducts(raw, state.deptSort);
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-dept-banner">
+          <div>
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>${esc(meta.title)}</strong></div>
+            <h1>${esc(meta.title)}</h1>
+            <p>${esc(meta.desc)} (${items.length} products)</p>
+          </div>
+          <select class="zt-sort-select" id="dept-sort-select" aria-label="Sort products">
+            <option value="featured" ${state.deptSort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+            <option value="price-asc" ${state.deptSort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+            <option value="price-desc" ${state.deptSort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+            <option value="name" ${state.deptSort === 'name' ? 'selected' : ''}>Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="zt-product-grid">
+          ${items.map(renderGridCard).join('')}
+        </div>
+      </div>
+    `;
+
+    bindCardInteractions(root);
+    const sortEl = document.getElementById('dept-sort-select');
+    if (sortEl) {
+      sortEl.addEventListener('change', () => {
+        state.deptSort = sortEl.value;
+        renderDepartment(root, deptKey);
+      });
+    }
+  }
+
+  /* -------------------- PAGE 3: SHOP ALL (LEFT FILTER SIDEBAR ONLY HERE) -------------------- */
+  function renderShop(root, queryStr) {
+    if (typeof queryStr === 'string') {
+      state.shopFilters.q = queryStr;
+    }
+
+    const f = state.shopFilters;
+    const brands = Array.from(new Set(PRODUCTS.map((p) => p.brand))).sort();
+    const storageOpts = ['64GB', '128GB', '256GB', '512GB', '1TB'];
+    const condOpts = ['Brand New', 'UK Used'];
+    const catOpts = [
+      { id: 'iphones', label: 'iPhones' },
+      { id: 'laptops', label: 'MacBooks & Laptops' },
+      { id: 'ipads', label: 'iPads' },
+      { id: 'smartphones', label: 'Android Smartphones' },
+      { id: 'gaming', label: 'PlayStation & Gaming' },
+      { id: 'audio', label: 'AirPods & Audio' },
+      { id: 'accessories', label: 'Chargers & Hubs' }
+    ];
+
+    const filtered = sortProducts(
+      PRODUCTS.filter((p) => {
+        if (f.q) {
+          const needle = f.q.toLowerCase();
+          const hay = `${p.name} ${p.brand} ${p.category} ${p.subtitle} ${p.description}`.toLowerCase();
+          if (!hay.includes(needle)) return false;
+        }
+        if (f.categories.length && !f.categories.includes(p.category)) return false;
+        if (f.brands.length && !f.brands.includes(p.brand)) return false;
+        if (f.storages.length && !(p.storages || []).some((s) => f.storages.includes(s))) return false;
+        if (f.conditions.length && !(p.conditions || []).some((c) => f.conditions.includes(c))) return false;
+        if (p.price > f.maxPrice) return false;
+        return true;
+      }),
+      f.sort
+    );
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-dept-banner">
+          <div>
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Shop All</strong></div>
+            <h1>${f.q ? `Search: "${esc(f.q)}"` : 'Shop All ZUBBY TECK'}</h1>
+            <p>Showing ${filtered.length} of ${PRODUCTS.length} authentic devices</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="zt-mobile-filter-btn" id="toggle-mobile-filters">
+              ☰ Filters
+            </button>
+            <select class="zt-sort-select" id="shop-sort-select" aria-label="Sort products">
+              <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+              <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+              <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              <option value="name" ${f.sort === 'name' ? 'selected' : ''}>Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="zt-shop-layout">
+          <aside class="zt-filter-sidebar ${f.mobileOpen ? 'mobile-open' : ''}" id="shop-sidebar" aria-label="Product Filters">
+            <div class="zt-filter-head">
+              <h3>Filters</h3>
+              <button type="button" class="zt-link-btn" id="clear-filters-btn">Clear All</button>
+            </div>
+
+            <div class="zt-filter-group">
+              <h4>Category</h4>
+              ${catOpts
+                .map(
+                  (c) => `
+                <label class="zt-check-label">
+                  <input type="checkbox" data-filter-type="categories" value="${c.id}" ${f.categories.includes(c.id) ? 'checked' : ''} />
+                  <span>${esc(c.label)}</span>
+                </label>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="zt-filter-group">
+              <h4>Brand</h4>
+              ${brands
+                .map(
+                  (b) => `
+                <label class="zt-check-label">
+                  <input type="checkbox" data-filter-type="brands" value="${esc(b)}" ${f.brands.includes(b) ? 'checked' : ''} />
+                  <span>${esc(b)}</span>
+                </label>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="zt-filter-group">
+              <h4>Max Price: <span id="max-price-val">${formatNaira(f.maxPrice)}</span></h4>
+              <input type="range" class="zt-price-range" id="shop-price-range" min="20000" max="2600000" step="20000" value="${f.maxPrice}" />
+            </div>
+
+            <div class="zt-filter-group">
+              <h4>Storage</h4>
+              ${storageOpts
+                .map(
+                  (s) => `
+                <label class="zt-check-label">
+                  <input type="checkbox" data-filter-type="storages" value="${s}" ${f.storages.includes(s) ? 'checked' : ''} />
+                  <span>${s}</span>
+                </label>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="zt-filter-group">
+              <h4>Condition</h4>
+              ${condOpts
+                .map(
+                  (c) => `
+                <label class="zt-check-label">
+                  <input type="checkbox" data-filter-type="conditions" value="${c}" ${f.conditions.includes(c) ? 'checked' : ''} />
+                  <span>${c}</span>
+                </label>
+              `
+                )
+                .join('')}
+            </div>
+          </aside>
+
+          <div>
+            ${
+              filtered.length
+                ? `<div class="zt-product-grid">${filtered.map(renderGridCard).join('')}</div>`
+                : `
+              <div class="zt-card-panel zt-empty-box">
+                <p style="font-weight:800;color:var(--text);font-size:16px;margin-bottom:6px;">No matching devices found</p>
+                <p style="font-size:13px;margin-bottom:14px;">Try resetting your filters or searching another model.</p>
+                <button type="button" class="zt-btn-primary" id="empty-reset-btn">Reset Filters</button>
+              </div>
+            `
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    bindCardInteractions(root);
+
+    const toggleMobile = document.getElementById('toggle-mobile-filters');
+    if (toggleMobile) {
+      toggleMobile.addEventListener('click', () => {
+        state.shopFilters.mobileOpen = !state.shopFilters.mobileOpen;
+        const sb = document.getElementById('shop-sidebar');
+        if (sb) sb.classList.toggle('mobile-open', state.shopFilters.mobileOpen);
+      });
+    }
+
+    const sortEl = document.getElementById('shop-sort-select');
+    if (sortEl) {
+      sortEl.addEventListener('change', () => {
+        state.shopFilters.sort = sortEl.value;
+        renderShop(root);
+      });
+    }
+
+    root.querySelectorAll('[data-filter-type]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const type = cb.getAttribute('data-filter-type');
+        const val = cb.value;
+        const arr = state.shopFilters[type];
+        if (cb.checked) {
+          if (!arr.includes(val)) arr.push(val);
+        } else {
+          state.shopFilters[type] = arr.filter((x) => x !== val);
+        }
+        renderShop(root);
+      });
+    });
+
+    const priceRange = document.getElementById('shop-price-range');
+    if (priceRange) {
+      priceRange.addEventListener('input', () => {
+        const lbl = document.getElementById('max-price-val');
+        if (lbl) lbl.textContent = formatNaira(priceRange.value);
+      });
+      priceRange.addEventListener('change', () => {
+        state.shopFilters.maxPrice = parseInt(priceRange.value, 10);
+        renderShop(root);
+      });
+    }
+
+    function resetAllFilters() {
+      state.shopFilters = {
+        q: '',
+        categories: [],
+        brands: [],
+        storages: [],
+        conditions: [],
+        maxPrice: 2600000,
+        sort: 'featured',
+        mobileOpen: false
+      };
+      const searchInput = document.getElementById('global-search-input');
+      if (searchInput) searchInput.value = '';
+      if (window.location.hash.includes('?')) {
+        window.location.hash = '#/shop';
+      } else {
+        renderShop(root);
+      }
+    }
+
+    const clearBtn = document.getElementById('clear-filters-btn');
+    const emptyReset = document.getElementById('empty-reset-btn');
+    if (clearBtn) clearBtn.addEventListener('click', resetAllFilters);
+    if (emptyReset) emptyReset.addEventListener('click', resetAllFilters);
+  }
+
+  /* -------------------- PAGE 4: PRODUCT DETAIL PAGE -------------------- */
+  function renderProductDetail(root, productId) {
+    const product = getProductById(productId);
+    if (!product) {
+      root.innerHTML = `
+        <div class="zt-container" style="padding-top:26px;">
+          <div class="zt-card-panel zt-empty-box">
+            <h2>Product Not Found</h2>
+            <p>The item you selected may have moved or sold out.</p>
+            <a href="#/shop" class="zt-btn-primary">Back to Shop</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (!state.pdpSelection[product.id]) {
+      state.pdpSelection[product.id] = {
+        storage: product.defaultStorage || (product.storages && product.storages[0]) || 'Standard',
+        condition: product.defaultCondition || (product.conditions && product.conditions[0]) || 'Brand New',
+        color: (product.colors && product.colors[0]) || 'Standard'
+      };
+    }
+
+    const sel = state.pdpSelection[product.id];
+    const pricing = window.getVariantPricing(product, sel.storage, sel.condition);
+    const visual = window.getColorVisual(product, sel.color);
+    const deptInfo = DEPT_META[product.category] || { title: 'Shop' };
+    const related = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 5);
+
+    const waMsg = `Hello ZUBBY TECK, I want to order:\n• ${product.name}\n• Storage/Option: ${sel.storage}\n• Condition: ${sel.condition}\n• Color: ${sel.color}\n• Price: ${formatNaira(pricing.price)}`;
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-breadcrumb" style="margin-top:12px;">
+          <a href="#/">Home</a> / <a href="#/${esc(product.category)}">${esc(deptInfo.title)}</a> / <strong>${esc(product.name)}</strong>
+        </div>
+
+        <div class="zt-pdp-grid">
+          <div class="zt-pdp-stage">
+            <img src="${esc(visual.img)}" alt="${esc(product.name)}" id="pdp-main-img" style="filter:${esc(visual.filter)};" />
+            <span class="zt-pdp-cond-pill">
+              ${sel.condition === 'Brand New' ? '📦 Brand New • Sealed Retail Box' : '✓ Clean Grade-A UK Used • Verified'}
+            </span>
+          </div>
+
+          <div class="zt-pdp-info">
+            <div class="zt-pdp-brand">${esc(product.brand)} &bull; ${esc(deptInfo.title)}</div>
+            <h1 class="zt-pdp-title">${esc(product.name)}</h1>
+
+            <div class="zt-pdp-price-bar">
+              <span class="zt-pdp-price">${formatNaira(pricing.price)}</span>
+              ${pricing.originalPrice ? `<span class="zt-pdp-old">${formatNaira(pricing.originalPrice)}</span>` : ''}
+              ${pricing.discountPct > 0 ? `<span class="zt-pdp-save">Save ${pricing.discountPct}%</span>` : ''}
+            </div>
+
+            ${
+              product.conditions && product.conditions.length > 0
+                ? `
+              <div class="zt-opt-block">
+                <div class="zt-opt-label">Condition: <strong>${esc(sel.condition)}</strong></div>
+                <div class="zt-opt-pills">
+                  ${product.conditions
+                    .map(
+                      (c) =>
+                        `<button type="button" class="zt-opt-btn ${sel.condition === c ? 'active' : ''}" data-pdp-opt="condition" data-val="${esc(c)}">${esc(c)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              product.storages && product.storages.length > 0
+                ? `
+              <div class="zt-opt-block">
+                <div class="zt-opt-label">Storage / Spec: <strong>${esc(sel.storage)}</strong></div>
+                <div class="zt-opt-pills">
+                  ${product.storages
+                    .map(
+                      (s) =>
+                        `<button type="button" class="zt-opt-btn ${sel.storage === s ? 'active' : ''}" data-pdp-opt="storage" data-val="${esc(s)}">${esc(s)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              product.colors && product.colors.length > 0
+                ? `
+              <div class="zt-opt-block">
+                <div class="zt-opt-label">Finish / Color: <strong>${esc(sel.color)}</strong></div>
+                <div class="zt-opt-pills">
+                  ${product.colors
+                    .map(
+                      (c) =>
+                        `<button type="button" class="zt-opt-btn ${sel.color === c ? 'active' : ''}" data-pdp-opt="color" data-val="${esc(c)}">${esc(c)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            <div class="zt-pdp-box-note">
+              ${
+                sel.condition === 'Brand New'
+                  ? '<strong>Brand New Sealed:</strong> Factory sealed inside original retail carton with verified warranty.'
+                  : '<strong>Grade-A UK Used:</strong> Clean foreign-used device, thoroughly inspected at Zubby Teck Store, Owerri.'
+              }
+            </div>
+
+            <div class="zt-pdp-actions">
+              <button type="button" class="zt-btn-primary" id="pdp-add-btn">Add to Cart</button>
+              <button type="button" class="zt-btn-secondary" id="pdp-buy-btn">Buy Now</button>
+            </div>
+
+            <a href="${waUrl(waMsg)}" target="_blank" rel="noopener" class="zt-btn-wa">
+              Order via WhatsApp (09013007188)
+            </a>
+
+            <p class="zt-pdp-desc">${esc(product.description)}</p>
+
+            ${
+              product.specs
+                ? `
+              <table class="zt-specs-table" aria-label="Device specifications">
+                <tbody>
+                  ${Object.entries(product.specs)
+                    .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
+                    .join('')}
+                </tbody>
+              </table>
+            `
+                : ''
+            }
+          </div>
+        </div>
+
+        ${
+          related.length
+            ? `
+          <section class="zt-grid-section" style="margin-top:28px;">
+            <div class="zt-strip-head">
+              <h2 class="zt-strip-title">More in ${esc(deptInfo.title)}</h2>
+              <a href="#/${esc(product.category)}" class="zt-strip-link">View All &rarr;</a>
+            </div>
+            <div class="zt-product-grid">
+              ${related.map(renderGridCard).join('')}
+            </div>
+          </section>
+        `
+            : ''
+        }
+      </div>
+    `;
+
+    root.querySelectorAll('[data-pdp-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pdp-opt');
+        const val = btn.getAttribute('data-val');
+        state.pdpSelection[product.id][key] = val;
+        renderProductDetail(root, product.id);
+      });
+    });
+
+    const addBtn = document.getElementById('pdp-add-btn');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => addToCart(product.id, sel));
+    }
+
+    const buyBtn = document.getElementById('pdp-buy-btn');
+    if (buyBtn) {
+      buyBtn.addEventListener('click', () => {
+        addToCart(product.id, sel);
+        window.location.hash = '#/checkout';
+      });
+    }
+
+    bindCardInteractions(root);
+  }
+
+  /* -------------------- PAGE 5: CHECKOUT (PAY ON DELIVERY + WHATSAPP ONLY) -------------------- */
+  function renderCheckout(root) {
+    if (state.cart.length === 0) {
+      root.innerHTML = `
+        <div class="zt-container" style="padding-top:26px;">
+          <div class="zt-card-panel zt-empty-box">
+            <h2>Your Cart is Empty</h2>
+            <p style="margin-bottom:14px;">Add your desired gadget first to complete pickup or delivery checkout.</p>
+            <a href="#/shop" class="zt-btn-primary">Shop ZUBBY TECK</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const subtotal = getCartSubtotal();
+    const deliveryFee = state.checkout.delivery === 'delivery' ? STORE.deliveryFee : 0;
+    const total = subtotal + deliveryFee;
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-dept-banner">
+          <div>
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Checkout</strong></div>
+            <h1>Complete Your Order</h1>
+            <p>Fast Owerri pickup, Pay on Delivery, or instant WhatsApp confirmation.</p>
+          </div>
+        </div>
+
+        <div class="zt-checkout-grid">
+          <form class="zt-card-panel" id="checkout-form">
+            <h2>1. Customer Information</h2>
+            <div class="zt-form-grid">
+              <div class="zt-field">
+                <label for="chk-name">Full Name *</label>
+                <input type="text" id="chk-name" required placeholder="e.g. Chinedu Okafor" />
+              </div>
+              <div class="zt-field">
+                <label for="chk-phone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="chk-phone" required placeholder="e.g. 0803 000 0000" />
+              </div>
+              <div class="zt-field full">
+                <label for="chk-address">Delivery Address / Landmark (Optional for Store Pickup)</label>
+                <input type="text" id="chk-address" placeholder="Street, Area, Owerri / Imo State" />
+              </div>
+              <div class="zt-field full">
+                <label for="chk-note">Order Note (Optional)</label>
+                <textarea id="chk-note" rows="2" placeholder="Preferred color check, pickup time, etc."></textarea>
+              </div>
+            </div>
+
+            <h2 style="margin-top:14px;">2. Delivery Method</h2>
+            <div class="zt-radio-group">
+              <label class="zt-radio-card ${state.checkout.delivery === 'pickup' ? 'selected' : ''}">
+                <input type="radio" name="delivery" value="pickup" ${state.checkout.delivery === 'pickup' ? 'checked' : ''} />
+                <div>
+                  <strong>Pickup at Zubby Teck Store — FREE</strong>
+                  <span>Walk in, test your device, and collect at Zubby Teck Store, Owerri.</span>
+                </div>
+              </label>
+
+              <label class="zt-radio-card ${state.checkout.delivery === 'delivery' ? 'selected' : ''}">
+                <input type="radio" name="delivery" value="delivery" ${state.checkout.delivery === 'delivery' ? 'checked' : ''} />
+                <div>
+                  <strong>Standard Delivery — ${formatNaira(STORE.deliveryFee)}</strong>
+                  <span>Fast dispatch to your doorstep in Owerri &amp; environs.</span>
+                </div>
+              </label>
+            </div>
+
+            <h2 style="margin-top:14px;">3. Payment Option</h2>
+            <div class="zt-radio-group">
+              <label class="zt-radio-card ${state.checkout.payment === 'cod' ? 'selected' : ''}">
+                <input type="radio" name="payment" value="cod" ${state.checkout.payment === 'cod' ? 'checked' : ''} />
+                <div>
+                  <strong>Pay on Delivery (Owerri)</strong>
+                  <span>Inspect your device upon delivery or store pickup before paying.</span>
+                </div>
+              </label>
+
+              <label class="zt-radio-card ${state.checkout.payment === 'whatsapp' ? 'selected' : ''}">
+                <input type="radio" name="payment" value="whatsapp" ${state.checkout.payment === 'whatsapp' ? 'checked' : ''} />
+                <div>
+                  <strong>Order via WhatsApp (09013007188)</strong>
+                  <span>Send your complete order directly to our WhatsApp desk for instant confirmation.</span>
+                </div>
+              </label>
+            </div>
+
+            <button type="submit" class="zt-btn-primary" style="width:100%;margin-top:6px;">
+              ${state.checkout.payment === 'whatsapp' ? 'Send Order to WhatsApp (09013007188)' : 'Confirm Pay on Delivery Order'}
+            </button>
+          </form>
+
+          <aside class="zt-card-panel">
+            <h2>Order Summary</h2>
+            <div>
+              ${state.cart
+                .map(
+                  (item) => `
+                <div class="zt-cart-item">
+                  <div class="zt-cart-thumb">
+                    <img src="${esc(item.image)}" alt="${esc(item.name)}" />
+                  </div>
+                  <div class="zt-cart-info">
+                    <div class="zt-cart-title">${esc(item.name)}</div>
+                    <div class="zt-cart-meta">${esc(item.storage)} &bull; ${esc(item.condition)} &bull; Qty ${item.qty}</div>
+                    <strong style="font-size:13.5px;display:block;margin-top:4px;">${formatNaira(item.price * item.qty)}</strong>
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div style="margin-top:10px;">
+              <div class="zt-summary-row">
+                <span>Subtotal</span>
+                <strong>${formatNaira(subtotal)}</strong>
+              </div>
+              <div class="zt-summary-row">
+                <span>${state.checkout.delivery === 'pickup' ? 'Pickup at Zubby Teck Store' : 'Standard Delivery'}</span>
+                <strong>${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}</strong>
+              </div>
+              <div class="zt-summary-row total">
+                <span>Total</span>
+                <span>${formatNaira(total)}</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('input[name="delivery"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        state.checkout.delivery = r.value;
+        renderCheckout(root);
+      });
+    });
+
+    root.querySelectorAll('input[name="payment"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        state.checkout.payment = r.value;
+        renderCheckout(root);
+      });
+    });
+
+    const form = document.getElementById('checkout-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('chk-name').value.trim();
+        const phone = document.getElementById('chk-phone').value.trim();
+        const address = document.getElementById('chk-address').value.trim();
+        const note = document.getElementById('chk-note').value.trim();
+
+        const deliveryLabel =
+          state.checkout.delivery === 'pickup'
+            ? 'Pickup at Zubby Teck Store, Owerri (FREE)'
+            : `Standard Delivery (${formatNaira(STORE.deliveryFee)})`;
+        const paymentLabel =
+          state.checkout.payment === 'whatsapp' ? 'Order via WhatsApp' : 'Pay on Delivery (Owerri)';
+
+        const summary = [
+          `Customer: ${name}`,
+          `Phone: ${phone}`,
+          address ? `Address: ${address}` : '',
+          `Delivery: ${deliveryLabel}`,
+          `Payment: ${paymentLabel}`,
+          `Total: ${formatNaira(total)}`,
+          note ? `Note: ${note}` : ''
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const fullMsg = buildWhatsAppCartMessage('\n' + summary);
+
+        if (state.checkout.payment === 'whatsapp') {
+          window.open(waUrl(fullMsg), '_blank', 'noopener');
+        }
+
+        const orderId = 'ZT-' + Math.floor(100000 + Math.random() * 900000);
+        state.cart = [];
+        saveJSON(CART_KEY, state.cart);
+        updateHeaderBadges();
+
+        root.innerHTML = `
+          <div class="zt-container" style="padding-top:26px;">
+            <div class="zt-card-panel zt-empty-box" style="max-width:560px;margin:0 auto;">
+              <div style="font-size:38px;margin-bottom:8px;">✓</div>
+              <h2 style="margin-bottom:6px;">Order Received (${orderId})</h2>
+              <p style="margin-bottom:14px;">
+                Thank you, <strong>${esc(name)}</strong>! Your <strong>${esc(paymentLabel)}</strong> order via <strong>${esc(deliveryLabel)}</strong> has been recorded.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+                <a href="${waUrl(fullMsg)}" target="_blank" rel="noopener" class="zt-btn-wa" style="width:auto;">Confirm Faster on WhatsApp (09013007188)</a>
+                <a href="#/" class="zt-btn-primary">Continue Shopping</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+  }
+
+  /* -------------------- CARD EVENT BINDING -------------------- */
+  function bindCardInteractions(scope) {
+    scope.querySelectorAll('[data-add-cart]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addToCart(btn.getAttribute('data-add-cart'));
+      });
+    });
+
+    scope.querySelectorAll('[data-wish-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleWishlist(btn.getAttribute('data-wish-id'));
+      });
+    });
+  }
+
+  /* -------------------- SEARCH SUGGESTIONS & HEADER EVENTS -------------------- */
+  function initHeader() {
+    const searchForm = document.getElementById('global-search-form');
+    const searchInput = document.getElementById('global-search-input');
+    const dropdown = document.getElementById('search-dropdown');
+    const megaBtn = document.getElementById('mega-toggle-btn');
+    const megaMenu = document.getElementById('mega-menu');
+
+    function hideDropdown() {
+      if (dropdown) dropdown.hidden = true;
+    }
+
+    if (searchInput && dropdown) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (q.length < 2) {
+          hideDropdown();
+          return;
+        }
+        const matches = PRODUCTS.filter((p) =>
+          `${p.name} ${p.brand} ${p.category} ${p.subtitle}`.toLowerCase().includes(q)
+        ).slice(0, 6);
+
+        if (!matches.length) {
+          dropdown.innerHTML = `<div style="padding:12px;font-size:13px;color:var(--muted);">No products matching "${esc(searchInput.value.trim())}"</div>`;
+          dropdown.hidden = false;
+          return;
+        }
+
+        dropdown.innerHTML =
+          matches
+            .map(
+              (p) => `
+            <a href="#/product/${esc(p.id)}" class="zt-sg-item" data-sg-link>
+              <div class="zt-sg-thumb"><img src="${esc(p.image)}" alt="${esc(p.name)}" /></div>
+              <div class="zt-sg-info">
+                <div class="zt-sg-name">${esc(p.name)}</div>
+                <div class="zt-sg-price">${formatNaira(p.price)}</div>
+              </div>
+            </a>
+          `
+            )
+            .join('') +
+          `<a href="#/shop?q=${encodeURIComponent(searchInput.value.trim())}" class="zt-sg-all" data-sg-link>View all results for "${esc(searchInput.value.trim())}" &rarr;</a>`;
+
+        dropdown.hidden = false;
+        dropdown.querySelectorAll('[data-sg-link]').forEach((a) => a.addEventListener('click', hideDropdown));
+      });
+    }
+
+    if (searchForm && searchInput) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        hideDropdown();
+        const q = searchInput.value.trim();
+        window.location.hash = q ? `#/shop?q=${encodeURIComponent(q)}` : '#/shop';
+      });
+    }
+
+    if (megaBtn && megaMenu) {
+      megaBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !megaMenu.hidden;
+        megaMenu.hidden = isOpen;
+        megaBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      megaMenu.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          megaMenu.hidden = true;
+          megaBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (dropdown && !dropdown.hidden && !e.target.closest('.zt-search-wrap')) hideDropdown();
+      if (megaMenu && !megaMenu.hidden && !e.target.closest('#mega-menu') && !e.target.closest('#mega-toggle-btn')) {
+        megaMenu.hidden = true;
+        if (megaBtn) megaBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const openCart = document.getElementById('open-cart-btn');
+    const closeCart = document.getElementById('close-cart-btn');
+    const openWish = document.getElementById('open-wishlist-btn');
+    const closeWish = document.getElementById('close-wishlist-btn');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    if (openCart) openCart.addEventListener('click', () => openDrawer('cart'));
+    if (closeCart) closeCart.addEventListener('click', closeDrawers);
+    if (openWish) openWish.addEventListener('click', () => openDrawer('wishlist'));
+    if (closeWish) closeWish.addEventListener('click', closeDrawers);
+    if (backdrop) backdrop.addEventListener('click', closeDrawers);
+  }
+
+  /* -------------------- ROUTER -------------------- */
+  function getCurrentRoute() {
+    const raw = (window.location.hash || '#/').replace(/^#/, '');
+    const [pathPart, queryPart] = raw.split('?');
+    const path = pathPart.startsWith('/') ? pathPart : '/' + pathPart;
+    const params = new URLSearchParams(queryPart || '');
+    return { path, params };
+  }
+
+  function highlightActiveNav(path) {
+    document.querySelectorAll('#primary-nav a[data-route]').forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('data-route') === path);
+    });
+  }
+
+  function renderRoute() {
     const root = document.getElementById('app-root');
     if (!root) return;
 
-    if (route === 'shop') {
-      root.innerHTML = renderShopPage();
-    } else if (route === 'hot-deals') {
-      root.innerHTML = renderDepartmentPage('hot-deals', {
-        eyebrow: 'ZUBBY TECK DEALS',
-        title: 'Hot Deals',
-        desc: 'Best Naira price drops across laptops, iPhones, iPads, consoles, and accessories.'
-      });
-    } else if (route === 'new-arrivals') {
-      root.innerHTML = renderDepartmentPage('new-arrivals', {
-        eyebrow: 'FRESH STOCK · 2026',
-        title: 'New Arrivals',
-        desc: 'Latest 2026 MacBooks, iPhone 18 & 17 series, Apple iPads, and freshly landed gadgets.'
-      });
-    } else if (route === 'iphones') {
-      root.innerHTML = renderDepartmentPage('iphones', {
-        eyebrow: 'APPLE IPHONES · X TO 18 PRO MAX',
-        title: 'iPhones',
-        desc: 'Factory-unlocked Brand New Sealed (with retail box) and clean UK Used iPhones.'
-      });
-    } else if (route === 'ipads') {
-      root.innerHTML = renderDepartmentPage('ipads', {
-        eyebrow: 'APPLE IPAD LINEUP',
-        title: 'iPads',
-        desc: 'iPad Pro M5 & M4, iPad Air M3, and iPad 11th Gen — Brand New & UK Used with live storage pricing.'
-      });
-    } else if (route === 'smartphones') {
-      root.innerHTML = renderDepartmentPage('smartphones', {
-        eyebrow: 'ANDROID FLAGSHIPS',
-        title: 'Android Smartphones',
-        desc: 'Factory-unlocked Samsung Galaxy S25 Ultra, S24 Ultra, S23 Ultra, Z Flip 6, and Galaxy A55.'
-      });
-    } else if (route === 'laptops') {
-      root.innerHTML = renderDepartmentPage('laptops', {
-        eyebrow: 'MACBOOKS (2019–2026) · HP · DELL · LENOVO',
-        title: 'Mac & Laptops',
-        desc: 'Featured MacBooks, HP Spectre & EliteBook, Dell XPS & Latitude, and Lenovo ThinkPad.'
-      });
-    } else if (route === 'audio') {
-      root.innerHTML = renderDepartmentPage('audio', {
-        eyebrow: 'ORAIMO · ITEL · AIRPODS · SONY',
-        title: 'Audio',
-        desc: 'Oraimo FreePods ANC, itel BudsAce, Apple AirPods Pro 2, AirPods 4, and Sony WH-1000XM5.'
-      });
-    } else if (route === 'gaming') {
-      root.innerHTML = renderDepartmentPage('gaming', {
-        eyebrow: 'PLAYSTATION 5 · PS4 PRO · CONTROLLERS · RTX',
-        title: 'Gaming',
-        desc: 'PlayStation 5 Slim, PS4 Pro, DualSense controllers, HyperX headsets, and ASUS ROG gaming laptops.'
-      });
-    } else if (route === 'accessories') {
-      root.innerHTML = renderDepartmentPage('accessories', {
-        eyebrow: 'POWER BANKS · CHARGERS · HUBS · SLEEVES',
-        title: 'Accessories',
-        desc: 'Original Apple 20W chargers, Oraimo 20,000mAh power banks, Anker GaN kits, USB-C hubs, and laptop sleeves.'
-      });
-    } else if (route === 'product' && param) {
-      root.innerHTML = renderProductDetailPage(param);
-    } else if (route === 'checkout') {
-      root.innerHTML = renderCheckoutPage();
-    } else if (route === 'about') {
-      root.innerHTML = renderAboutPage();
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+
+    const { path, params } = getCurrentRoute();
+    highlightActiveNav(path);
+
+    if (path === '/' || path === '') {
+      renderHome(root);
+    } else if (path === '/shop') {
+      const q = params.get('q');
+      if (q !== null) {
+        state.shopFilters.q = q;
+      } else {
+        state.shopFilters.q = '';
+      }
+      renderShop(root);
+    } else if (path.startsWith('/product/')) {
+      const id = decodeURIComponent(path.replace('/product/', ''));
+      renderProductDetail(root, id);
+    } else if (path === '/checkout') {
+      renderCheckout(root);
     } else {
-      root.innerHTML = renderHomePage();
-      startHomeAnimations();
-    }
-
-    document.querySelectorAll('[data-route]').forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-route') === route);
-    });
-    document.getElementById('mobile-nav')?.classList.remove('open');
-    if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-
-  /* ========================================================================
-     Delegated Events
-     ======================================================================== */
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-action]');
-    if (!el) return;
-    const action = el.getAttribute('data-action');
-    const id = el.getAttribute('data-id');
-
-    if (action === 'hero-step') {
-      const dir = parseInt(el.getAttribute('data-dir'), 10);
-      state.heroIndex = (state.heroIndex + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
-      updateHeroSlideUI();
-    } else if (action === 'hero-goto') {
-      state.heroIndex = parseInt(el.getAttribute('data-idx'), 10);
-      updateHeroSlideUI();
-    } else if (action === 'scroll-carousel') {
-      const target = document.getElementById(el.getAttribute('data-target'));
-      const dir = parseInt(el.getAttribute('data-dir'), 10);
-      if (target) target.scrollBy({ left: dir * 320, behavior: 'smooth' });
-    } else if (action === 'go-product') {
-      if (e.target.closest('[data-action="toggle-wishlist"]')) return;
-      window.location.hash = `#/product/${id}`;
-    } else if (action === 'quick-add') {
-      e.stopPropagation();
-      addVariantToCart(id, {}, true);
-    } else if (action === 'toggle-wishlist') {
-      e.stopPropagation();
-      toggleWishlist(id);
-    } else if (action === 'shop-all-laptops') {
-      e.preventDefault();
-      state.filters = defaultFilters();
-      state.filters.categories = ['laptops'];
-      state._keepShopFilterOnce = true;
-      window.location.hash = '#/shop';
-    } else if (action === 'clear-filters') {
-      state.filters = defaultFilters();
-      renderApp(true);
-    } else if (action === 'clear-dept-search') {
-      state.deptQuery = '';
-      renderApp(true);
-    } else if (action === 'toggle-mobile-filters') {
-      state.mobileFilterOpen = !state.mobileFilterOpen;
-      renderApp(true);
-    } else if (action === 'pdp-storage') {
-      state.pdp.storage = el.getAttribute('data-val');
-      renderApp(true);
-    } else if (action === 'pdp-condition') {
-      state.pdp.condition = el.getAttribute('data-val');
-      renderApp(true);
-    } else if (action === 'pdp-color') {
-      state.pdp.color = el.getAttribute('data-val');
-      renderApp(true);
-    } else if (action === 'pdp-qty') {
-      state.pdp.qty = Math.max(1, state.pdp.qty + parseInt(el.getAttribute('data-dir'), 10));
-      renderApp(true);
-    } else if (action === 'pdp-add-cart') {
-      addVariantToCart(state.pdp.productId, state.pdp, true);
-    } else if (action === 'pdp-buy-now') {
-      addVariantToCart(state.pdp.productId, state.pdp, false);
-      window.location.hash = '#/checkout';
-    } else if (action === 'cart-inc') {
-      updateCartQty(el.getAttribute('data-key'), 1);
-    } else if (action === 'cart-dec') {
-      updateCartQty(el.getAttribute('data-key'), -1);
-    } else if (action === 'cart-remove') {
-      removeCartItem(el.getAttribute('data-key'));
-    } else if (action === 'auth-tab') {
-      state.authTab = el.getAttribute('data-tab');
-      renderAccountModal();
-    } else if (action === 'auth-signout') {
-      state.user = null;
-      saveJSON(USER_KEY, null);
-      updateAccountHeader();
-      showToast('Signed out');
-      closeAllOverlays();
-    } else if (action === 'close-overlays') {
-      closeAllOverlays();
-    } else if (action === 'toggle-faq') {
-      el.closest('.faq-item')?.classList.toggle('open');
-    }
-  });
-
-  document.addEventListener('change', (e) => {
-    const t = e.target;
-    if (!t) return;
-    if (t.matches('[data-filter]')) {
-      const group = t.getAttribute('data-filter');
-      const val = t.value;
-      const arr = state.filters[group];
-      if (t.checked && !arr.includes(val)) arr.push(val);
-      if (!t.checked) state.filters[group] = arr.filter((x) => x !== val);
-      renderApp(true);
-    } else if (t.id === 'shop-sort-select') {
-      state.filters.sortBy = t.value;
-      renderApp(true);
-    } else if (t.id === 'dept-sort-select') {
-      state.deptSort = t.value;
-      renderApp(true);
-    } else if (t.matches('[data-action="checkout-delivery"]')) {
-      state.checkout.deliveryMethod = t.value;
-      renderApp(true);
-    } else if (t.matches('[data-action="checkout-payment"]')) {
-      state.checkout.paymentMethod = t.value;
-      renderApp(true);
-    }
-  });
-
-  document.addEventListener('input', (e) => {
-    const t = e.target;
-    if (!t) return;
-    if (t.id === 'price-range-slider') {
-      state.filters.maxPrice = parseInt(t.value, 10);
-      const lbl = document.getElementById('price-range-label');
-      if (lbl) lbl.textContent = `Up to ${formatNaira(state.filters.maxPrice)}`;
-      clearTimeout(state._sliderTimer);
-      state._sliderTimer = setTimeout(() => renderApp(true), 140);
-    } else if (t.id === 'shop-search-input') {
-      state.filters.query = t.value;
-      clearTimeout(state._searchTimer);
-      state._searchTimer = setTimeout(() => {
-        const pos = t.selectionStart;
-        renderApp(true);
-        const fresh = document.getElementById('shop-search-input');
-        if (fresh) { fresh.focus(); fresh.setSelectionRange(pos, pos); }
-      }, 200);
-    } else if (t.id === 'dept-search-input') {
-      state.deptQuery = t.value;
-      clearTimeout(state._deptSearchTimer);
-      state._deptSearchTimer = setTimeout(() => {
-        const pos = t.selectionStart;
-        renderApp(true);
-        const fresh = document.getElementById('dept-search-input');
-        if (fresh) { fresh.focus(); fresh.setSelectionRange(pos, pos); }
-      }, 200);
-    }
-  });
-
-  document.addEventListener('submit', (e) => {
-    if (e.target && e.target.id === 'global-search-form') {
-      e.preventDefault();
-      const q = (document.getElementById('global-search-input')?.value || '').trim();
-      state.filters = defaultFilters();
-      state.filters.query = q;
-      state._keepShopFilterOnce = true;
-      if (state.route === 'shop') renderApp();
-      else window.location.hash = '#/shop';
-    } else if (e.target && e.target.id === 'email-auth-form') {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const email = String(fd.get('email') || '').trim();
-      const name = String(fd.get('name') || email.split('@')[0]).trim();
-      const phone = String(fd.get('phone') || '').trim();
-      state.user = { name, email, phone, provider: 'Email' };
-      saveJSON(USER_KEY, state.user);
-      updateAccountHeader();
-      showToast(`Welcome, ${name}!`);
-      closeAllOverlays();
-    } else if (e.target && e.target.id === 'social-auth-form') {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const prov = e.target.getAttribute('data-provider') || 'Google';
-      const name = String(fd.get('name') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      state.user = { name, email, phone: '', provider: prov };
-      saveJSON(USER_KEY, state.user);
-      updateAccountHeader();
-      showToast(`Connected with ${prov} as ${name}`);
-      closeAllOverlays();
-    } else if (e.target && e.target.id === 'forgot-auth-form') {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      showToast(`Recovery link sent to ${fd.get('email')}`);
-      state.authTab = 'signin';
-      renderAccountModal();
-    } else if (e.target && e.target.id === 'full-checkout-form') {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const ref = 'ZT-' + Math.floor(100000 + Math.random() * 900000);
-      const deliveryLabel =
-        state.checkout.deliveryMethod === 'pickup' ? 'Pickup at Zubby Teck Store (FREE)' : `Standard Delivery (${formatNaira(STORE.deliveryFee)})`;
-      const paymentLabel =
-        state.checkout.paymentMethod === 'whatsapp' ? 'Order via WhatsApp' : 'Pay on Delivery (Owerri)';
-      const subtotal = getCartSubtotal();
-      const deliveryFee = state.checkout.deliveryMethod === 'pickup' ? 0 : STORE.deliveryFee;
-      const total = subtotal + deliveryFee;
-
-      const itemsText = state.cart
-        .map((c) => `• ${c.qty}× ${c.name} (${c.storage !== 'Standard' ? c.storage + ', ' : ''}${c.color}, ${c.condition}) — ${formatNaira(c.unitPrice * c.qty)}`)
-        .join('\n');
-
-      const waUrl = `https://wa.me/${STORE.phoneRaw}?text=${encodeURIComponent(
-        `Hello ZUBBY TECK! New Order ${ref}\n\n${itemsText}\n\nDelivery: ${deliveryLabel}\nPayment: ${paymentLabel}\nTotal: ${formatNaira(total)}\n\nCustomer: ${fd.get('fullName')}\nPhone: ${fd.get('phone')}\nAddress: ${fd.get('address')}, ${fd.get('city')}, ${fd.get('state')}`
-      )}`;
-
-      state.orders.unshift({ ref, total, payment: paymentLabel, date: new Date().toLocaleDateString('en-NG') });
-      saveJSON(ORDERS_KEY, state.orders.slice(0, 20));
-      state.cart = [];
-      saveJSON(CART_KEY, state.cart);
-      updateBadges();
-      renderCartDrawer();
-
-      if (state.checkout.paymentMethod === 'whatsapp') window.open(waUrl, '_blank', 'noopener');
-
-      const root = document.getElementById('app-root');
-      if (root) {
-        root.innerHTML = `
-          <section class="section">
-            <div class="container" style="max-width: 600px; text-align: center; padding: 48px 20px;">
-              <div style="width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: rgba(22,163,74,0.14); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 900;">✓</div>
-              <h1 class="section-title" style="margin-bottom: 10px;">Order Confirmed · ${ref}</h1>
-              <p style="color: var(--text-secondary); margin-bottom: 22px;">
-                Thank you, <strong>${fd.get('fullName')}</strong>! Your Zubby Teck order (<strong>${paymentLabel}</strong> · <strong>${deliveryLabel}</strong>) totaling <strong>${formatNaira(total)}</strong> has been received.
-              </p>
-              <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-orange">Confirm on WhatsApp (09013007188)</a>
-                <a href="#/shop" class="btn btn-outline">Continue Shopping</a>
-              </div>
-            </div>
-          </section>
-        `;
+      const deptKey = path.replace(/^\//, '');
+      if (DEPT_META[deptKey]) {
+        state.deptSort = 'featured';
+        renderDepartment(root, deptKey);
+      } else {
+        renderHome(root);
       }
     }
-  });
 
-  // Global Header Triggers
-  document.getElementById('open-account-btn')?.addEventListener('click', () => openAccountModal('signin'));
-  document.getElementById('open-cart-btn')?.addEventListener('click', () => { renderCartDrawer(); openOverlayDrawer('cart-drawer'); });
-  document.getElementById('close-cart-btn')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('open-wishlist-btn')?.addEventListener('click', () => { renderWishlistDrawer(); openOverlayDrawer('wishlist-drawer'); });
-  document.getElementById('close-wishlist-btn')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('overlay')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    document.getElementById('mobile-nav')?.classList.toggle('open');
-  });
-  document.addEventListener('click', (e) => {
-    const nav = document.getElementById('mobile-nav');
-    if (nav && nav.classList.contains('open') && !e.target.closest('#mobile-nav') && !e.target.closest('#mobile-menu-btn')) {
-      nav.classList.remove('open');
-    }
-  });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
-  window.addEventListener('hashchange', () => renderApp(false));
-
-  updateAccountHeader();
-  updateBadges();
-  renderCartDrawer();
-  renderWishlistDrawer();
-  renderApp(false);
+  /* -------------------- BOOT -------------------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    updateHeaderBadges();
+    initHeader();
+    renderRoute();
+    window.addEventListener('hashchange', renderRoute);
+  });
 })();

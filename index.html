@@ -3,253 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZUBBY TECK — Laptops, iPhones, iPads, Gaming &amp; Tech Store Nigeria</title>
-  <meta name="description" content="Shop original MacBooks (2019–2026), HP, Dell, Lenovo laptops, iPhones (X–18 Pro Max), Apple iPads, Samsung flagships, PS5/PS4, Oraimo &amp; itel audio, and accessories at Zubby Teck Nigeria." />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" type="image/jpeg" href="./assets/zubby-logo.jpg" />
+  <title>ZUBBY TECK — iPhones, Laptops, iPads, Androids & PlayStation | Owerri</title>
+  <meta name="description" content="Shop authentic iPhones, Samsung Galaxy, MacBooks, HP & Dell laptops, iPads, PlayStation 5, AirPods & fast chargers at ZUBBY TECK Owerri. Pay on Delivery or Order via WhatsApp." />
 
-  <!-- Instant No-Flash Auto-Theme Boot: First Visit = White, Revisit/Return = Alternates Black/White -->
+  <!-- Instant Zero-Flash Automatic Theme Boot (1st visit = White, Every revisit flips White <-> Black) -->
   <script>
     (function () {
       var KEY = 'zubby_teck_theme_mode';
-      var COUNT_KEY = 'zubby_teck_visit_count';
+      var VKEY = 'zubby_teck_visit_count';
       var theme = 'light';
       try {
-        var stored = window.localStorage.getItem(KEY);
-        theme = !stored ? 'light' : (stored === 'light' ? 'dark' : 'light');
-        window.localStorage.setItem(KEY, theme);
-        var count = parseInt(window.localStorage.getItem(COUNT_KEY) || '0', 10) + 1;
-        window.localStorage.setItem(COUNT_KEY, String(count));
+        var prev = localStorage.getItem(KEY);
+        theme = !prev ? 'light' : (prev === 'light' ? 'dark' : 'light');
+        localStorage.setItem(KEY, theme);
+        var count = parseInt(localStorage.getItem(VKEY) || '0', 10) + 1;
+        localStorage.setItem(VKEY, String(count));
       } catch (e) {}
-      window.__ZUBBY_BOOT_THEME__ = theme;
       document.documentElement.setAttribute('data-theme', theme);
       if (theme === 'dark') document.documentElement.classList.add('dark');
+      window.__ZUBBY_BOOT_THEME__ = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#07090e' : '#ffffff');
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <span>Pay on Delivery (Owerri) · Pickup at Zubby Teck Store · Insured Nationwide Dispatch</span>
-      <div class="utility-links">
-        <a href="https://wa.me/2349013007188" target="_blank" rel="noopener">WhatsApp: 09013007188</a>
+  <!-- Slim Top Utility Bar -->
+  <div class="zt-topbar">
+    <div class="zt-container zt-topbar-inner">
+      <div class="zt-topbar-left">
+        <span class="zt-pulse-dot" aria-hidden="true"></span>
+        <span>Zubby Teck Store, Owerri &bull; Authentic Gadgets &amp; Fast Delivery</span>
+      </div>
+      <div class="zt-topbar-right">
         <a href="tel:+2348144158418">Office: 08144158418</a>
-        <a href="#/about">About Zubby Teck</a>
+        <span class="zt-sep" aria-hidden="true">|</span>
+        <a href="https://wa.me/2349013007188" target="_blank" rel="noopener">WhatsApp: 09013007188</a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Main Header + Department Bar -->
-  <header class="site-header" id="site-header">
-    <div class="container header-main">
-      <a href="#/" class="brand-wordmark" aria-label="Zubby Teck Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        ZUBBY<span class="accent">TECK</span>
-      </a>
+  <!-- Compact Sticky Store Header -->
+  <header class="zt-header" id="site-header">
+    <div class="zt-container">
+      <div class="zt-header-main">
+        <!-- Brand Logo -->
+        <a href="#/" class="zt-brand" aria-label="ZUBBY TECK Home">
+          <img src="./assets/zubby-logo.jpg" alt="ZUBBY TECK Logo" class="zt-brand-logo" />
+          <div class="zt-brand-text">
+            <span class="zt-brand-name">ZUBBY <strong>TECK</strong></span>
+            <span class="zt-brand-sub">OWERRI TECH HUB</span>
+          </div>
+        </a>
 
-      <form class="header-search-form" id="global-search-form">
-        <svg class="header-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <input
-          type="search"
-          id="global-search-input"
-          class="header-search-input"
-          placeholder="Search MacBooks, iPhones, iPads, Samsung, HP, Dell, PS5, Oraimo..."
-          autocomplete="off"
-        />
-        <button type="submit" class="header-search-submit">Search</button>
-      </form>
+        <!-- Search Form with Live Instant Suggestions -->
+        <div class="zt-search-wrap">
+          <form class="zt-search-form" id="global-search-form" role="search" autocomplete="off">
+            <input
+              type="search"
+              id="global-search-input"
+              name="q"
+              placeholder="Search iPhones, MacBooks, iPads, PS5, Samsung..."
+              aria-label="Search products"
+            />
+            <button type="submit" class="zt-search-btn" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <span>Search</span>
+            </button>
+          </form>
+          <div class="zt-search-dropdown" id="search-dropdown" hidden></div>
+        </div>
 
-      <div class="header-actions">
-        <button class="account-trigger" id="open-account-btn" aria-label="Sign In or Account">
-          <span class="account-avatar" id="header-account-avatar">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M20 21a8 8 0 0 0-16 0"></path>
+        <!-- Quick Actions: Wishlist & Cart Only -->
+        <div class="zt-quick-actions">
+          <button type="button" class="zt-qbtn" id="open-wishlist-btn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
             </svg>
-          </span>
-          <span class="account-label" id="header-account-label">Sign In</span>
-        </button>
+            <span class="zt-qbtn-label">Saved</span>
+            <span class="zt-badge" id="wishlist-count">0</span>
+          </button>
 
-        <button class="icon-btn" id="open-wishlist-btn" aria-label="Saved Wishlist">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-          </svg>
-          <span class="icon-badge hidden" id="wishlist-badge">0</span>
-        </button>
+          <button type="button" class="zt-qbtn zt-qbtn-cart" id="open-cart-btn" aria-label="Shopping Cart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+            </svg>
+            <span class="zt-qbtn-label">Cart</span>
+            <span class="zt-badge zt-badge-accent" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
 
-        <button class="icon-btn" id="open-cart-btn" aria-label="Shopping Cart">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="8" cy="21" r="1"></circle>
-            <circle cx="19" cy="21" r="1"></circle>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-          </svg>
-          <span class="icon-badge hidden" id="cart-badge">0</span>
-        </button>
-
-        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <!-- Compact Category Navigation Row (Horizontally Scrollable Pills on Mobile) -->
+      <div class="zt-nav-row">
+        <button type="button" class="zt-allcats-btn" id="mega-toggle-btn" aria-expanded="false" aria-controls="mega-menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
+          <span>Categories</span>
         </button>
+
+        <nav class="zt-nav-links" id="primary-nav" aria-label="Store Departments">
+          <a href="#/" data-route="/">Home</a>
+          <a href="#/hot-deals" data-route="/hot-deals" class="zt-nav-hot">Hot Deals</a>
+          <a href="#/iphones" data-route="/iphones">iPhones</a>
+          <a href="#/laptops" data-route="/laptops">Laptops</a>
+          <a href="#/ipads" data-route="/ipads">iPads</a>
+          <a href="#/smartphones" data-route="/smartphones">Android</a>
+          <a href="#/gaming" data-route="/gaming">PS5 Gaming</a>
+          <a href="#/audio" data-route="/audio">Audio</a>
+          <a href="#/accessories" data-route="/accessories">Chargers &amp; Hubs</a>
+          <a href="#/shop" data-route="/shop">Shop All</a>
+        </nav>
+
+        <div class="zt-nav-pickup">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Owerri Pickup</span>
+        </div>
       </div>
     </div>
 
-    <!-- Scrollable Department Navigation Bar -->
-    <nav class="dept-bar" aria-label="Store Departments">
-      <div class="container dept-bar-inner">
-        <a href="#/" class="dept-link" data-route="home">Home</a>
-        <a href="#/shop" class="dept-link" data-route="shop">All Products</a>
-        <a href="#/hot-deals" class="dept-link hot" data-route="hot-deals">Hot Deals</a>
-        <a href="#/new-arrivals" class="dept-link" data-route="new-arrivals">New Arrivals</a>
-        <a href="#/laptops" class="dept-link" data-route="laptops">Laptops</a>
-        <a href="#/iphones" class="dept-link" data-route="iphones">iPhones</a>
-        <a href="#/ipads" class="dept-link" data-route="ipads">iPads</a>
-        <a href="#/smartphones" class="dept-link" data-route="smartphones">Android</a>
-        <a href="#/gaming" class="dept-link" data-route="gaming">Gaming</a>
-        <a href="#/audio" class="dept-link" data-route="audio">Audio</a>
-        <a href="#/accessories" class="dept-link" data-route="accessories">Accessories</a>
+    <!-- Clean Mega Category Dropdown -->
+    <div class="zt-mega" id="mega-menu" hidden>
+      <div class="zt-container zt-mega-grid">
+        <div class="zt-mega-col">
+          <h4>Phones &amp; Tablets</h4>
+          <a href="#/iphones">iPhones (XS Max – 18 Pro Max)</a>
+          <a href="#/smartphones">Samsung Galaxy &amp; Redmi 5G</a>
+          <a href="#/ipads">Apple iPad Pro M4 &amp; iPad Air</a>
+        </div>
+        <div class="zt-mega-col">
+          <h4>Computers &amp; Laptops</h4>
+          <a href="#/laptops">Apple MacBook Pro &amp; Air</a>
+          <a href="#/laptops">HP EliteBook &amp; Spectre</a>
+          <a href="#/laptops">Dell XPS, Latitude &amp; Lenovo</a>
+        </div>
+        <div class="zt-mega-col">
+          <h4>Gaming &amp; Audio</h4>
+          <a href="#/gaming">PlayStation 5 Slim &amp; PS4 Pro</a>
+          <a href="#/gaming">DualSense PS5 Controllers</a>
+          <a href="#/audio">AirPods Pro, Headphones &amp; Oraimo</a>
+        </div>
+        <div class="zt-mega-col">
+          <h4>Power &amp; Accessories</h4>
+          <a href="#/accessories">65W GaN Fast Chargers</a>
+          <a href="#/accessories">MagSafe Wireless Power Banks</a>
+          <a href="#/accessories">7-in-1 USB-C Laptop Hubs</a>
+          <a href="#/shop" class="zt-mega-all">Browse All Products &rarr;</a>
+        </div>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Compact Mobile Dropdown Menu -->
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
-    <a href="#/" data-route="home">Home</a>
-    <a href="#/shop" data-route="shop">Shop</a>
-    <a href="#/hot-deals" data-route="hot-deals">Hot Deals</a>
-    <a href="#/laptops" data-route="laptops">Laptops</a>
-    <a href="#/iphones" data-route="iphones">iPhones</a>
-    <a href="#/ipads" data-route="ipads">iPads</a>
-    <a href="#/smartphones" data-route="smartphones">Android</a>
-    <a href="#/gaming" data-route="gaming">Gaming</a>
-    <a href="#/audio" data-route="audio">Audio</a>
-    <a href="#/accessories" data-route="accessories">Accessories</a>
-    <a href="#/about" data-route="about">About</a>
-  </nav>
+  <!-- Main Single-Page App Root -->
+  <main id="app-root" class="zt-main"></main>
 
-  <!-- Main SPA View Outlet -->
-  <main id="app-root"></main>
-
-  <!-- Global Dark Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#/" class="brand-wordmark" style="margin-bottom: 12px; color: #ffffff;">
-            <span class="brand-dot" aria-hidden="true"></span>
-            ZUBBY<span class="accent" style="color: #fb923c;">TECK</span>
-          </a>
-          <p style="font-size: 0.87rem; color: #9aa7bd; max-width: 340px; margin-bottom: 14px;">
-            Zubby Teck is your trusted Nigerian store for clean Brand New and UK Used laptops, original iPhones, Apple iPads, Samsung flagships, PlayStation consoles, audio, and accessories.
+  <!-- Clean Dark Store Footer -->
+  <footer class="zt-footer">
+    <div class="zt-container">
+      <div class="zt-footer-grid">
+        <div class="zt-footer-brand">
+          <div class="zt-footer-logo-row">
+            <img src="./assets/zubby-logo.jpg" alt="ZUBBY TECK" class="zt-footer-logo" />
+            <span>ZUBBY <strong>TECK</strong></span>
+          </div>
+          <p class="zt-footer-about">
+            Your trusted destination for authentic Brand New and clean UK Used iPhones, Android flagships, MacBooks, HP &amp; Dell laptops, iPads, PlayStation consoles, and everyday charging essentials.
           </p>
-          <a href="#/about" style="color: #ffffff; font-weight: 700; font-size: 0.86rem; text-decoration: underline;">About Zubby Teck →</a>
+          <a href="https://wa.me/2349013007188?text=Hello%20ZUBBY%20TECK%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="zt-footer-wa-pill">
+            Chat on WhatsApp &bull; 09013007188
+          </a>
         </div>
 
-        <div>
-          <h4 class="footer-heading">Shop Categories</h4>
-          <div class="footer-links">
-            <a href="#/laptops">MacBooks &amp; Laptops</a>
-            <a href="#/iphones">Apple iPhones</a>
-            <a href="#/ipads">Apple iPads</a>
-            <a href="#/smartphones">Android Smartphones</a>
-            <a href="#/gaming">Gaming &amp; PlayStation</a>
-            <a href="#/audio">Audio &amp; Earbuds</a>
-            <a href="#/accessories">Accessories</a>
-          </div>
+        <div class="zt-footer-col">
+          <h4>Departments</h4>
+          <a href="#/iphones">iPhones</a>
+          <a href="#/laptops">MacBooks &amp; Laptops</a>
+          <a href="#/ipads">iPads</a>
+          <a href="#/smartphones">Android Smartphones</a>
+          <a href="#/gaming">PlayStation &amp; Gaming</a>
+          <a href="#/audio">AirPods &amp; Audio</a>
+          <a href="#/accessories">Chargers &amp; Hubs</a>
         </div>
 
-        <div>
-          <h4 class="footer-heading">Customer Care</h4>
-          <div class="footer-links">
-            <a href="#/hot-deals">Hot Deals</a>
-            <a href="#/new-arrivals">New Arrivals</a>
-            <a href="#/checkout">Checkout &amp; Pickup</a>
-            <a href="#/about">Pay on Delivery (Owerri)</a>
-            <a href="#/about">FAQs &amp; Support</a>
-          </div>
+        <div class="zt-footer-col">
+          <h4>Quick Links</h4>
+          <a href="#/">Home</a>
+          <a href="#/hot-deals">Hot Deals</a>
+          <a href="#/shop">Shop All Products</a>
+          <a href="#/checkout">Checkout</a>
         </div>
 
-        <div>
-          <h4 class="footer-heading">Contact Zubby Teck</h4>
-          <span class="footer-contact-item">
-            <strong>Office Phone Number:</strong>
-            <a href="tel:+2348144158418">08144158418</a>
-          </span>
-          <span class="footer-contact-item">
-            <strong>WhatsApp Orders:</strong>
-            <a href="https://wa.me/2349013007188" target="_blank" rel="noopener">09013007188</a>
-          </span>
-          <span class="footer-contact-item">
-            <strong>Email:</strong>
-            <a href="mailto:Zubbyzdx@gmail.com">Zubbyzdx@gmail.com</a>
-          </span>
-          <span class="footer-contact-item">
-            <strong>Store Pickup:</strong> Zubby Teck Store, Owerri
-          </span>
+        <div class="zt-footer-col">
+          <h4>Contact &amp; Pickup</h4>
+          <ul class="zt-contact-list">
+            <li><strong>Office Phone Number:</strong> <a href="tel:+2348144158418">08144158418</a></li>
+            <li><strong>WhatsApp Orders:</strong> <a href="https://wa.me/2349013007188" target="_blank" rel="noopener">09013007188</a></li>
+            <li><strong>Email:</strong> <a href="mailto:Zubbyzdx@gmail.com">Zubbyzdx@gmail.com</a></li>
+            <li><strong>Store Pickup:</strong> Zubby Teck Store, Owerri</li>
+          </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 ZUBBY TECK. All Rights Reserved.</span>
-        <span class="digimadi-credit">Crafted by <span>digimadi.media</span></span>
+      <div class="zt-footer-bottom">
+        <p>&copy; 2026 ZUBBY TECK. All Rights Reserved.</p>
+        <p class="zt-credit">Crafted by <strong>digimadi.media</strong></p>
       </div>
     </div>
   </footer>
 
-  <!-- Persistent Floating Green WhatsApp Button (Follows User Everywhere -> 09013007188) -->
+  <!-- Slide-out Cart Drawer -->
+  <div class="zt-drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="zt-drawer" id="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="zt-drawer-head">
+      <h3>Your Cart <span id="drawer-cart-count">(0)</span></h3>
+      <button type="button" class="zt-icon-close" id="close-cart-btn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="zt-drawer-body" id="cart-drawer-body"></div>
+    <div class="zt-drawer-foot" id="cart-drawer-foot"></div>
+  </aside>
+
+  <!-- Slide-out Wishlist Drawer -->
+  <aside class="zt-drawer" id="wishlist-drawer" aria-label="Saved Items" aria-hidden="true">
+    <div class="zt-drawer-head">
+      <h3>Saved Items <span id="drawer-wish-count">(0)</span></h3>
+      <button type="button" class="zt-icon-close" id="close-wishlist-btn" aria-label="Close saved items">&times;</button>
+    </div>
+    <div class="zt-drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <!-- Toast Notification Stack -->
+  <div class="zt-toast-root" id="toast-root" aria-live="polite"></div>
+
+  <!-- Persistent Floating Green WhatsApp Button -->
   <a
-    href="https://wa.me/2349013007188?text=Hello%20Zubby%20Teck%2C%20I%20would%20like%20to%20order%20from%20your%20store."
+    href="https://wa.me/2349013007188?text=Hello%20ZUBBY%20TECK%2C%20I%20need%20help%20choosing%20a%20device."
     target="_blank"
     rel="noopener"
-    class="floating-wa"
-    aria-label="Chat with Zubby Teck on WhatsApp (09013007188)"
-    title="WhatsApp Zubby Teck · 09013007188"
+    class="zt-wa-float"
+    aria-label="Order via WhatsApp 09013007188"
+    title="Chat with ZUBBY TECK on WhatsApp (09013007188)"
   >
-    <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.13L2 22l5.04-1.5A9.95 9.95 0 1 0 12.03 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .42-.07.66.5.24.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.41Z"/>
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.31.6 4.56 1.74 6.54L3 29l6.65-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm0 23.62c-2.07 0-4.1-.56-5.86-1.61l-.42-.25-3.95 1.03 1.05-3.85-.27-.44a10.57 10.57 0 0 1-1.62-5.5C4.94 9.91 9.91 4.94 16.01 4.94S27.06 9.91 27.06 16s-4.96 10.62-11.05 10.62zm6.06-7.95c-.33-.17-1.97-.97-2.27-1.08-.31-.11-.53-.17-.75.17-.22.33-.86 1.08-1.05 1.3-.19.22-.39.25-.72.08-.33-.17-1.4-.52-2.67-1.65-.99-.88-1.66-1.97-1.85-2.3-.19-.33-.02-.51.15-.67.15-.15.33-.39.5-.58.17-.19.22-.33.33-.56.11-.22.06-.42-.03-.58-.08-.17-.75-1.81-1.03-2.48-.27-.65-.55-.56-.75-.57h-.64c-.22 0-.58.08-.89.42-.31.33-1.17 1.14-1.17 2.78s1.2 3.23 1.36 3.45c.17.22 2.35 3.6 5.71 5.05.8.35 1.42.55 1.91.71.8.25 1.53.22 2.11.13.64-.1 1.97-.81 2.25-1.59.28-.78.28-1.45.19-1.59-.08-.14-.31-.22-.64-.39z"/>
     </svg>
+    <span class="zt-wa-label">WhatsApp</span>
   </a>
-
-  <!-- Backdrop Overlay -->
-  <div class="overlay" id="overlay"></div>
-
-  <!-- Slide-Over Cart Drawer -->
-  <aside class="drawer" id="cart-drawer" aria-label="Your Cart">
-    <div class="drawer-header">
-      <h3 style="font-size: 1.12rem; font-weight: 800;">Your Cart</h3>
-      <button class="icon-btn" id="close-cart-btn" aria-label="Close Cart">✕</button>
-    </div>
-    <div class="drawer-body" id="cart-drawer-body"></div>
-    <div class="drawer-footer" id="cart-drawer-footer"></div>
-  </aside>
-
-  <!-- Slide-Over Wishlist Drawer -->
-  <aside class="drawer" id="wishlist-drawer" aria-label="Saved Devices">
-    <div class="drawer-header">
-      <h3 style="font-size: 1.12rem; font-weight: 800;">Saved Devices</h3>
-      <button class="icon-btn" id="close-wishlist-btn" aria-label="Close Wishlist">✕</button>
-    </div>
-    <div class="drawer-body" id="wishlist-drawer-body"></div>
-  </aside>
-
-  <!-- Account / Sign In / Google / Facebook / Forgot Password Modal -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true">
-    <div class="modal-card" id="modal-card"></div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
 
   <script src="./theme.js"></script>
   <script src="./data.js"></script>

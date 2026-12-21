@@ -5,8 +5,8 @@
  * - First visit ever: Light Theme (Crisp White)
  * - Leaving the site / closing browser / switching away on phone & returning:
  *   Automatically alternates White -> Black -> White -> Black on every return!
- * - Zero manual toggle required; dispatches 'zubby:themechange' so the 3D Hero
- *   lighting and backdrop adapt instantaneously alongside the UI.
+ * - Zero manual toggle required; dispatches 'zubby:themechange' so UI components
+ *   adapt instantaneously alongside the page theme.
  */
 
 (function initZubbyAutoTheme() {
