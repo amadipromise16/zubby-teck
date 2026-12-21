@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>ZUBBY TECK — Computers, Gadgets &amp; Communication Service | Owerri</title>
-  <meta name="description" content="ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE in Owerri (No. 1 & No. 5 Tetlow Road). Authentic iPhones, Samsung, Google Pixel, MacBooks, HP & Dell laptops, iPads, PlayStation & Accessories." />
+  <meta name="description" content="ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE in Owerri (No. 1 & No. 5 Tetlow Road). Authentic iPhones, Samsung, Google Pixel, Tecno, Infinix, MacBooks, HP, Dell, Lenovo laptops, iPads, PlayStation & Accessories." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,13 +18,12 @@
   <!-- Clean Minimal White Sticky Header -->
   <header class="zt-header" id="site-header">
     <div class="zt-container zt-header-row">
-      <!-- Brand Logo & Name Only -->
       <a href="#/" class="zt-brand" aria-label="ZUBBY TECK Home">
         <img src="./assets/zubby-logo.jpg" alt="ZUBBY TECK Logo" class="zt-brand-logo" />
         <span class="zt-brand-name">ZUBBY <strong>TECK</strong></span>
       </a>
 
-      <!-- Desktop Inline Navigation (Exact 7 Pages) -->
+      <!-- Desktop Inline Navigation -->
       <nav class="zt-desktop-nav" id="desktop-nav" aria-label="Primary Navigation">
         <a href="#/" data-route="/">Home</a>
         <a href="#/shop" data-route="/shop">Shop</a>
@@ -32,10 +31,12 @@
         <a href="#/laptops" data-route="/laptops">Mac &amp; Laptops</a>
         <a href="#/audio" data-route="/audio">Audio</a>
         <a href="#/gaming" data-route="/gaming">Gaming</a>
+        <a href="#/brands" data-route="/brands">Brands</a>
         <a href="#/about" data-route="/about">About</a>
+        <a href="#/help" data-route="/help">Need Help</a>
       </nav>
 
-      <!-- Compact Icon Actions: Search, Heart, Cart, Account, Hamburger -->
+      <!-- Compact Icon Actions -->
       <div class="zt-icon-bar">
         <button type="button" class="zt-icon-btn" id="toggle-search-btn" aria-label="Search products" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,7 +79,7 @@
       </div>
     </div>
 
-    <!-- Collapsible Search Bar Overlay (Opens Only When Search Icon Is Tapped) -->
+    <!-- Collapsible Search Bar Panel -->
     <div class="zt-search-panel" id="search-panel" hidden>
       <div class="zt-container zt-search-panel-inner">
         <form class="zt-search-form" id="global-search-form" role="search" autocomplete="off">
@@ -112,7 +113,7 @@
           </div>
           <p class="zt-footer-company">ZUBBY TECK COMPUTERS GADGET &amp; COMMUNICATION SERVICE</p>
           <p class="zt-footer-about">
-            Trusted destination in Owerri for authentic Brand New and clean UK Used iPhones, Samsung Galaxy, Google Pixel, MacBooks, HP &amp; Dell laptops, iPads, PlayStation &amp; accessories.
+            Trusted destination in Owerri for authentic Brand New and clean UK Used iPhones, Samsung Galaxy, Google Pixel, Tecno, Infinix, MacBooks, HP, Dell &amp; Lenovo laptops, iPads, PlayStation &amp; accessories.
           </p>
           <a href="https://wa.me/2349013007188?text=Hello%20ZUBBY%20TECK%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="zt-footer-wa-pill">
             Chat on WhatsApp &bull; 09013007188
@@ -127,13 +128,16 @@
           <a href="#/laptops">Mac &amp; Laptops</a>
           <a href="#/audio">Audio</a>
           <a href="#/gaming">Gaming</a>
+          <a href="#/brands">Brands</a>
           <a href="#/about">About &amp; Map</a>
         </div>
 
         <div class="zt-footer-col">
-          <h4>Categories</h4>
-          <a href="#/smartphones">Android &amp; Google Pixel</a>
-          <a href="#/ipads">Apple iPads</a>
+          <h4>Support &amp; Orders</h4>
+          <a href="#/help">Need Help?</a>
+          <a href="#/track">Track Your Order</a>
+          <a href="#/smartphones">Android &amp; Pixel</a>
+          <a href="#/ipads">iPads &amp; Tablets</a>
           <a href="#/accessories">Chargers &amp; Hubs</a>
           <a href="#/checkout">Checkout</a>
         </div>
@@ -160,8 +164,8 @@
   <!-- Shared Backdrop -->
   <div class="zt-backdrop" id="drawer-backdrop" hidden></div>
 
-  <!-- Slide-out Navigation Menu Drawer (Hamburger ☰) -->
-  <aside class="zt-drawer zt-drawer-left" id="menu-drawer" aria-label="Site Menu" aria-hidden="true">
+  <!-- Sleek Floating Right-Side Navigation Drawer (Hamburger ☰) -->
+  <aside class="zt-drawer zt-menu-floating" id="menu-drawer" aria-label="Site Menu" aria-hidden="true">
     <div class="zt-drawer-head">
       <div class="zt-brand">
         <img src="./assets/zubby-logo.jpg" alt="ZUBBY TECK" class="zt-brand-logo" style="width:32px;height:32px;" />
@@ -169,21 +173,36 @@
       </div>
       <button type="button" class="zt-icon-close" id="close-menu-btn" aria-label="Close menu">&times;</button>
     </div>
-    <nav class="zt-mobile-menu-links" id="mobile-menu-links" aria-label="Pages">
-      <a href="#/" data-route="/">Home</a>
-      <a href="#/shop" data-route="/shop">Shop</a>
-      <a href="#/iphones" data-route="/iphones">iPhones</a>
-      <a href="#/laptops" data-route="/laptops">Mac &amp; Laptops</a>
-      <a href="#/audio" data-route="/audio">Audio</a>
-      <a href="#/gaming" data-route="/gaming">Gaming</a>
-      <a href="#/about" data-route="/about">About</a>
-    </nav>
-    <div class="zt-mobile-menu-extra">
-      <div class="zt-menu-section-lbl">More Departments</div>
-      <a href="#/smartphones" class="zt-menu-sublink">Android &amp; Google Pixel</a>
-      <a href="#/ipads" class="zt-menu-sublink">Apple iPads</a>
-      <a href="#/accessories" class="zt-menu-sublink">Chargers &amp; Hubs</a>
-      <button type="button" class="zt-btn-orange" id="menu-auth-btn" style="width:100%;margin-top:14px;">Sign In / Create Account</button>
+
+    <div class="zt-menu-scroll">
+      <nav class="zt-mobile-menu-links" id="mobile-menu-links" aria-label="Pages">
+        <a href="#/" data-route="/"><span>Home</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/shop" data-route="/shop"><span>Shop</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/iphones" data-route="/iphones"><span>iPhones</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/laptops" data-route="/laptops"><span>Mac &amp; Laptops</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/audio" data-route="/audio"><span>Audio</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/gaming" data-route="/gaming"><span>Gaming</span><span class="zt-m-chev">&rsaquo;</span></a>
+        <a href="#/about" data-route="/about"><span>About</span><span class="zt-m-chev">&rsaquo;</span></a>
+      </nav>
+
+      <div class="zt-menu-utility">
+        <a href="#/brands" data-route="/brands" class="zt-menu-pill-link">
+          <span>Brands</span>
+          <span class="zt-m-chev">&rsaquo;</span>
+        </a>
+        <a href="#/help" data-route="/help" class="zt-menu-pill-link">
+          <span>Need Help?</span>
+          <span class="zt-m-chev">&rsaquo;</span>
+        </a>
+        <a href="#/track" data-route="/track" class="zt-menu-pill-link">
+          <span>Track Your Order</span>
+          <span class="zt-m-chev">&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="zt-menu-foot">
+      <button type="button" class="zt-btn-orange" id="menu-auth-btn" style="width:100%;">Sign In / Create Account</button>
     </div>
   </aside>
 

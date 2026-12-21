@@ -1,7 +1,7 @@
 /**
  * ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE
- * Curated Nigerian Tech Store Catalog (37 Unique Products — Zero Duplicate Thumbnails)
- * Cross-checked Nigerian Naira (₦) Pricing · Includes iPhones, Samsung, Google Pixel, MacBooks, Laptops, iPads, PS5, Audio & Chargers
+ * Curated Nigerian Tech Store Catalog (46 Unique Products across 13 Brands — Zero Duplicate Thumbnails)
+ * Cross-checked Nigerian Naira (₦) Pricing with Discounted Sale & Cancelled Original Prices
  */
 
 window.ZUBBY_STORE = {
@@ -105,18 +105,21 @@ window.ZUBBY_HERO_SLIDES = [
   }
 ];
 
-/* Curated 10 Homepage Showcase IDs — 1 signature item per type with quick Arrow (→) to its full department */
-window.ZUBBY_HOME_SHOWCASE_IDS = [
-  'iphone-18-pro-max',
-  'macbook-pro-m4',
-  'samsung-s25-ultra',
-  'google-pixel-8-pro',
-  'dell-latitude-7430',
-  'hp-elitebook-840',
-  'ipad-pro-m4',
-  'ps5-slim-1tb',
-  'airpods-pro-3',
-  'gan-charger-65w'
+/* Official Brand Directory Metadata (13 Authentic Tech Brands) */
+window.ZUBBY_BRANDS = [
+  { name: 'Apple', tagline: 'iPhones, MacBooks, iPads & AirPods', image: './assets/iphone-18-pro-max.jpg' },
+  { name: 'Samsung', tagline: 'Galaxy Ultra, Z Flip & A-Series', image: './assets/samsung-s25-ultra.jpg' },
+  { name: 'Google', tagline: 'Google Pixel AI Flagships', image: './assets/google-pixel-8-pro.jpg' },
+  { name: 'HP', tagline: 'EliteBook, Spectre x360 & Pavilion', image: './assets/hp-pavilion-15.jpg' },
+  { name: 'Dell', tagline: 'XPS & Latitude Business Laptops', image: './assets/dell-latitude-5420.jpg' },
+  { name: 'Lenovo', tagline: 'ThinkPad X1 & 300e 2-in-1 Laptops', image: './assets/lenovo-thinkpad.jpg' },
+  { name: 'ASUS', tagline: 'ROG Zephyrus RTX Gaming Laptops', image: './assets/asus-rog-gaming.jpg' },
+  { name: 'Xiaomi', tagline: 'Redmi Note 5G & Redmi Pad Tablets', image: './assets/redmi-note-14-pro.jpg' },
+  { name: 'Tecno', tagline: 'Spark Series Everyday Smartphones', image: './assets/tecno-spark-50.jpg' },
+  { name: 'Infinix', tagline: 'Smart HD Big-Battery Phones', image: './assets/infinix-smart-20.jpg' },
+  { name: 'Sony', tagline: 'PlayStation 5, PS4 Pro & ANC Audio', image: './assets/ps5-slim-photo.jpg' },
+  { name: 'Oraimo', tagline: 'FreePods ANC & 65W GaN Chargers', image: './assets/oraimo-freepods-photo.jpg' },
+  { name: 'itel', tagline: 'BudsAce Wireless Audio Essentials', image: './assets/itel-budsace-photo.jpg' }
 ];
 
 /* Default Verified Customer Reviews (merged cleanly with user-submitted reviews in localStorage) */
@@ -296,6 +299,72 @@ window.ZUBBY_PRODUCTS = [
       Warranty: '12 Months Store Warranty'
     },
     description: 'Compact Pro power in Pearl White Titanium with crisp 6.3-inch ProMotion display and flagship camera versatility.'
+  },
+  {
+    id: 'iphone-17-air',
+    name: 'Apple iPhone 17 Air',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '256GB • Starlight Silver • Ultra-Thin',
+    price: 1248000,
+    originalPrice: 1360000,
+    rating: 4.9,
+    reviews: 27,
+    badge: 'New',
+    badgeType: 'blue',
+    storages: ['256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '256GB': 0, '512GB': 180000 },
+    colors: ['Starlight Silver', 'Midnight Titanium'],
+    colorImages: {
+      'Starlight Silver': './assets/iphone-17-air.jpg',
+      'Midnight Titanium': './assets/iphone-18-pro-max.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.80,
+    image: './assets/iphone-17-air.jpg',
+    specs: {
+      Display: '6.6" Super Retina XDR 120Hz OLED',
+      Design: 'Ultra-Thin Titanium Frame (5.6mm Slim)',
+      Chip: 'Apple A19 Chip',
+      Camera: '48MP Fusion Camera System',
+      Network: '5G Factory Unlocked'
+    },
+    description: 'Apple’s slimmest iPhone ever in Starlight Silver — featherlight titanium build with flagship A19 speed and all-day battery.'
+  },
+  {
+    id: 'iphone-16-standard',
+    name: 'Apple iPhone 16',
+    brand: 'Apple',
+    category: 'iphones',
+    subtitle: '128GB • Ultramarine Blue • A18',
+    price: 1046000,
+    originalPrice: 1145000,
+    rating: 4.9,
+    reviews: 44,
+    badge: 'Popular',
+    badgeType: 'blue',
+    storages: ['128GB', '256GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 125000 },
+    colors: ['Ultramarine Blue', 'Natural Titanium'],
+    colorImages: {
+      'Ultramarine Blue': './assets/iphone-16-blue.jpg',
+      'Natural Titanium': './assets/iphone-16-pro.jpg'
+    },
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.79,
+    image: './assets/iphone-16-blue.jpg',
+    specs: {
+      Display: '6.1" Super Retina XDR Dynamic Island',
+      Chip: 'Apple A18 Chip (8GB RAM)',
+      Camera: '48MP Vertical Dual Fusion + Camera Control',
+      Port: 'USB-C Fast Charging + MagSafe',
+      Network: '5G Factory Unlocked'
+    },
+    description: 'Vibrant Ultramarine Blue iPhone 16 featuring Apple A18 speed, Camera Control button, and sharp spatial video capture.'
   },
   {
     id: 'iphone-16-pro-max',
@@ -734,6 +803,62 @@ window.ZUBBY_PRODUCTS = [
     },
     description: 'Curved 1.5K AMOLED display, 200MP OIS camera, and rapid 45W charging — crisp everyday Android performance.'
   },
+  {
+    id: 'tecno-spark-50',
+    name: 'Tecno Spark 50 (128GB)',
+    brand: 'Tecno',
+    category: 'smartphones',
+    subtitle: '128GB • Glitter Gold • 5000mAh',
+    price: 247000,
+    originalPrice: 278000,
+    rating: 4.7,
+    reviews: 52,
+    badge: 'Best Value',
+    badgeType: 'hot',
+    storages: ['128GB', '256GB'],
+    defaultStorage: '128GB',
+    storageDelta: { '128GB': 0, '256GB': 38000 },
+    colors: ['Glitter Gold'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/tecno-spark-50.jpg',
+    specs: {
+      Display: '6.67" 120Hz Hole-Punch HD+ Display',
+      Memory: '4GB/8GB Extended RAM • 128GB Storage',
+      Camera: '50MP Dual AI Rear Camera + Dual Flash Selfie',
+      Battery: '5,000mAh All-Day Battery + Type-C Fast Charge',
+      Warranty: '12 Months Official Carlcare Warranty'
+    },
+    description: 'Sleek Glitter Gold Tecno Spark 50 with smooth 120Hz display, big 5000mAh battery, and crisp everyday cameras.'
+  },
+  {
+    id: 'infinix-smart-20',
+    name: 'Infinix Smart 20 HD (64GB)',
+    brand: 'Infinix',
+    category: 'smartphones',
+    subtitle: '64GB • Emerald Mint • 5000mAh',
+    price: 165000,
+    originalPrice: 188000,
+    rating: 4.6,
+    reviews: 47,
+    badge: 'Budget Hit',
+    badgeType: 'blue',
+    storages: ['64GB', '128GB'],
+    defaultStorage: '64GB',
+    storageDelta: { '64GB': 0, '128GB': 25000 },
+    colors: ['Emerald Mint'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/infinix-smart-20.jpg',
+    specs: {
+      Display: '6.67" 90Hz Punch-Hole Vivid Screen',
+      Memory: '64GB Storage • Expandable microSD',
+      Battery: '5,000mAh Long-Lasting Battery + USB-C',
+      Audio: 'DTS Boost Loud Stereo Sound',
+      Condition: 'Brand New Sealed Retail Box'
+    },
+    description: 'Vibrant Emerald Mint Infinix Smart 20 HD built for students and everyday reliability with huge battery endurance.'
+  },
 
   /* ======================= 3. MACBOOKS & LAPTOPS (8 Unique Models / 8 Unique Photos) ======================= */
   {
@@ -975,6 +1100,121 @@ window.ZUBBY_PRODUCTS = [
     },
     description: 'Clean silver aluminum HP EliteBook 840 G8 with Bang & Olufsen audio, backlit keyboard, and verified strong battery health.'
   },
+  {
+    id: 'hp-pavilion-15',
+    name: 'HP Pavilion 15 Core i5 (512GB SSD)',
+    brand: 'HP',
+    category: 'laptops',
+    subtitle: '8GB RAM • 512GB SSD • 15.6" FHD',
+    price: 920000,
+    originalPrice: 998000,
+    rating: 4.8,
+    reviews: 33,
+    badge: 'Popular',
+    badgeType: 'blue',
+    storages: ['512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '512GB': 0, '1TB': 95000 },
+    colors: ['Natural Silver'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.72,
+    image: './assets/hp-pavilion-15.jpg',
+    specs: {
+      Display: '15.6" Full HD Micro-Edge Anti-Glare',
+      Processor: 'Intel Core i5 Quad-Core / 12th Gen',
+      Memory: '8GB / 16GB DDR4 • 512GB NVMe SSD',
+      Keyboard: 'Full-Size Keyboard with Numeric Keypad',
+      OS: 'Windows 11 Home Activated'
+    },
+    description: 'Dependable 15.6-inch HP Pavilion 15 with full numeric keypad, slim bezels, and fast SSD boot times for office and study.'
+  },
+  {
+    id: 'hp-elitebook-x360',
+    name: 'HP EliteBook x360 1030 G8 (Core i7)',
+    brand: 'HP',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • 360° Touch',
+    price: 580000,
+    originalPrice: 645000,
+    rating: 4.9,
+    reviews: 39,
+    badge: '360° Touch',
+    badgeType: 'hot',
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '256GB': -50000, '512GB': 0, '1TB': 95000 },
+    colors: ['CNC Silver'],
+    conditions: ['UK Used', 'Brand New'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.48,
+    image: './assets/hp-elitebook-x360.jpg',
+    specs: {
+      Display: '13.3" FHD 360° Flip Touchscreen (Corning Gorilla Glass)',
+      Processor: 'Intel Core i7 11th Gen vPro',
+      Memory: '16GB RAM • 512GB Fast NVMe SSD',
+      Security: 'Face ID IR Camera + Fingerprint Sensor',
+      Extras: 'Backlit Keyboard + Original USB-C Charger'
+    },
+    description: 'Premium CNC aluminum 2-in-1 convertible EliteBook x360 — folds cleanly into tablet or tent mode for presentations and creative work.'
+  },
+  {
+    id: 'dell-latitude-5420',
+    name: 'Dell Latitude 5420 Core i5 (16GB/512GB)',
+    brand: 'Dell',
+    category: 'laptops',
+    subtitle: '16GB RAM • 512GB SSD • 14" FHD',
+    price: 495000,
+    originalPrice: 552000,
+    rating: 4.8,
+    reviews: 57,
+    badge: 'Best Seller',
+    badgeType: 'hot',
+    storages: ['256GB', '512GB', '1TB'],
+    defaultStorage: '512GB',
+    storageDelta: { '256GB': -45000, '512GB': 0, '1TB': 95000 },
+    colors: ['Titanium Silver'],
+    conditions: ['UK Used'],
+    defaultCondition: 'UK Used',
+    image: './assets/dell-latitude-5420.jpg',
+    specs: {
+      Display: '14" Full HD Anti-Glare IPS Display',
+      Processor: 'Intel Core i5 11th Gen (Quad-Core)',
+      Memory: '16GB DDR4 RAM • 512GB PCIe NVMe SSD',
+      Ports: '2x Thunderbolt 4 USB-C, HDMI, RJ-45 Ethernet',
+      Extras: 'Backlit Keyboard + Verified Strong Battery'
+    },
+    description: 'Rock-solid Titanium Silver Dell Latitude 5420 packed with 16GB RAM and 512GB SSD — built for coding, accounting, and heavy multitasking.'
+  },
+  {
+    id: 'lenovo-300e-2in1',
+    name: 'Lenovo 300e 2-in-1 Touch Student Laptop',
+    brand: 'Lenovo',
+    category: 'laptops',
+    subtitle: '4GB RAM • 64GB SSD • 11.6" Touch',
+    price: 330000,
+    originalPrice: 375000,
+    rating: 4.7,
+    reviews: 28,
+    badge: 'Student Deal',
+    badgeType: 'blue',
+    storages: ['64GB', '128GB'],
+    defaultStorage: '64GB',
+    storageDelta: { '64GB': 0, '128GB': 35000 },
+    colors: ['Matte Black'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'Brand New',
+    ukUsedFactor: 0.72,
+    image: './assets/lenovo-300e.jpg',
+    specs: {
+      Display: '11.6" HD IPS 360° Touchscreen',
+      Processor: 'Intel Celeron N4120 Quad-Core',
+      Memory: '4GB RAM • 64GB/128GB Flash SSD',
+      Durability: 'Rugged Spill-Resistant School & Travel Build',
+      OS: 'Windows 10 / 11 Pro Ready'
+    },
+    description: 'Compact rugged 2-in-1 touchscreen laptop tailored for students, online classes, documents, and everyday browsing.'
+  },
 
   /* ======================= 4. IPADS (2 Unique Models / 2 Unique Photos) ======================= */
   {
@@ -1042,6 +1282,34 @@ window.ZUBBY_PRODUCTS = [
       Support: 'Apple Pencil Pro Compatible'
     },
     description: 'Fast, lightweight M3 iPad Air ideal for students, digital artists, remote work, and crystal-clear entertainment.'
+  },
+  {
+    id: 'redmi-pad-2',
+    name: 'Xiaomi Redmi Pad 2 (9.7" 4G Tablet)',
+    brand: 'Xiaomi',
+    category: 'ipads',
+    subtitle: '64GB • Graphite Gray • Folio Cover',
+    price: 283000,
+    originalPrice: 318000,
+    rating: 4.8,
+    reviews: 31,
+    badge: '4G + Cover',
+    badgeType: 'blue',
+    storages: ['64GB', '128GB'],
+    defaultStorage: '64GB',
+    storageDelta: { '64GB': 0, '128GB': 45000 },
+    colors: ['Graphite Gray'],
+    conditions: ['Brand New'],
+    defaultCondition: 'Brand New',
+    image: './assets/redmi-pad-2.jpg',
+    specs: {
+      Display: '9.7" Eye-Care Vivid Full HD Screen',
+      Connectivity: '4G LTE SIM Slot + Dual-Band Wi-Fi',
+      Battery: '7,600mAh Marathon Battery',
+      Included: 'Protective Folio Stand Cover Included',
+      Audio: 'Quad Dolby Stereo Speakers'
+    },
+    description: 'Sleek metal-body Xiaomi Redmi Pad 2 with 4G SIM support, protective folio cover, and 7,600mAh battery for study and streaming.'
   },
 
   /* ======================= 5. PLAYSTATION & GAMING (3 Unique Models / 3 Unique Photos) ======================= */

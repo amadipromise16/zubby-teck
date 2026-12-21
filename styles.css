@@ -122,14 +122,15 @@ button, input, select, textarea {
 .zt-desktop-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .zt-desktop-nav a {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
   padding: 6px 2px;
+  white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color 0.16s ease, border-color 0.16s ease;
 }
@@ -809,11 +810,37 @@ button, input, select, textarea {
   text-overflow: ellipsis;
 }
 
-.zt-mcard-price {
+.zt-mcard-price-row {
   margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.zt-mcard-price {
   font-size: 13.5px;
   font-weight: 800;
   color: var(--text);
+}
+
+.zt-mcard-old {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.zt-pct-pill {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 800;
 }
 
 .zt-card-atc {
@@ -1877,13 +1904,6 @@ button, input, select, textarea {
   box-shadow: var(--shadow-lg);
 }
 
-.zt-drawer-left {
-  right: auto;
-  left: 0;
-  width: min(310px, 86vw);
-  transform: translateX(-105%);
-}
-
 .zt-drawer.open {
   transform: translateX(0);
 }
@@ -1914,46 +1934,320 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
+/* Floating Sleek Right-Side Navigation Drawer (Modern UI/UX) */
+.zt-drawer.zt-menu-floating {
+  top: 10px;
+  bottom: 10px;
+  right: 10px;
+  left: auto;
+  height: auto;
+  width: min(315px, calc(100vw - 20px));
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  transform: translateX(calc(100% + 24px));
+  overflow: hidden;
+}
+
+.zt-drawer.zt-menu-floating.open {
+  transform: translateX(0);
+}
+
+.zt-menu-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+}
+
 .zt-mobile-menu-links {
   display: flex;
   flex-direction: column;
-  padding: 10px 14px;
+  gap: 3px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 
-.zt-mobile-menu-links a {
-  padding: 12px 12px;
-  border-radius: 10px;
-  font-size: 15px;
+.zt-mobile-menu-links a,
+.zt-menu-pill-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text);
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
 }
 
 .zt-mobile-menu-links a:hover,
-.zt-mobile-menu-links a.active {
+.zt-mobile-menu-links a.active,
+.zt-menu-pill-link:hover,
+.zt-menu-pill-link.active {
   background: var(--primary-soft);
   color: var(--primary);
 }
 
-.zt-mobile-menu-extra {
-  padding: 14px 16px;
+.zt-m-chev {
+  font-size: 18px;
+  opacity: 0.45;
+  line-height: 1;
 }
 
-.zt-menu-section-lbl {
+.zt-menu-utility {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.zt-menu-pill-link {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.zt-menu-foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+/* ==========================================================================
+   BRANDS DIRECTORY, NEED HELP ACCORDION & ORDER TRACKER TIMELINE
+   ========================================================================== */
+.zt-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.zt-brand-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.zt-brand-card:hover,
+.zt-brand-card.active {
+  border-color: var(--primary);
+  background: #f8fbff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.zt-brand-card-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--stage);
+  padding: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zt-brand-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.zt-brand-card h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.zt-brand-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.zt-brand-count {
+  display: inline-block;
+  margin-top: 4px;
   font-size: 11px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: 6px;
+  color: var(--primary);
 }
 
-.zt-menu-sublink {
+/* Need Help Page */
+.zt-help-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.zt-help-tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: all 0.16s ease;
   display: block;
-  padding: 8px 6px;
+}
+
+.zt-help-tile:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.zt-help-tile h3 {
+  margin: 8px 0 4px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.zt-help-tile p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.zt-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.zt-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zt-faq-q {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.zt-faq-a {
+  padding: 0 16px 14px;
   font-size: 13.5px;
-  font-weight: 600;
   color: var(--text-secondary);
+  line-height: 1.55;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+/* Order Tracker Timeline */
+.zt-track-box {
+  max-width: 720px;
+  margin: 18px auto 0;
+}
+
+.zt-track-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.zt-track-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  outline: none;
+}
+
+.zt-track-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.zt-timeline {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  position: relative;
+}
+
+.zt-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+}
+
+.zt-step.done {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.zt-step.current {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.zt-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zt-step.done .zt-step-dot { background: #16a34a; }
+.zt-step.current .zt-step-dot { background: var(--primary); }
+
+.zt-step h4 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.zt-step p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.zt-delivered-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #dcfce7;
+  border: 1.5px solid #22c55e;
+  color: #166534;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 14px;
 }
 
 .zt-drawer-body {
@@ -2515,6 +2809,10 @@ button, input, select, textarea {
   .zt-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .zt-brands-grid,
+  .zt-help-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
@@ -2667,6 +2965,25 @@ button, input, select, textarea {
   .zt-form-grid,
   .zt-pdp-actions {
     grid-template-columns: 1fr;
+  }
+  .zt-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .zt-brand-card {
+    padding: 10px;
+    gap: 8px;
+  }
+  .zt-brand-card-thumb {
+    width: 44px;
+    height: 44px;
+  }
+  .zt-help-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .zt-track-form {
+    flex-direction: column;
   }
 
   .zt-footer-grid {

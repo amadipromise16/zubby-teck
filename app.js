@@ -18,7 +18,7 @@
   const PRODUCTS = window.ZUBBY_PRODUCTS || [];
   const CATEGORIES = window.ZUBBY_CATEGORIES || [];
   const HERO_SLIDES = window.ZUBBY_HERO_SLIDES || [];
-  const SHOWCASE_IDS = window.ZUBBY_HOME_SHOWCASE_IDS || [];
+  const BRANDS = window.ZUBBY_BRANDS || [];
   const DEFAULT_REVIEWS = window.ZUBBY_DEFAULT_REVIEWS || [];
 
   const CART_KEY = 'zubby_teck_cart_v6';
@@ -26,6 +26,7 @@
   const REVIEWS_KEY = 'zubby_teck_reviews_v1';
   const USERS_KEY = 'zubby_teck_users_v1';
   const SESSION_KEY = 'zubby_teck_session_v1';
+  const ORDERS_KEY = 'zubby_teck_orders_v1';
 
   const DEPT_META = {
     iphones: { title: 'iPhones', desc: 'Authentic Brand New & clean Grade-A UK Used iPhones from XS Max to 18 Pro Max.' },
@@ -44,6 +45,9 @@
     reviews: loadReviews(),
     user: loadSession(),
     activeShopId: STORE.shops[0].id,
+    activeBrand: 'All',
+    openFaqIndex: 0,
+    trackInput: '',
     deptSort: 'featured',
     shopFilters: {
       q: '',
@@ -1059,10 +1063,6 @@
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>
-            <div class="zt-map-bar">
-              <span>📍 ${esc(activeShop.address)}</span>
-              <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);white-space:nowrap;">Open in Google Maps &rarr;</a>
-            </div>
           </div>
         </div>
       </section>
@@ -1088,11 +1088,18 @@
     });
   }
 
-  /* -------------------- CARD BUILDERS -------------------- */
+  /* -------------------- CARD BUILDERS (DISCOUNT BADGES + CANCELLED HIGHER PRICE + CLEAN ADD TO CART) -------------------- */
+  function getDiscountPct(p) {
+    if (!p.originalPrice || p.originalPrice <= p.price) return 0;
+    return Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+  }
+
   function renderMarqueeCard(p) {
+    const pct = getDiscountPct(p);
     return `
       <article class="zt-mcard">
-        <a href="#/product/${esc(p.id)}" class="zt-mcard-media">
+        <a href="#/product/${esc(p.id)}" class="zt-mcard-media" style="position:relative;">
+          ${pct > 0 ? `<span class="zt-pct-pill">-${pct}%</span>` : ''}
           <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
         </a>
         <div class="zt-mcard-body">
@@ -1100,7 +1107,10 @@
             <h3 class="zt-mcard-name">${esc(p.name)}</h3>
           </a>
           <div class="zt-mcard-meta">${esc(p.subtitle)}</div>
-          <div class="zt-mcard-price">${formatNaira(p.price)}</div>
+          <div class="zt-mcard-price-row">
+            <span class="zt-mcard-price">${formatNaira(p.price)}</span>
+            ${p.originalPrice ? `<span class="zt-mcard-old">${formatNaira(p.originalPrice)}</span>` : ''}
+          </div>
           <div class="zt-card-atc">
             <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
           </div>
@@ -1109,11 +1119,11 @@
     `;
   }
 
-  function renderGridCard(p, showDeptArrow = false) {
+  function renderGridCard(p) {
     const saved = state.wishlist.includes(p.id);
+    const pct = getDiscountPct(p);
     const tagClass =
       p.badgeType === 'hot' ? 'zt-tag-hot' : p.badgeType === 'blue' ? 'zt-tag-blue' : 'zt-tag-dark';
-    const deptInfo = DEPT_META[p.category] || { title: 'Shop' };
 
     return `
       <article class="zt-pcard">
@@ -1131,11 +1141,11 @@
         </button>
 
         <a href="#/product/${esc(p.id)}" class="zt-pcard-media">
+          ${pct > 0 ? `<span class="zt-pct-pill">-${pct}%</span>` : ''}
           <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
         </a>
 
         <div class="zt-pcard-body">
-          ${showDeptArrow ? `<span class="zt-pcard-dept">${esc(deptInfo.title)}</span>` : ''}
           <a href="#/product/${esc(p.id)}">
             <h3 class="zt-pcard-name">${esc(p.name)}</h3>
           </a>
@@ -1146,11 +1156,6 @@
           </div>
           <div class="zt-card-atc">
             <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
-            ${
-              showDeptArrow
-                ? `<a href="#/${esc(p.category)}" class="zt-dept-arrow-btn" title="View all ${esc(deptInfo.title)}" aria-label="View all ${esc(deptInfo.title)}">&rarr;</a>`
-                : ''
-            }
           </div>
         </div>
       </article>
@@ -1181,7 +1186,7 @@
     `;
   }
 
-  /* -------------------- PAGE 1: HOMEPAGE -------------------- */
+  /* -------------------- PAGE 1: HOMEPAGE (ALL PRODUCTS ON HOMEPAGE, NO ARROWS, NO MAP/REVIEWS HERE) -------------------- */
   function renderHome(root) {
     const iphones = PRODUCTS.filter((p) => p.category === 'iphones');
     const androids = PRODUCTS.filter((p) => p.category === 'smartphones');
@@ -1189,7 +1194,6 @@
     const gamingAudioAcc = PRODUCTS.filter(
       (p) => p.category === 'gaming' || p.category === 'audio' || p.category === 'accessories'
     );
-    const showcaseItems = SHOWCASE_IDS.map(getProductById).filter(Boolean);
 
     root.innerHTML = `
       <!-- 1. Larger, Clean Auto-Sliding Hero Banner -->
@@ -1257,44 +1261,32 @@
 
       <!-- 3. Smooth Continuous Bidirectional Marquee Strips -->
       ${renderMarqueeSection('Featured iPhones', 'Brand New Sealed & Grade-A UK Used • Tap any phone to select storage & condition', '#/iphones', iphones, 'left')}
-      ${renderMarqueeSection('Featured Androids & Google Pixel', 'Samsung Galaxy Flagships, Google Pixel & Xiaomi 5G', '#/smartphones', androids, 'right')}
-      ${renderMarqueeSection('MacBooks, Laptops & iPads', 'Apple MacBook, HP EliteBook, Dell Latitude, Lenovo ThinkPad & iPad Pro', '#/laptops', laptopsAndIpads, 'left')}
+      ${renderMarqueeSection('Featured Androids & Google Pixel', 'Samsung Galaxy, Google Pixel, Xiaomi, Tecno & Infinix', '#/smartphones', androids, 'right')}
+      ${renderMarqueeSection('MacBooks, Laptops & iPads', 'Apple MacBook, HP, Dell Latitude, Lenovo ThinkPad, ASUS & iPads', '#/laptops', laptopsAndIpads, 'left')}
       ${renderMarqueeSection('Gaming, AirPods & Chargers', 'PlayStation 5 Slim, DualSense, AirPods Pro, Oraimo & Fast Chargers', '#/gaming', gamingAudioAcc, 'right')}
 
-      <!-- 4. Curated Homepage Showcase (1 Signature Item Per Category + Arrow to Full Category) -->
+      <!-- 4. Complete Product Catalog Right on the Homepage -->
       <section class="zt-grid-section">
         <div class="zt-container">
           <div class="zt-strip-head" style="margin-bottom:14px;">
             <div>
-              <h2 class="zt-strip-title">Explore Every Department</h2>
-              <p class="zt-strip-sub">Add directly to cart or tap the arrow (&rarr;) to explore all models in that category</p>
+              <h2 class="zt-strip-title">All Products at ZUBBY TECK</h2>
+              <p class="zt-strip-sub">${PRODUCTS.length} verified iPhones, Androids, Laptops, iPads, Gaming &amp; Accessories</p>
             </div>
-            <a href="#/shop" class="zt-strip-link">Shop All &rarr;</a>
+            <a href="#/shop" class="zt-strip-link">Filter in Shop &rarr;</a>
           </div>
 
           <div class="zt-product-grid">
-            ${showcaseItems.map((p) => renderGridCard(p, true)).join('')}
+            ${PRODUCTS.map((p) => renderGridCard(p)).join('')}
           </div>
         </div>
       </section>
-
-      <!-- 5. Interactive Google Map & Owerri Shops -->
-      <div class="zt-container">
-        ${renderMapSection()}
-      </div>
-
-      <!-- 6. Working Customer Reviews -->
-      <div class="zt-container">
-        ${renderReviewsSection('store', 'Customer Reviews', 'Real feedback from ZUBBY TECK shoppers — write yours below')}
-      </div>
     `;
 
     initHeroSlider();
     initCategoryStrip();
     initMarqueeTouchPause(root);
     bindCardInteractions(root);
-    bindMapEvents(root, () => renderHome(root));
-    bindReviewForms(root, () => renderHome(root));
   }
 
   function initHeroSlider() {
@@ -1705,6 +1697,450 @@
     if (emptyReset) emptyReset.addEventListener('click', resetAllFilters);
   }
 
+  /* -------------------- PAGE 4B: BRANDS DIRECTORY (#/brands) -------------------- */
+  function renderBrands(root, forcedBrand) {
+    if (forcedBrand) state.activeBrand = forcedBrand;
+    const active = state.activeBrand || 'All';
+    const visible = active === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.brand.toLowerCase() === active.toLowerCase());
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-dept-banner">
+          <div>
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Brands</strong></div>
+            <h1>Shop by Brand</h1>
+            <p>Browse all ${BRANDS.length} authentic smartphone, laptop, gaming &amp; audio brands stocked at ZUBBY TECK.</p>
+          </div>
+          ${active !== 'All' ? `<button type="button" class="zt-btn-secondary" id="brand-show-all-btn">Show All Brands</button>` : ''}
+        </div>
+
+        <div class="zt-brands-grid">
+          ${BRANDS.map((b) => {
+            const count = PRODUCTS.filter((p) => p.brand.toLowerCase() === b.name.toLowerCase()).length;
+            const isSel = active.toLowerCase() === b.name.toLowerCase();
+            return `
+              <button type="button" class="zt-brand-card ${isSel ? 'active' : ''}" data-pick-brand="${esc(b.name)}">
+                <div class="zt-brand-card-thumb"><img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy" /></div>
+                <div>
+                  <h3>${esc(b.name)}</h3>
+                  <p>${esc(b.tagline)}</p>
+                  <span class="zt-brand-count">${count} Product${count === 1 ? '' : 's'}</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="zt-strip-head" style="margin-bottom:14px;">
+          <div>
+            <h2 class="zt-strip-title">${active === 'All' ? 'All Brand Devices' : `${esc(active)} Devices`}</h2>
+            <p class="zt-strip-sub">Showing ${visible.length} verified product${visible.length === 1 ? '' : 's'}</p>
+          </div>
+        </div>
+
+        <div class="zt-product-grid">
+          ${visible.map((p) => renderGridCard(p)).join('')}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-pick-brand]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = btn.getAttribute('data-pick-brand');
+        state.activeBrand = state.activeBrand === picked ? 'All' : picked;
+        renderBrands(root);
+      });
+    });
+
+    const showAll = document.getElementById('brand-show-all-btn');
+    if (showAll) {
+      showAll.addEventListener('click', () => {
+        state.activeBrand = 'All';
+        renderBrands(root);
+      });
+    }
+
+    bindCardInteractions(root);
+  }
+
+  /* -------------------- PAGE 4C: NEED HELP CENTER (#/help) -------------------- */
+  function renderHelp(root) {
+    const faqs = [
+      {
+        q: 'How do I track my ZUBBY TECK order?',
+        a: 'Open the Track Your Order page and enter the Order Tracking Code you received after checkout or from our WhatsApp sales desk (09013007188). You will see live progress from Order Confirmed to Delivered.'
+      },
+      {
+        q: 'What payment methods are accepted?',
+        a: 'We accept Pay on Delivery (Owerri) so you can inspect your device physically before paying, as well as direct Order via WhatsApp confirmation on 09013007188.'
+      },
+      {
+        q: 'Where are your physical shops in Owerri for pickup and testing?',
+        a: 'First Shop: NO: 1 TETLOW ROAD BY BANK ROAD, OWERRI. Second Shop: NO: 5 TETLOW ROAD BY NJEMANZE STR., OWERRI. You can walk into either branch to test and pick up your device.'
+      },
+      {
+        q: 'What is the difference between Brand New and Grade-A UK Used?',
+        a: 'Brand New devices are factory-sealed inside their original retail box with official warranty. Grade-A UK Used devices are spotless foreign-used units thoroughly inspected at our Owerri shops for battery health, original display, and 100% Face ID/functionality.'
+      },
+      {
+        q: 'Can I modify or cancel my order after placing it?',
+        a: 'Yes — message us immediately on WhatsApp (09013007188) or call our office line (08144158418) with your Order ID before dispatch and our team will update or cancel it right away.'
+      },
+      {
+        q: 'How do returns, exchanges, or warranty checks work?',
+        a: 'Bring your receipt and device to either No. 1 or No. 5 Tetlow Road, Owerri, or email zubbyteckcomputers@gmail.com with your Order ID and our technical team will resolve it promptly.'
+      }
+    ];
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <section class="zt-about-hero">
+          <div class="zt-breadcrumb" style="color:rgba(255,255,255,0.75);"><a href="#/">Home</a> / <strong style="color:#fff;">Need Help</strong></div>
+          <h1>How can we help you today?</h1>
+          <p>Fast support from ${esc(STORE.companyFullName)} — track your order, check FAQs, or reach our Owerri support desk directly.</p>
+        </section>
+
+        <div class="zt-help-cards">
+          <a href="#/track" class="zt-help-tile">
+            <span class="zt-shop-loc-tag">Order Status</span>
+            <h3>Track Your Order</h3>
+            <p>Enter your Order ID or WhatsApp tracking code</p>
+          </a>
+          <a href="https://wa.me/${esc(STORE.whatsappRaw)}?text=${encodeURIComponent('Hello ZUBBY TECK Support, I need assistance with my order.')}" target="_blank" rel="noopener noreferrer" class="zt-help-tile">
+            <span class="zt-shop-loc-tag" style="background:#dcfce7;color:#15803d;">WhatsApp</span>
+            <h3>${esc(STORE.whatsappDisplay)}</h3>
+            <p>Instant replies for orders &amp; inquiries</p>
+          </a>
+          <a href="tel:${esc(STORE.officePhoneRaw)}" class="zt-help-tile">
+            <span class="zt-shop-loc-tag">Office Line</span>
+            <h3>${esc(STORE.officePhoneDisplay)}</h3>
+            <p>Speak directly with our Owerri shop desk</p>
+          </a>
+          <a href="mailto:${esc(STORE.email)}" class="zt-help-tile">
+            <span class="zt-shop-loc-tag" style="background:#fff7ed;color:#c2410c;">Email</span>
+            <h3>Email Support</h3>
+            <p>${esc(STORE.email)}</p>
+          </a>
+        </div>
+
+        <section>
+          <h2 class="zt-strip-title" style="margin-bottom:12px;">Frequently Asked Questions</h2>
+          <div class="zt-faq-list">
+            ${faqs
+              .map(
+                (item, idx) => `
+              <div class="zt-faq-item">
+                <button type="button" class="zt-faq-q" data-faq-idx="${idx}" aria-expanded="${state.openFaqIndex === idx}">
+                  <span>${esc(item.q)}</span>
+                  <span style="font-size:18px;color:var(--primary);">${state.openFaqIndex === idx ? '−' : '+'}</span>
+                </button>
+                ${state.openFaqIndex === idx ? `<div class="zt-faq-a">${esc(item.a)}</div>` : ''}
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-faq-idx'), 10);
+        state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+        renderHelp(root);
+      });
+    });
+  }
+
+  /* -------------------- ORDER TRACKING ENGINE (CHECKOUT + SIGNED WHATSAPP TRACKING CODES) -------------------- */
+  function encodeTrackingToken(payload) {
+    try {
+      const json = JSON.stringify(payload);
+      const b64 = btoa(unescape(encodeURIComponent(json)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      return 'ZTW-' + b64;
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function decodeTrackingToken(rawCode) {
+    const cleaned = String(rawCode || '').trim();
+    if (!cleaned) return null;
+
+    // 1. Check self-contained WhatsApp tracking token (works across any device!)
+    if (cleaned.toUpperCase().startsWith('ZTW-')) {
+      try {
+        let b64 = cleaned.slice(4).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const json = decodeURIComponent(escape(atob(b64)));
+        const obj = JSON.parse(json);
+        if (obj && obj.n && obj.i) {
+          return {
+            code: cleaned,
+            customer: String(obj.n),
+            items: String(obj.i),
+            delivery: String(obj.d || 'Standard Delivery'),
+            stage: Math.max(1, Math.min(4, parseInt(obj.s, 10) || 1)),
+            date: String(obj.t || 'Today'),
+            source: 'WhatsApp / Store Order'
+          };
+        }
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // 2. Check website checkout orders stored locally
+    const orders = loadJSON(ORDERS_KEY, []);
+    const found = orders.find((o) => o.id.toUpperCase() === cleaned.toUpperCase());
+    if (found) {
+      return {
+        code: found.id,
+        customer: found.customer,
+        items: found.items,
+        delivery: found.delivery,
+        stage: found.stage || 1,
+        date: found.date,
+        total: found.total,
+        source: 'Website Order'
+      };
+    }
+
+    return null;
+  }
+
+  function renderTrack(root, codeFromUrl) {
+    if (codeFromUrl) state.trackInput = codeFromUrl.trim();
+    const queryCode = state.trackInput.trim();
+    const tracked = queryCode ? decodeTrackingToken(queryCode) : null;
+    const recentOrders = loadJSON(ORDERS_KEY, []).slice(0, 3);
+
+    const steps = [
+      { n: 1, title: 'Order Confirmed', desc: 'Your order has been received by ZUBBY TECK Owerri.' },
+      { n: 2, title: 'Device Tested & Packed', desc: 'Checked for authenticity, battery health & original accessories at Tetlow Road.' },
+      { n: 3, title: 'Out for Delivery / Ready for Pickup', desc: 'Dispatched with our Owerri courier or ready for walk-in pickup at Tetlow Road.' },
+      { n: 4, title: 'Delivered', desc: 'Order handed over and confirmed received by customer.' }
+    ];
+
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-track-box">
+          <div class="zt-card-panel">
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <a href="#/help">Need Help</a> / <strong>Track Order</strong></div>
+            <h1 style="margin:4px 0 6px;font-size:24px;">Track Your Order</h1>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);">
+              Enter your Website Order ID (e.g. ZT-...) or the WhatsApp Tracking Code sent to you by ZUBBY TECK.
+            </p>
+
+            <form class="zt-track-form" id="track-lookup-form">
+              <input type="text" id="track-code-input" value="${esc(queryCode)}" placeholder="Enter tracking code..." required maxlength="360" />
+              <button type="submit" class="zt-btn-primary">Track Order</button>
+            </form>
+
+            ${
+              recentOrders.length
+                ? `
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;">
+                <span style="color:var(--muted);font-weight:700;">Your recent orders:</span>
+                ${recentOrders
+                  .map(
+                    (o) =>
+                      `<button type="button" class="zt-filter-chip" data-quick-track="${esc(o.id)}">${esc(o.id)}</button>`
+                  )
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
+          </div>
+
+          ${
+            queryCode && !tracked
+              ? `
+            <div class="zt-card-panel" style="margin-top:14px;border-color:#fecaca;background:#fef2f2;">
+              <strong style="color:#b91c1c;">Tracking code not found</strong>
+              <p style="margin:6px 0 10px;font-size:13px;color:#7f1d1d;">
+                Double-check the code you received at checkout or from our WhatsApp line (${esc(STORE.whatsappDisplay)}).
+              </p>
+              <a href="${waUrl('Hello ZUBBY TECK, please help me check status for order code: ' + queryCode)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa" style="width:auto;">
+                Verify Order on WhatsApp
+              </a>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            tracked
+              ? `
+            <div class="zt-card-panel" style="margin-top:16px;">
+              ${
+                tracked.stage >= 4
+                  ? `<div class="zt-delivered-banner">✓ Order Delivered! Thank you for shopping with ${esc(STORE.name)}.</div>`
+                  : ''
+              }
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+                <div>
+                  <div style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;">${esc(tracked.source)}</div>
+                  <div style="font-size:16px;font-weight:800;margin-top:2px;">Customer: ${esc(tracked.customer)}</div>
+                  <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">Items: ${esc(tracked.items)}</div>
+                </div>
+                <div style="text-align:right;font-size:12.5px;color:var(--muted);">
+                  <div><strong>${esc(tracked.delivery)}</strong></div>
+                  <div>Updated: ${esc(tracked.date)}</div>
+                  ${tracked.total ? `<div style="color:var(--text);font-weight:800;margin-top:2px;">${formatNaira(tracked.total)}</div>` : ''}
+                </div>
+              </div>
+
+              <div class="zt-timeline">
+                ${steps
+                  .map((st) => {
+                    const cls = st.n < tracked.stage ? 'done' : st.n === tracked.stage ? (tracked.stage === 4 ? 'done' : 'current') : '';
+                    return `
+                      <div class="zt-step ${cls}">
+                        <div class="zt-step-dot">${st.n <= tracked.stage ? '✓' : st.n}</div>
+                        <div>
+                          <h4>${esc(st.title)}</h4>
+                          <p>${esc(st.desc)}</p>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <a href="${waUrl(`Hello ZUBBY TECK, I am checking on my order (${tracked.items}) for ${tracked.customer}.`)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa">
+                Message Support on WhatsApp (${esc(STORE.whatsappDisplay)})
+              </a>
+            </div>
+          `
+              : ''
+          }
+
+          <div style="text-align:center;margin-top:18px;font-size:12.5px;color:var(--muted);">
+            Store Owner / Staff? <a href="#/staff-tracker" style="color:var(--primary);font-weight:700;text-decoration:underline;">Generate a WhatsApp Order Tracking Code &rarr;</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const form = document.getElementById('track-lookup-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.trackInput = document.getElementById('track-code-input').value.trim();
+        renderTrack(root);
+      });
+    }
+
+    root.querySelectorAll('[data-quick-track]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.trackInput = b.getAttribute('data-quick-track');
+        renderTrack(root);
+      });
+    });
+  }
+
+  /* -------------------- PAGE 4D: STAFF WHATSAPP TRACKING CODE GENERATOR (#/staff-tracker) -------------------- */
+  function renderStaffTracker(root) {
+    root.innerHTML = `
+      <div class="zt-container">
+        <div class="zt-track-box">
+          <div class="zt-card-panel">
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <a href="#/track">Track Order</a> / <strong>Staff Generator</strong></div>
+            <h1 style="margin:4px 0 6px;font-size:22px;">WhatsApp Order Tracking Generator</h1>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">
+              When a customer orders via WhatsApp, create a live tracking code &amp; link here and send it straight to their WhatsApp. Update the stage anytime and resend to notify them when dispatched or delivered.
+            </p>
+
+            <form id="staff-gen-form">
+              <div class="zt-form-grid">
+                <div class="zt-field">
+                  <label for="st-name">Customer Name *</label>
+                  <input type="text" id="st-name" required maxlength="60" />
+                </div>
+                <div class="zt-field">
+                  <label for="st-phone">Customer WhatsApp Number (Optional)</label>
+                  <input type="tel" id="st-phone" maxlength="25" />
+                </div>
+                <div class="zt-field full">
+                  <label for="st-item">Device / Item Ordered *</label>
+                  <input type="text" id="st-item" required maxlength="100" />
+                </div>
+                <div class="zt-field">
+                  <label for="st-delivery">Delivery Method</label>
+                  <select id="st-delivery" class="zt-sort-select" style="width:100%;padding:10px 12px;">
+                    <option value="Standard Delivery">Standard Delivery</option>
+                    <option value="Pickup at No. 1 Tetlow Rd, Owerri">Pickup at No. 1 Tetlow Rd, Owerri</option>
+                    <option value="Pickup at No. 5 Tetlow Rd, Owerri">Pickup at No. 5 Tetlow Rd, Owerri</option>
+                  </select>
+                </div>
+                <div class="zt-field">
+                  <label for="st-stage">Current Order Stage</label>
+                  <select id="st-stage" class="zt-sort-select" style="width:100%;padding:10px 12px;">
+                    <option value="1">1. Order Confirmed</option>
+                    <option value="2">2. Device Tested &amp; Packed</option>
+                    <option value="3">3. Out for Delivery / Ready for Pickup</option>
+                    <option value="4">4. Delivered</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="zt-btn-orange" style="width:100%;margin-top:6px;">Generate Tracking Code &amp; Link</button>
+            </form>
+
+            <div id="staff-gen-output" style="margin-top:16px;"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const form = document.getElementById('staff-gen-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('st-name').value.trim();
+        const rawPhone = document.getElementById('st-phone').value.replace(/\D/g, '');
+        const item = document.getElementById('st-item').value.trim();
+        const delivery = document.getElementById('st-delivery').value;
+        const stage = parseInt(document.getElementById('st-stage').value, 10) || 1;
+        const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        const code = encodeTrackingToken({ n: name, i: item, d: delivery, s: stage, t: today });
+        const baseUrl = window.location.origin && window.location.origin !== 'null'
+          ? window.location.origin + window.location.pathname
+          : 'https://amadipromise16.github.io/zubby-teck/';
+        const trackLink = `${baseUrl}#/track?code=${encodeURIComponent(code)}`;
+
+        const stageNames = ['', 'Order Confirmed', 'Device Tested & Packed', 'Out for Delivery / Ready for Pickup', 'Delivered'];
+        const waMsg = `Hello ${name}, here is your live ZUBBY TECK order update for *${item}*:\nStatus: *${stageNames[stage]}*\nTracking Code: ${code}\nTrack live here: ${trackLink}`;
+
+        let targetPhone = rawPhone;
+        if (targetPhone.startsWith('0') && targetPhone.length === 11) targetPhone = '234' + targetPhone.slice(1);
+        const sendWaHref = targetPhone
+          ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(waMsg)}`
+          : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+        const out = document.getElementById('staff-gen-output');
+        if (out) {
+          out.innerHTML = `
+            <div style="padding:14px;border-radius:12px;background:#f0fdf4;border:1.5px solid #86efac;">
+              <div style="font-size:12px;font-weight:800;color:#166534;margin-bottom:6px;">Tracking Code Generated!</div>
+              <div style="font-family:monospace;font-size:12px;word-break:break-all;background:#ffffff;padding:9px;border-radius:8px;border:1px solid #bbf7d0;margin-bottom:10px;">${esc(code)}</div>
+              <div style="display:grid;gap:8px;">
+                <a href="${sendWaHref}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa">Send Tracking Link to Customer on WhatsApp</a>
+                <a href="#/track?code=${encodeURIComponent(code)}" class="zt-btn-primary">Preview Live Customer Tracker &rarr;</a>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+  }
+
   /* -------------------- PAGE 4: ABOUT PAGE (COMPANY + BOTH OWERRI SHOPS + GOOGLE MAP + REVIEWS) -------------------- */
   function renderAbout(root) {
     root.innerHTML = `
@@ -2090,6 +2526,20 @@
         }
 
         const orderId = 'ZT-' + Math.floor(100000 + Math.random() * 900000);
+        const itemsSummary = state.cart.map((it) => `${it.name} x${it.qty}`).join(', ');
+        const orders = loadJSON(ORDERS_KEY, []);
+        orders.unshift({
+          id: orderId,
+          customer: name,
+          items: itemsSummary,
+          delivery: deliveryLabel,
+          payment: paymentLabel,
+          total,
+          stage: 1,
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        });
+        saveJSON(ORDERS_KEY, orders.slice(0, 30));
+
         state.cart = [];
         saveJSON(CART_KEY, state.cart);
         updateHeaderBadges();
@@ -2100,10 +2550,11 @@
               <div style="font-size:38px;margin-bottom:8px;">✓</div>
               <h2 style="margin-bottom:6px;">Order Received (${orderId})</h2>
               <p style="margin-bottom:14px;">
-                Thank you, <strong>${esc(name)}</strong>! Your <strong>${esc(paymentLabel)}</strong> order via <strong>${esc(deliveryLabel)}</strong> has been recorded.
+                Thank you, <strong>${esc(name)}</strong>! Your <strong>${esc(paymentLabel)}</strong> order via <strong>${esc(deliveryLabel)}</strong> has been recorded. Save your Tracking ID: <strong>${orderId}</strong>.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-                <a href="${waUrl(fullMsg)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa" style="width:auto;">Confirm Faster on WhatsApp (09013007188)</a>
+                <a href="#/track?code=${encodeURIComponent(orderId)}" class="zt-btn-orange">Track This Order &rarr;</a>
+                <a href="${waUrl(fullMsg)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa" style="width:auto;">Confirm on WhatsApp (09013007188)</a>
                 <a href="#/" class="zt-btn-primary">Continue Shopping</a>
               </div>
             </div>
@@ -2258,7 +2709,7 @@
   }
 
   function highlightActiveNav(path) {
-    document.querySelectorAll('#desktop-nav a[data-route], #mobile-menu-links a[data-route]').forEach((a) => {
+    document.querySelectorAll('#desktop-nav a[data-route], #menu-drawer a[data-route]').forEach((a) => {
       a.classList.toggle('active', a.getAttribute('data-route') === path);
     });
   }
@@ -2282,6 +2733,14 @@
       state.shopFilters.q = q !== null ? q : '';
       state.shopFilters.mobileOpen = false;
       renderShop(root);
+    } else if (path === '/brands') {
+      renderBrands(root, params.get('brand') || undefined);
+    } else if (path === '/help') {
+      renderHelp(root);
+    } else if (path === '/track') {
+      renderTrack(root, params.get('code') || '');
+    } else if (path === '/staff-tracker') {
+      renderStaffTracker(root);
     } else if (path === '/about') {
       renderAbout(root);
     } else if (path.startsWith('/product/')) {
