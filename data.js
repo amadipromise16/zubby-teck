@@ -1,57 +1,67 @@
 /**
- * ZUBBY TECK — Curated Nigerian Tech Store Catalog (36 Unique Products)
- * Every single product has its own dedicated studio photograph (zero duplicate thumbnails)
- * and cross-checked Nigerian Naira (₦) pricing with live Storage & Condition pricing.
+ * ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE
+ * Curated Nigerian Tech Store Catalog (37 Unique Products — Zero Duplicate Thumbnails)
+ * Cross-checked Nigerian Naira (₦) Pricing · Includes iPhones, Samsung, Google Pixel, MacBooks, Laptops, iPads, PS5, Audio & Chargers
  */
 
 window.ZUBBY_STORE = {
   name: 'ZUBBY TECK',
-  tagline: 'Authentic iPhones, Androids, Laptops, iPads, PlayStation & Accessories in Owerri.',
+  companyFullName: 'ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE',
+  tagline: 'Trusted & Reliable Smartphones, Laptops, iPads, PlayStation & Accessories in Owerri.',
   whatsappDisplay: '09013007188',
   whatsappRaw: '2349013007188',
   officePhoneDisplay: '08144158418',
   officePhoneRaw: '+2348144158418',
-  email: 'Zubbyzdx@gmail.com',
-  location: 'Zubby Teck Store, Owerri',
-  deliveryFee: 3500
+  email: 'zubbyteckcomputers@gmail.com',
+  shops: [
+    {
+      id: 'shop-1',
+      name: 'First Shop (Main Branch)',
+      address: 'NO: 1 TETLOW ROAD BY BANK ROAD, OWERRI',
+      mapQuery: '1 Tetlow Road by Bank Road, Owerri, Imo State, Nigeria',
+      note: 'Walk-in sales, instant device testing & pickup'
+    },
+    {
+      id: 'shop-2',
+      name: 'Second Shop (Annex Branch)',
+      address: 'NO: 5 TETLOW ROAD BY NJEMANZE STR., OWERRI',
+      mapQuery: '5 Tetlow Road by Njemanze Street, Owerri, Imo State, Nigeria',
+      note: 'Gadget sales, laptop setups & customer support'
+    }
+  ]
 };
 
 window.ZUBBY_CATEGORIES = [
-  { id: 'iphones', label: 'iPhones', shortLabel: 'iPhones', route: '#/iphones', image: './assets/iphone-17-orange.jpg', desc: 'iPhone XS Max to 18 Pro Max' },
-  { id: 'laptops', label: 'MacBooks & Laptops', shortLabel: 'Laptops', route: '#/laptops', image: './assets/macbook-spaceblack.jpg', desc: 'MacBook, HP, Dell, Lenovo & Gaming' },
-  { id: 'ipads', label: 'iPads', shortLabel: 'iPads', route: '#/ipads', image: './assets/ipad-pro.jpg', desc: 'iPad Pro M4 & iPad Air M3' },
-  { id: 'smartphones', label: 'Android Phones', shortLabel: 'Android', route: '#/smartphones', image: './assets/samsung-s25-ultra.jpg', desc: 'Samsung Galaxy & Redmi 5G' },
-  { id: 'gaming', label: 'PlayStation & Gaming', shortLabel: 'PS5 Gaming', route: '#/gaming', image: './assets/ps5-slim-photo.jpg', desc: 'PS5 Slim, PS4 Pro & DualSense' },
-  { id: 'audio', label: 'AirPods & Audio', shortLabel: 'Audio', route: '#/audio', image: './assets/airpods-pro-studio.jpg', desc: 'AirPods Pro, Headphones & Oraimo' },
-  { id: 'accessories', label: 'Chargers & Hubs', shortLabel: 'Accessories', route: '#/accessories', image: './assets/gan-fast-charger-65w.jpg', desc: 'Fast Chargers, Power Banks & Hubs' },
-  { id: 'hot-deals', label: 'Hot Deals', shortLabel: 'Hot Deals', route: '#/hot-deals', image: './assets/iphone-18-burgundy.jpg', desc: 'Top Naira Price Drops Today' },
-  { id: 'shop', label: 'Shop All Tech', shortLabel: 'Shop All', route: '#/shop', image: './assets/dell-latitude-7430.jpg', desc: 'Browse Full Catalog with Filters' }
+  { id: 'iphones', label: 'iPhones', shortLabel: 'iPhones', route: '#/iphones', image: './assets/iphone-18-pro-max.jpg' },
+  { id: 'laptops', label: 'Mac & Laptops', shortLabel: 'Mac & Laptops', route: '#/laptops', image: './assets/macbook-spaceblack.jpg' },
+  { id: 'ipads', label: 'iPads', shortLabel: 'iPads', route: '#/ipads', image: './assets/ipad-pro.jpg' },
+  { id: 'smartphones', label: 'Android & Pixel', shortLabel: 'Android & Pixel', route: '#/smartphones', image: './assets/google-pixel-8-pro.jpg' },
+  { id: 'gaming', label: 'PlayStation & Gaming', shortLabel: 'Gaming', route: '#/gaming', image: './assets/ps5-slim-photo.jpg' },
+  { id: 'audio', label: 'AirPods & Audio', shortLabel: 'Audio', route: '#/audio', image: './assets/airpods-pro-studio.jpg' },
+  { id: 'accessories', label: 'Chargers & Hubs', shortLabel: 'Accessories', route: '#/accessories', image: './assets/gan-fast-charger-65w.jpg' },
+  { id: 'shop', label: 'Shop All Tech', shortLabel: 'Shop All', route: '#/shop', image: './assets/dell-latitude-7430.jpg' }
 ];
 
 window.ZUBBY_HERO_SLIDES = [
   {
-    id: 'slide-iphones',
+    id: 'slide-brand',
     route: '#/iphones',
-    tag: 'FLAGSHIP IPHONES • IN STOCK',
-    title: 'iPhone 18 & 17 Pro Max',
-    subtitle: 'Brand New Sealed & Grade-A UK Used • Verified Warranty',
-    priceNote: 'From ₦245,000',
-    cta: 'Shop iPhones',
-    themeClass: 'slide-burgundy',
-    image: './assets/iphone-18-burgundy.jpg',
+    title: 'ZUBBY TECK — Trusted & Reliable Tech Store',
+    subtitle: 'Authentic Brand New & clean UK Used iPhones, Androids, MacBooks, Laptops, iPads & PlayStation in Owerri.',
+    cta: 'Shop Phones',
+    themeClass: 'slide-navy',
+    image: './assets/iphone-18-pro-max.jpg',
     imageAlt: 'Apple iPhone 18 Pro Max',
-    secondaryImage: './assets/iphone-17-orange.jpg',
-    secondaryAlt: 'Apple iPhone 17 Pro Max'
+    secondaryImage: './assets/macbook-spaceblack.jpg',
+    secondaryAlt: 'Apple MacBook Pro M4'
   },
   {
     id: 'slide-ps5',
     route: '#/gaming',
-    tag: 'PLAYSTATION GAMING HUB',
-    title: 'PlayStation 5 Slim & DualSense',
-    subtitle: '1TB Ultra-Fast SSD Consoles, PS4 Pro & Authentic Controllers',
-    priceNote: 'From ₦95,000',
+    title: 'PlayStation 5 Slim & DualSense Gaming',
+    subtitle: '1TB Ultra-Fast SSD Consoles, PS4 Pro & Authentic Sony Controllers ready for pickup or delivery.',
     cta: 'Explore Gaming',
-    themeClass: 'slide-psblue',
+    themeClass: 'slide-cobalt',
     image: './assets/ps5-slim-photo.jpg',
     imageAlt: 'Sony PlayStation 5 Slim Console',
     secondaryImage: './assets/gaming-controller.jpg',
@@ -60,10 +70,8 @@ window.ZUBBY_HERO_SLIDES = [
   {
     id: 'slide-ipads',
     route: '#/ipads',
-    tag: 'APPLE IPAD COLLECTION',
-    title: 'iPad Pro M4 & iPad Air M3',
-    subtitle: 'Ultra Retina OLED & M-Series Power for Work, Study & Design',
-    priceNote: 'From ₦780,000',
+    title: 'Apple iPad Pro M4 & iPad Air M3',
+    subtitle: 'Ultra Retina OLED brilliance and Apple M-Series speed for study, creative work & entertainment.',
     cta: 'Shop iPads',
     themeClass: 'slide-indigo',
     image: './assets/ipad-pro.jpg',
@@ -74,35 +82,81 @@ window.ZUBBY_HERO_SLIDES = [
   {
     id: 'slide-laptops',
     route: '#/laptops',
-    tag: 'MACBOOKS & PRO LAPTOPS',
-    title: 'MacBook M4, HP & Dell Latitude',
-    subtitle: 'Creator Powerhouses & Clean Business Ultrabooks Ready for Pickup',
-    priceNote: 'From ₦465,000',
+    title: 'MacBook M4, HP EliteBook & Dell Latitude',
+    subtitle: 'Creator powerhouses and clean business laptops tested thoroughly at our Tetlow Road Owerri shops.',
     cta: 'Shop Laptops',
-    themeClass: 'slide-graphite',
-    image: './assets/macbook-spaceblack.jpg',
-    imageAlt: 'Apple MacBook Pro M4',
+    themeClass: 'slide-slate',
+    image: './assets/macbook-pro.jpg',
+    imageAlt: 'Apple MacBook Air M3',
     secondaryImage: './assets/dell-latitude-7430.jpg',
     secondaryAlt: 'Dell Latitude 7430'
   },
   {
-    id: 'slide-android-audio',
+    id: 'slide-android',
     route: '#/smartphones',
-    tag: 'SAMSUNG GALAXY & AUDIO',
-    title: 'Galaxy S25 Ultra & AirPods Pro',
-    subtitle: 'Titanium Android Flagships, Authentic Earbuds & 65W GaN Chargers',
-    priceNote: 'From ₦16,500',
+    title: 'Samsung Galaxy Ultra & Google Pixel',
+    subtitle: '200MP Titanium flagships, Google Pixel AI cameras, AirPods Pro & 65W GaN fast chargers.',
     cta: 'Shop Android',
-    themeClass: 'slide-emerald',
+    themeClass: 'slide-teal',
     image: './assets/samsung-s25-ultra.jpg',
     imageAlt: 'Samsung Galaxy S25 Ultra',
-    secondaryImage: './assets/airpods-pro-studio.jpg',
-    secondaryAlt: 'Apple AirPods Pro 3'
+    secondaryImage: './assets/google-pixel-8-pro.jpg',
+    secondaryAlt: 'Google Pixel 8 Pro'
+  }
+];
+
+/* Curated 10 Homepage Showcase IDs — 1 signature item per type with quick Arrow (→) to its full department */
+window.ZUBBY_HOME_SHOWCASE_IDS = [
+  'iphone-18-pro-max',
+  'macbook-pro-m4',
+  'samsung-s25-ultra',
+  'google-pixel-8-pro',
+  'dell-latitude-7430',
+  'hp-elitebook-840',
+  'ipad-pro-m4',
+  'ps5-slim-1tb',
+  'airpods-pro-3',
+  'gan-charger-65w'
+];
+
+/* Default Verified Customer Reviews (merged cleanly with user-submitted reviews in localStorage) */
+window.ZUBBY_DEFAULT_REVIEWS = [
+  {
+    id: 'rev-seed-1',
+    targetId: 'store',
+    name: 'Emeka Nwosu',
+    rating: 5,
+    comment: 'Walked into their No. 1 Tetlow Road shop in Owerri and picked up an iPhone 15 Pro Max. Battery health and Face ID were 100% clean as promised.',
+    date: 'Dec 12, 2026'
+  },
+  {
+    id: 'rev-seed-2',
+    targetId: 'store',
+    name: 'Adaeze Okoro',
+    rating: 5,
+    comment: 'Bought my Dell Latitude 7430 for remote work and got a free checkup right at the store. Super reliable team and fast WhatsApp replies.',
+    date: 'Dec 15, 2026'
+  },
+  {
+    id: 'rev-seed-3',
+    targetId: 'store',
+    name: 'Chukwudi Ibe',
+    rating: 5,
+    comment: 'Ordered PS5 Slim with extra DualSense pad. Same-day delivery in Owerri and I inspected everything before paying on delivery.',
+    date: 'Dec 18, 2026'
+  },
+  {
+    id: 'rev-seed-4',
+    targetId: 'iphone-18-pro-max',
+    name: 'Uchechi Opara',
+    rating: 5,
+    comment: 'Sealed authentic unit with crisp display and great camera quality. Zubby Teck delivered right on schedule.',
+    date: 'Dec 17, 2026'
   }
 ];
 
 /**
- * Dynamic variant pricing engine: recalculates live when user selects Storage (64GB–1TB) or Condition (Brand New / UK Used)
+ * Dynamic variant pricing engine: recalculates live by Storage & Condition
  */
 window.getVariantPricing = function getVariantPricing(product, storage, condition) {
   const base = product.price;
@@ -146,29 +200,26 @@ window.ZUBBY_PRODUCTS = [
     name: 'Apple iPhone 18 Pro Max',
     brand: 'Apple',
     category: 'iphones',
-    subtitle: '256GB • Deep Burgundy',
+    subtitle: '256GB • Midnight Titanium',
     price: 2150000,
-    originalPrice: 2300000,
+    originalPrice: 2290000,
     rating: 5.0,
-    reviews: 29,
+    reviews: 31,
     badge: 'New',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 220000, '1TB': 460000 },
-    colors: ['Deep Burgundy', 'Pearl White', 'Cosmic Orange', 'Space Black'],
+    colors: ['Midnight Titanium', 'Pearl White', 'Cosmic Orange'],
     colorImages: {
-      'Deep Burgundy': './assets/iphone-18-burgundy.jpg',
+      'Midnight Titanium': './assets/iphone-18-pro-max.jpg',
       'Pearl White': './assets/iphone-17-silver.jpg',
-      'Cosmic Orange': './assets/iphone-17-orange.jpg',
-      'Space Black': './assets/iphone-black.jpg'
+      'Cosmic Orange': './assets/iphone-17-orange.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
     ukUsedFactor: 0.82,
-    image: './assets/iphone-18-burgundy.jpg',
+    image: './assets/iphone-18-pro-max.jpg',
     specs: {
       Display: '6.9" Super Retina XDR 120Hz ProMotion',
       Chip: 'Next-Gen Apple Pro Silicon',
@@ -176,7 +227,7 @@ window.ZUBBY_PRODUCTS = [
       Network: '5G Factory Unlocked (All Nigerian Networks)',
       Warranty: '12 Months Verified Store Warranty'
     },
-    description: 'Signature Deep Burgundy Titanium flagship with wide Pro camera plateau, all-day battery life, and factory-unlocked 5G performance.'
+    description: 'Deep Midnight Titanium flagship with Apple wide Pro camera plateau, smooth 120Hz ProMotion OLED display, and factory-unlocked 5G.'
   },
   {
     id: 'iphone-17-pro-max',
@@ -188,19 +239,16 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 1980000,
     rating: 4.9,
     reviews: 41,
-    badge: 'Hot Deal',
+    badge: 'Popular',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 440000 },
-    colors: ['Cosmic Orange', 'Pearl White', 'Deep Burgundy', 'Space Black'],
+    colors: ['Cosmic Orange', 'Pearl White', 'Midnight Titanium'],
     colorImages: {
       'Cosmic Orange': './assets/iphone-17-orange.jpg',
       'Pearl White': './assets/iphone-17-silver.jpg',
-      'Deep Burgundy': './assets/iphone-18-burgundy.jpg',
-      'Space Black': './assets/iphone-black.jpg'
+      'Midnight Titanium': './assets/iphone-18-pro-max.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
@@ -213,7 +261,7 @@ window.ZUBBY_PRODUCTS = [
       Network: '5G Factory Unlocked (eSIM + Nano-SIM)',
       Warranty: '12 Months Official & Store Warranty'
     },
-    description: 'The iconic Cosmic Orange iPhone 17 Pro Max delivering pro-grade photography, smooth 120Hz display, and fast USB-C transfers.'
+    description: 'Iconic Cosmic Orange iPhone 17 Pro Max delivering pro-grade photography, 120Hz ProMotion display, and fast USB-C transfers.'
   },
   {
     id: 'iphone-17-pro',
@@ -227,16 +275,14 @@ window.ZUBBY_PRODUCTS = [
     reviews: 24,
     badge: 'New',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 190000, '1TB': 390000 },
-    colors: ['Pearl White', 'Cosmic Orange', 'Space Black'],
+    colors: ['Pearl White', 'Cosmic Orange', 'Midnight Titanium'],
     colorImages: {
       'Pearl White': './assets/iphone-17-silver.jpg',
       'Cosmic Orange': './assets/iphone-17-orange.jpg',
-      'Space Black': './assets/iphone-black.jpg'
+      'Midnight Titanium': './assets/iphone-18-pro-max.jpg'
     },
     conditions: ['Brand New', 'UK Used'],
     defaultCondition: 'Brand New',
@@ -257,14 +303,12 @@ window.ZUBBY_PRODUCTS = [
     brand: 'Apple',
     category: 'iphones',
     subtitle: '256GB • Natural Titanium',
-    price: 1520000,
-    originalPrice: 1650000,
+    price: 1483000,
+    originalPrice: 1600000,
     rating: 4.9,
     reviews: 53,
     badge: 'Popular',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 375000 },
@@ -299,8 +343,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 67,
     badge: 'Top Seller',
     badgeType: 'dark',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 160000, '1TB': 320000 },
@@ -335,8 +377,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 59,
     badge: 'UK Used',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '256GB',
     storageDelta: { '128GB': -75000, '256GB': 0, '512GB': 125000 },
@@ -356,7 +396,7 @@ window.ZUBBY_PRODUCTS = [
       Security: '100% Working Face ID & True Tone',
       Network: '5G Factory Unlocked'
     },
-    description: 'Matte Space Black stainless steel flagship with Dynamic Island, 48MP main sensor, and big 6.7-inch display — verified clean UK Used.'
+    description: 'Matte Space Black stainless steel flagship with Dynamic Island, 48MP main sensor, and 6.7-inch display — verified clean UK Used.'
   },
   {
     id: 'iphone-14-pro',
@@ -368,10 +408,8 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 810000,
     rating: 4.8,
     reviews: 48,
-    badge: 'Hot Deal',
+    badge: 'Popular',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '128GB',
     storageDelta: { '128GB': 0, '256GB': 75000, '512GB': 160000 },
@@ -399,17 +437,15 @@ window.ZUBBY_PRODUCTS = [
     brand: 'Apple',
     category: 'iphones',
     subtitle: '256GB • Sierra Blue',
-    price: 645000,
-    originalPrice: 705000,
+    price: 572000,
+    originalPrice: 635000,
     rating: 4.8,
     reviews: 62,
     badge: 'Popular',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '256GB',
-    storageDelta: { '128GB': -55000, '256GB': 0, '512GB': 110000 },
+    storageDelta: { '128GB': -45000, '256GB': 0, '512GB': 110000 },
     colors: ['Sierra Blue', 'Space Black'],
     colorImages: {
       'Sierra Blue': './assets/iphone-13-blue.jpg',
@@ -438,10 +474,8 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 530000,
     rating: 4.7,
     reviews: 74,
-    badge: 'Hot Deal',
+    badge: 'Best Value',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '128GB',
     storageDelta: { '128GB': 0, '256GB': 55000, '512GB': 110000 },
@@ -474,8 +508,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 88,
     badge: 'Value',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['64GB', '128GB', '256GB'],
     defaultStorage: '128GB',
     storageDelta: { '64GB': -30000, '128GB': 0, '256GB': 45000 },
@@ -504,8 +536,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 51,
     badge: 'Budget Pro',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: false,
     storages: ['64GB', '256GB'],
     defaultStorage: '64GB',
     storageDelta: { '64GB': 0, '256GB': 38000 },
@@ -523,7 +553,7 @@ window.ZUBBY_PRODUCTS = [
     description: 'Clean Grade-A iPhone XS Max featuring a vibrant 6.5-inch OLED display, stainless steel rails, and reliable everyday speed.'
   },
 
-  /* ======================= 2. ANDROID SMARTPHONES (5 Unique Models / 5 Unique Photos) ======================= */
+  /* ======================= 2. ANDROID & GOOGLE PIXEL (6 Unique Models / 6 Unique Photos) ======================= */
   {
     id: 'samsung-s25-ultra',
     name: 'Samsung Galaxy S25 Ultra',
@@ -536,8 +566,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 37,
     badge: 'New',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 185000, '1TB': 360000 },
@@ -560,6 +588,35 @@ window.ZUBBY_PRODUCTS = [
     description: 'Samsung’s ultimate 200MP Titanium flagship packed with built-in S-Pen, Snapdragon 8 Elite performance, and Galaxy AI tools.'
   },
   {
+    id: 'google-pixel-8-pro',
+    name: 'Google Pixel 8 Pro',
+    brand: 'Google',
+    category: 'smartphones',
+    subtitle: '256GB • Bay Blue • Tensor G3',
+    price: 627000,
+    originalPrice: 685000,
+    rating: 4.9,
+    reviews: 38,
+    badge: 'Google AI',
+    badgeType: 'blue',
+    storages: ['128GB', '256GB', '512GB'],
+    defaultStorage: '256GB',
+    storageDelta: { '128GB': -45000, '256GB': 0, '512GB': 95000 },
+    colors: ['Bay Blue'],
+    conditions: ['Brand New', 'UK Used'],
+    defaultCondition: 'UK Used',
+    brandNewFactor: 1.22,
+    image: './assets/google-pixel-8-pro.jpg',
+    specs: {
+      Display: '6.7" Super Actua LTPO OLED 120Hz',
+      Chip: 'Google Tensor G3 + Titan M2 Security',
+      Camera: '50MP Main + 48MP 5x Telephoto + 48MP Ultrawide',
+      Features: 'Magic Editor, Best Take & 7 Years Android Updates',
+      Network: '5G Factory Unlocked (Dual SIM / eSIM)'
+    },
+    description: 'Signature Bay Blue Google Pixel 8 Pro featuring industry-leading computational photography, pure clean Android, and super-bright Actua display.'
+  },
+  {
     id: 'samsung-z-flip-6',
     name: 'Samsung Galaxy Z Flip 6',
     brand: 'Samsung',
@@ -571,8 +628,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 21,
     badge: 'Foldable',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['256GB', '512GB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 130000 },
@@ -600,10 +655,8 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 760000,
     rating: 4.9,
     reviews: 64,
-    badge: 'Hot Deal',
+    badge: 'Top Seller',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 95000 },
@@ -623,7 +676,7 @@ window.ZUBBY_PRODUCTS = [
       Stylus: 'Integrated S-Pen Included',
       Battery: '5,000mAh All-Day Endurance'
     },
-    description: 'Nigeria’s most sought-after Android powerhouse — 200MP Nightography zoom, S-Pen productivity, and spotless UK Used grade.'
+    description: '200MP Nightography zoom, integrated S-Pen productivity, and spotless Grade-A UK Used quality checked at Zubby Teck.'
   },
   {
     id: 'samsung-a55-5g',
@@ -637,8 +690,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 44,
     badge: 'Popular',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['128GB', '256GB'],
     defaultStorage: '256GB',
     storageDelta: { '128GB': -40000, '256GB': 0 },
@@ -667,8 +718,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 39,
     badge: '5G Value',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 58000 },
@@ -683,7 +732,7 @@ window.ZUBBY_PRODUCTS = [
       Battery: '5,110mAh + 45W Turbo Charger in Box',
       Protection: 'IP68 Dust & Water Resistant'
     },
-    description: 'Curved 1.5K AMOLED display, 200MP OIS camera, and rapid 45W charging — unbeatable Android performance under ₦400k.'
+    description: 'Curved 1.5K AMOLED display, 200MP OIS camera, and rapid 45W charging — crisp everyday Android performance.'
   },
 
   /* ======================= 3. MACBOOKS & LAPTOPS (8 Unique Models / 8 Unique Photos) ======================= */
@@ -699,8 +748,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 27,
     badge: 'New',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '512GB': 0, '1TB': 340000 },
@@ -734,8 +781,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 46,
     badge: 'Popular',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 220000, '1TB': 440000 },
@@ -769,8 +814,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 19,
     badge: 'RTX Gaming',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '1TB',
     storageDelta: { '512GB': -140000, '1TB': 0 },
@@ -800,8 +843,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 23,
     badge: '2-in-1 OLED',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '512GB': 0, '1TB': 180000 },
@@ -831,8 +872,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 22,
     badge: 'Executive',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '512GB': 0, '1TB': 160000 },
@@ -862,8 +901,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 35,
     badge: 'Business Pro',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '256GB': -65000, '512GB': 0, '1TB': 115000 },
@@ -891,10 +928,8 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 545000,
     rating: 4.8,
     reviews: 54,
-    badge: 'Hot Deal',
+    badge: 'Top Value',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 55000, '1TB': 120000 },
@@ -924,8 +959,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 61,
     badge: 'Best Value',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '512GB',
     storageDelta: { '256GB': -45000, '512GB': 0, '1TB': 95000 },
@@ -956,8 +989,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 26,
     badge: 'M4 OLED',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['256GB', '512GB', '1TB'],
     defaultStorage: '256GB',
     storageDelta: { '256GB': 0, '512GB': 210000, '1TB': 450000 },
@@ -991,8 +1022,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 33,
     badge: 'Popular',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['128GB', '256GB', '512GB'],
     defaultStorage: '128GB',
     storageDelta: { '128GB': 0, '256GB': 125000, '512GB': 250000 },
@@ -1026,10 +1055,8 @@ window.ZUBBY_PRODUCTS = [
     originalPrice: 875000,
     rating: 5.0,
     reviews: 57,
-    badge: 'Hot Deal',
+    badge: 'Popular',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['1TB'],
     defaultStorage: '1TB',
     colors: ['Glacier White'],
@@ -1058,8 +1085,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 43,
     badge: 'UK Used',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['1TB'],
     defaultStorage: '1TB',
     colors: ['Jet Black'],
@@ -1087,8 +1112,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 65,
     badge: 'Authentic',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['Standard'],
     defaultStorage: 'Standard',
     colors: ['Midnight White/Black'],
@@ -1118,8 +1141,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 49,
     badge: 'Authentic',
     badgeType: 'blue',
-    hotDeal: true,
-    featured: true,
     storages: ['USB-C Case'],
     defaultStorage: 'USB-C Case',
     colors: ['Gloss White'],
@@ -1147,8 +1168,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 31,
     badge: 'ANC Pro',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['Bluetooth 5.3'],
     defaultStorage: 'Bluetooth 5.3',
     colors: ['Platinum Silver'],
@@ -1176,8 +1195,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 92,
     badge: 'Best Seller',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['Standard'],
     defaultStorage: 'Standard',
     colors: ['Phantom Black'],
@@ -1205,8 +1222,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 78,
     badge: 'Budget Hit',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['Standard'],
     defaultStorage: 'Standard',
     colors: ['Midnight Black'],
@@ -1236,8 +1251,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 45,
     badge: 'MagSafe',
     badgeType: 'blue',
-    hotDeal: false,
-    featured: true,
     storages: ['10,000mAh'],
     defaultStorage: '10,000mAh',
     colors: ['Natural Titanium'],
@@ -1265,8 +1278,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 63,
     badge: 'Fast Charge',
     badgeType: 'hot',
-    hotDeal: true,
-    featured: true,
     storages: ['65W GaN'],
     defaultStorage: '65W GaN',
     colors: ['Matte Black'],
@@ -1294,8 +1305,6 @@ window.ZUBBY_PRODUCTS = [
     reviews: 52,
     badge: 'Essential',
     badgeType: 'dark',
-    hotDeal: false,
-    featured: true,
     storages: ['7-in-1'],
     defaultStorage: '7-in-1',
     colors: ['Space Gray'],

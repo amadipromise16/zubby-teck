@@ -1,6 +1,14 @@
 /**
- * ZUBBY TECK — Fresh Compact Responsive Storefront Engine
- * Smooth Hero Slider · Category Strip · Bidirectional CSS Marquees · Direct Add-to-Cart · WhatsApp & Pay-on-Delivery Checkout
+ * ZUBBY TECK COMPUTERS GADGET & COMMUNICATION SERVICE
+ * Storefront Application Engine
+ * - Clean Minimal Header + Collapsible Search + Hamburger Menu
+ * - Larger Hero Slider + Category Strip + Smooth Bidirectional Marquees
+ * - Curated Homepage Showcase (1 per type + Arrow to Department)
+ * - App-Grade Shop Filter Drawer (#/shop only)
+ * - Working Sign In / Create Account / Forgot Password / Google & Facebook Modal
+ * - Interactive Google Map (Both Tetlow Road Owerri Shops) + Full About Page
+ * - Working Customer Reviews System (Store + Product Reviews, Persisted & Sanitized)
+ * - Clean Checkout (Blank Inputs, Standard Delivery with no fee, Pay on Delivery & WhatsApp Only)
  */
 
 (function () {
@@ -10,27 +18,32 @@
   const PRODUCTS = window.ZUBBY_PRODUCTS || [];
   const CATEGORIES = window.ZUBBY_CATEGORIES || [];
   const HERO_SLIDES = window.ZUBBY_HERO_SLIDES || [];
+  const SHOWCASE_IDS = window.ZUBBY_HOME_SHOWCASE_IDS || [];
+  const DEFAULT_REVIEWS = window.ZUBBY_DEFAULT_REVIEWS || [];
 
-  const CART_KEY = 'zubby_teck_cart_v5';
-  const WISH_KEY = 'zubby_teck_wish_v5';
+  const CART_KEY = 'zubby_teck_cart_v6';
+  const WISH_KEY = 'zubby_teck_wish_v6';
+  const REVIEWS_KEY = 'zubby_teck_reviews_v1';
+  const USERS_KEY = 'zubby_teck_users_v1';
+  const SESSION_KEY = 'zubby_teck_session_v1';
 
   const DEPT_META = {
     iphones: { title: 'iPhones', desc: 'Authentic Brand New & clean Grade-A UK Used iPhones from XS Max to 18 Pro Max.' },
-    laptops: { title: 'MacBooks & Laptops', desc: 'Apple MacBook Pro/Air, HP EliteBook & Spectre, Dell XPS & Latitude, Lenovo ThinkPad & RTX Gaming.' },
+    laptops: { title: 'Mac & Laptops', desc: 'Apple MacBook Pro/Air, HP EliteBook & Spectre, Dell XPS & Latitude, Lenovo ThinkPad & RTX Gaming.' },
     ipads: { title: 'Apple iPads', desc: 'Ultra Retina OLED iPad Pro M4 and fast iPad Air M3 for study, design & productivity.' },
-    smartphones: { title: 'Android Smartphones', desc: 'Samsung Galaxy S25 Ultra, Z Flip 6, S23 Ultra, Galaxy A55 5G & Xiaomi Redmi Note 14 Pro.' },
-    gaming: { title: 'PlayStation & Gaming', desc: 'PlayStation 5 Slim 1TB, PS4 Pro & authentic Sony DualSense wireless controllers.' },
-    audio: { title: 'AirPods & Audio', desc: 'Authentic Apple AirPods Pro, Studio ANC wireless headphones, Oraimo FreePods & itel earbuds.' },
-    accessories: { title: 'Chargers & Laptop Hubs', desc: '65W GaN multi-port fast chargers, MagSafe wireless power banks & 7-in-1 aluminum USB-C hubs.' },
-    'hot-deals': { title: 'Hot Deals', desc: 'Top Naira price drops across flagship phones, laptops, consoles & accessories today.' }
+    smartphones: { title: 'Android & Google Pixel', desc: 'Samsung Galaxy S25 Ultra, Google Pixel 8 Pro, Z Flip 6, S23 Ultra, Galaxy A55 & Redmi Note 14 Pro.' },
+    gaming: { title: 'Gaming', desc: 'PlayStation 5 Slim 1TB, PS4 Pro & authentic Sony DualSense wireless controllers.' },
+    audio: { title: 'Audio', desc: 'Authentic Apple AirPods Pro, Studio ANC wireless headphones, Oraimo FreePods & itel earbuds.' },
+    accessories: { title: 'Chargers & Hubs', desc: '65W GaN multi-port fast chargers, MagSafe wireless power banks & 7-in-1 aluminum USB-C hubs.' }
   };
 
   /* -------------------- STATE -------------------- */
   let state = {
     cart: loadJSON(CART_KEY, []),
     wishlist: loadJSON(WISH_KEY, []),
-    homeTab: 'all',
-    homePage: 1,
+    reviews: loadReviews(),
+    user: loadSession(),
+    activeShopId: STORE.shops[0].id,
     deptSort: 'featured',
     shopFilters: {
       q: '',
@@ -46,12 +59,17 @@
     checkout: {
       delivery: 'pickup',
       payment: 'cod'
-    }
+    },
+    authView: 'signin', // signin | signup | forgot | reset | social | account | terms | privacy
+    authSocialProvider: 'Google',
+    authMessage: null,
+    resetTargetEmail: '',
+    resetCodeExpected: ''
   };
 
   let heroTimer = null;
 
-  /* -------------------- UTILITIES -------------------- */
+  /* -------------------- STORAGE & SECURITY UTILITIES -------------------- */
   function loadJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -67,18 +85,73 @@
     } catch (_) {}
   }
 
-  function formatNaira(amount) {
-    const num = Math.round(Number(amount) || 0);
-    return '₦' + num.toLocaleString('en-NG');
+  function loadReviews() {
+    const saved = loadJSON(REVIEWS_KEY, null);
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+    return DEFAULT_REVIEWS.slice();
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveSession(user, remember) {
+    state.user = user;
+    try {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      if (user) {
+        const serialized = JSON.stringify(user);
+        if (remember) localStorage.setItem(SESSION_KEY, serialized);
+        else sessionStorage.setItem(SESSION_KEY, serialized);
+      }
+    } catch (_) {}
+    updateHeaderBadges();
+  }
+
+  // SHA-256 password hashing using Web Crypto API (with deterministic fallback)
+  async function hashPassword(password) {
+    const clean = String(password || '');
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode('zubby_teck_salt_2026:' + clean);
+        const buf = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+    } catch (_) {}
+    // Fallback hash if crypto.subtle unavailable in non-secure file context
+    let h = 2166136261;
+    const salted = 'zubby_teck_salt_2026:' + clean;
+    for (let i = 0; i < salted.length; i++) {
+      h ^= salted.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'fb_' + (h >>> 0).toString(16);
   }
 
   function esc(str) {
-    return String(str || '')
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+  }
+
+  function formatNaira(amount) {
+    const num = Math.round(Number(amount) || 0);
+    return '₦' + num.toLocaleString('en-NG');
   }
 
   function waUrl(message) {
@@ -103,7 +176,7 @@
     }, 2600);
   }
 
-  function bumpCartBadge() {
+  function bumpCartIcon() {
     const btn = document.getElementById('open-cart-btn');
     if (!btn) return;
     btn.classList.remove('bump');
@@ -111,15 +184,33 @@
     btn.classList.add('bump');
   }
 
-  /* -------------------- CART & WISHLIST ACTIONS -------------------- */
+  /* -------------------- HEADER BADGES (HIDE WHEN 0!) -------------------- */
   function updateHeaderBadges() {
     const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
-    const cartCountEl = document.getElementById('cart-count');
-    const wishCountEl = document.getElementById('wishlist-count');
-    if (cartCountEl) cartCountEl.textContent = String(totalQty);
-    if (wishCountEl) wishCountEl.textContent = String(state.wishlist.length);
+    const wishQty = state.wishlist.length;
+
+    const cartBadge = document.getElementById('cart-count');
+    const wishBadge = document.getElementById('wishlist-count');
+    const authDot = document.getElementById('auth-status-dot');
+    const menuAuthBtn = document.getElementById('menu-auth-btn');
+
+    if (cartBadge) {
+      cartBadge.textContent = String(totalQty);
+      cartBadge.hidden = totalQty === 0;
+    }
+    if (wishBadge) {
+      wishBadge.textContent = String(wishQty);
+      wishBadge.hidden = wishQty === 0;
+    }
+    if (authDot) {
+      authDot.hidden = !state.user;
+    }
+    if (menuAuthBtn) {
+      menuAuthBtn.textContent = state.user ? `Account (${state.user.name})` : 'Sign In / Create Account';
+    }
   }
 
+  /* -------------------- CART & WISHLIST -------------------- */
   function addToCart(productId, opts = {}) {
     const product = getProductById(productId);
     if (!product) return;
@@ -151,7 +242,7 @@
 
     saveJSON(CART_KEY, state.cart);
     updateHeaderBadges();
-    bumpCartBadge();
+    bumpCartIcon();
     renderCartDrawer();
     showToast(`Added ${product.name} to cart`);
   }
@@ -160,9 +251,7 @@
     const idx = state.cart.findIndex((i) => i.key === key);
     if (idx === -1) return;
     state.cart[idx].qty += delta;
-    if (state.cart[idx].qty <= 0) {
-      state.cart.splice(idx, 1);
-    }
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
     saveJSON(CART_KEY, state.cart);
     updateHeaderBadges();
     renderCartDrawer();
@@ -183,37 +272,10 @@
     saveJSON(WISH_KEY, state.wishlist);
     updateHeaderBadges();
     renderWishlistDrawer();
-    // Refresh visible heart buttons in DOM without full re-render
     document.querySelectorAll(`[data-wish-id="${productId}"]`).forEach((btn) => {
       btn.classList.toggle('saved', !exists);
       btn.setAttribute('aria-pressed', String(!exists));
     });
-  }
-
-  /* -------------------- DRAWERS -------------------- */
-  function openDrawer(type) {
-    const backdrop = document.getElementById('drawer-backdrop');
-    const cartD = document.getElementById('cart-drawer');
-    const wishD = document.getElementById('wishlist-drawer');
-    if (backdrop) backdrop.hidden = false;
-    if (type === 'cart') {
-      renderCartDrawer();
-      if (wishD) { wishD.classList.remove('open'); wishD.setAttribute('aria-hidden', 'true'); }
-      if (cartD) { cartD.classList.add('open'); cartD.setAttribute('aria-hidden', 'false'); }
-    } else {
-      renderWishlistDrawer();
-      if (cartD) { cartD.classList.remove('open'); cartD.setAttribute('aria-hidden', 'true'); }
-      if (wishD) { wishD.classList.add('open'); wishD.setAttribute('aria-hidden', 'false'); }
-    }
-  }
-
-  function closeDrawers() {
-    const backdrop = document.getElementById('drawer-backdrop');
-    const cartD = document.getElementById('cart-drawer');
-    const wishD = document.getElementById('wishlist-drawer');
-    if (backdrop) backdrop.hidden = true;
-    if (cartD) { cartD.classList.remove('open'); cartD.setAttribute('aria-hidden', 'true'); }
-    if (wishD) { wishD.classList.remove('open'); wishD.setAttribute('aria-hidden', 'true'); }
   }
 
   function getCartSubtotal() {
@@ -221,13 +283,52 @@
   }
 
   function buildWhatsAppCartMessage(extra = '') {
-    const lines = ['Hello ZUBBY TECK, I would like to order:'];
+    const lines = [`Hello ${STORE.name}, I would like to order:`];
     state.cart.forEach((item, i) => {
       lines.push(`${i + 1}. ${item.name} (${item.storage} | ${item.condition} | ${item.color}) x${item.qty} - ${formatNaira(item.price * item.qty)}`);
     });
-    lines.push(`Subtotal: ${formatNaira(getCartSubtotal())}`);
+    lines.push(`Total: ${formatNaira(getCartSubtotal())}`);
     if (extra) lines.push(extra);
     return lines.join('\n');
+  }
+
+  /* -------------------- DRAWERS (MENU, CART, WISHLIST) -------------------- */
+  function openDrawer(type) {
+    closeDrawers();
+    const backdrop = document.getElementById('drawer-backdrop');
+    if (backdrop) backdrop.hidden = false;
+
+    const map = {
+      menu: document.getElementById('menu-drawer'),
+      cart: document.getElementById('cart-drawer'),
+      wishlist: document.getElementById('wishlist-drawer')
+    };
+    if (type === 'cart') renderCartDrawer();
+    if (type === 'wishlist') renderWishlistDrawer();
+
+    const target = map[type];
+    if (target) {
+      target.classList.add('open');
+      target.setAttribute('aria-hidden', 'false');
+    }
+    if (type === 'menu') {
+      const btn = document.getElementById('open-menu-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function closeDrawers() {
+    const backdrop = document.getElementById('drawer-backdrop');
+    if (backdrop) backdrop.hidden = true;
+    ['menu-drawer', 'cart-drawer', 'wishlist-drawer'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    });
+    const btn = document.getElementById('open-menu-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
   }
 
   function renderCartDrawer() {
@@ -237,14 +338,14 @@
     if (!body || !foot) return;
 
     const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-    if (countEl) countEl.textContent = `(${totalQty})`;
+    if (countEl) countEl.textContent = totalQty > 0 ? `(${totalQty})` : '';
 
     if (state.cart.length === 0) {
       body.innerHTML = `
         <div class="zt-empty-box">
-          <p style="font-weight:700;color:var(--text);margin-bottom:6px;">Your cart is empty</p>
-          <p style="font-size:13px;margin-bottom:14px;">Tap Add to Cart on any iPhone, laptop, iPad, PS5 or accessory.</p>
-          <a href="#/shop" class="zt-btn-primary" id="empty-shop-link">Browse Store</a>
+          <p style="font-weight:800;color:var(--text);margin-bottom:6px;">Your cart is empty</p>
+          <p style="font-size:13px;margin-bottom:14px;">Tap Add to Cart on any device to get started.</p>
+          <a href="#/shop" class="zt-btn-primary" id="empty-shop-link">Browse Shop</a>
         </div>
       `;
       foot.innerHTML = '';
@@ -257,18 +358,16 @@
       .map(
         (item) => `
       <div class="zt-cart-item">
-        <div class="zt-cart-thumb">
-          <img src="${esc(item.image)}" alt="${esc(item.name)}" />
-        </div>
+        <div class="zt-cart-thumb"><img src="${esc(item.image)}" alt="${esc(item.name)}" /></div>
         <div class="zt-cart-info">
           <div class="zt-cart-title">${esc(item.name)}</div>
           <div class="zt-cart-meta">${esc(item.storage)} &bull; ${esc(item.condition)} &bull; ${esc(item.color)}</div>
           <div class="zt-cart-row">
             <strong style="font-size:13.5px;">${formatNaira(item.price * item.qty)}</strong>
             <div class="zt-qty-ctrl">
-              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="-1" aria-label="Decrease quantity">&minus;</button>
+              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="-1" aria-label="Decrease">&minus;</button>
               <span>${item.qty}</span>
-              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
+              <button type="button" data-qty-key="${esc(item.key)}" data-qty-delta="1" aria-label="Increase">+</button>
             </div>
           </div>
         </div>
@@ -277,15 +376,14 @@
       )
       .join('');
 
-    const subtotal = getCartSubtotal();
     foot.innerHTML = `
       <div class="zt-summary-row" style="border:none;padding:0 0 10px;">
-        <span style="font-weight:700;">Subtotal</span>
-        <strong style="font-size:17px;">${formatNaira(subtotal)}</strong>
+        <span style="font-weight:700;">Total</span>
+        <strong style="font-size:17px;">${formatNaira(getCartSubtotal())}</strong>
       </div>
       <div style="display:grid;gap:8px;">
         <a href="#/checkout" class="zt-btn-primary" id="drawer-checkout-btn">Proceed to Checkout</a>
-        <a href="${waUrl(buildWhatsAppCartMessage())}" target="_blank" rel="noopener" class="zt-btn-wa">Order via WhatsApp (09013007188)</a>
+        <a href="${waUrl(buildWhatsAppCartMessage())}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa">Order via WhatsApp (09013007188)</a>
       </div>
     `;
 
@@ -303,14 +401,14 @@
     const body = document.getElementById('wishlist-drawer-body');
     const countEl = document.getElementById('drawer-wish-count');
     if (!body) return;
-    if (countEl) countEl.textContent = `(${state.wishlist.length})`;
+    if (countEl) countEl.textContent = state.wishlist.length > 0 ? `(${state.wishlist.length})` : '';
 
     const items = state.wishlist.map(getProductById).filter(Boolean);
-    if (items.length === 0) {
+    if (!items.length) {
       body.innerHTML = `
         <div class="zt-empty-box">
-          <p style="font-weight:700;color:var(--text);margin-bottom:6px;">No saved items yet</p>
-          <p style="font-size:13px;">Tap the heart icon on any device to keep it handy for later.</p>
+          <p style="font-weight:800;color:var(--text);margin-bottom:6px;">No saved items yet</p>
+          <p style="font-size:13px;">Tap the heart icon on any device to save it here.</p>
         </div>
       `;
       return;
@@ -320,16 +418,14 @@
       .map(
         (p) => `
       <div class="zt-cart-item">
-        <a href="#/product/${esc(p.id)}" class="zt-cart-thumb" data-close-drawer>
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
-        </a>
+        <a href="#/product/${esc(p.id)}" class="zt-cart-thumb" data-close-drawer><img src="${esc(p.image)}" alt="${esc(p.name)}" /></a>
         <div class="zt-cart-info">
           <a href="#/product/${esc(p.id)}" class="zt-cart-title" data-close-drawer>${esc(p.name)}</a>
           <div class="zt-cart-meta">${esc(p.subtitle)}</div>
           <div class="zt-cart-row">
             <strong style="font-size:13.5px;">${formatNaira(p.price)}</strong>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="zt-atc-btn" style="padding:5px 9px;width:auto;" data-add-cart="${esc(p.id)}">Add to Cart</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="zt-atc-btn" style="padding:5px 9px;flex:none;" data-add-cart="${esc(p.id)}">Add to Cart</button>
               <button type="button" class="zt-link-btn" style="color:var(--danger);" data-remove-wish="${esc(p.id)}">Remove</button>
             </div>
           </div>
@@ -348,6 +444,650 @@
     );
   }
 
+  /* -------------------- AUTH MODAL (SIGN IN / CREATE ONE / FORGOT PWD / GOOGLE & FACEBOOK) -------------------- */
+  function openAuthModal(view) {
+    closeDrawers();
+    state.authMessage = null;
+    if (view) {
+      state.authView = view;
+    } else {
+      state.authView = state.user ? 'account' : 'signin';
+    }
+    const backdrop = document.getElementById('auth-modal-backdrop');
+    if (backdrop) backdrop.hidden = false;
+    renderAuthModal();
+  }
+
+  function closeAuthModal() {
+    const backdrop = document.getElementById('auth-modal-backdrop');
+    if (backdrop) backdrop.hidden = true;
+    state.authMessage = null;
+  }
+
+  function eyeSvg() {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+  }
+
+  function googleSvg() {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>`;
+  }
+
+  function facebookSvg() {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M15.1 12.6l.4-2.6h-2.5V8.3c0-.7.35-1.4 1.45-1.4h1.15V4.7s-1.05-.18-2.05-.18c-2.1 0-3.45 1.27-3.45 3.56v1.92H7.8v2.6h2.3v6.28h2.9v-6.28h2.1z"/></svg>`;
+  }
+
+  function renderAuthModal() {
+    const box = document.getElementById('auth-modal-content');
+    if (!box) return;
+
+    const msgHtml = state.authMessage
+      ? `<div class="zt-auth-msg ${esc(state.authMessage.type)}">${esc(state.authMessage.text)}</div>`
+      : '';
+
+    const headBlock = (title, sub) => `
+      <div class="zt-auth-head">
+        <div class="zt-auth-head-left">
+          <img src="./assets/zubby-logo.jpg" alt="ZUBBY TECK" class="zt-auth-logo" />
+          <div>
+            <h2 class="zt-auth-title" id="auth-modal-title">${esc(title)}</h2>
+            <p class="zt-auth-sub">${esc(sub)}</p>
+          </div>
+        </div>
+        <button type="button" class="zt-icon-close" id="auth-close-btn" aria-label="Close">&times;</button>
+      </div>
+    `;
+
+    const legalFooter = `
+      <div class="zt-auth-legal">
+        By continuing, you agree to our <button type="button" data-auth-nav="terms">Terms</button> and <button type="button" data-auth-nav="privacy">Privacy Policy</button>
+      </div>
+    `;
+
+    if (state.authView === 'account' && state.user) {
+      box.innerHTML = `
+        ${headBlock('My Account', 'Signed in to ZUBBY TECK')}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:16px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;">
+              ${esc((state.user.name || 'Z').charAt(0).toUpperCase())}
+            </div>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:15px;">${esc(state.user.name)}</div>
+              <div style="font-size:12.5px;color:var(--muted);word-break:break-all;">${esc(state.user.email)}</div>
+              <div style="font-size:11px;font-weight:700;color:var(--primary);margin-top:2px;">Signed in via ${esc(state.user.provider || 'Email')}</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:9px;">
+            <a href="#/shop" class="zt-btn-primary" id="auth-go-shop">Continue Shopping</a>
+            <button type="button" class="zt-btn-secondary" id="auth-open-saved">Saved Items (${state.wishlist.length})</button>
+            <button type="button" class="zt-btn-secondary" id="auth-signout-btn" style="color:var(--danger);">Sign Out</button>
+          </div>
+        </div>
+      `;
+    } else if (state.authView === 'signup') {
+      box.innerHTML = `
+        ${headBlock('Create account', 'Join ZUBBY TECK in seconds')}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <form id="auth-signup-form" autocomplete="on">
+            <label class="zt-auth-label" for="su-name">Full Name</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="text" id="su-name" required maxlength="80" autocomplete="name" />
+            </div>
+
+            <label class="zt-auth-label" for="su-email">Email</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="email" id="su-email" required maxlength="100" autocomplete="email" />
+            </div>
+
+            <label class="zt-auth-label" for="su-password">Password</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="password" id="su-password" required minlength="6" maxlength="64" autocomplete="new-password" style="padding-right:42px;" />
+              <button type="button" class="zt-pwd-toggle" data-toggle-pwd="su-password" aria-label="Show password">${eyeSvg()}</button>
+            </div>
+
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Create Account</button>
+          </form>
+
+          <div class="zt-auth-divider">OR CONTINUE WITH</div>
+          <div class="zt-social-grid">
+            <button type="button" class="zt-social-btn" data-social="Google">${googleSvg()} Google</button>
+            <button type="button" class="zt-social-btn" data-social="Facebook">${facebookSvg()} Facebook</button>
+          </div>
+
+          <div class="zt-auth-switch">
+            Already have an account? <button type="button" class="zt-auth-orange-link" data-auth-nav="signin">Sign In</button>
+          </div>
+        </div>
+        ${legalFooter}
+      `;
+    } else if (state.authView === 'forgot') {
+      box.innerHTML = `
+        ${headBlock('Forgot password', 'Verify your email to reset your password')}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <form id="auth-forgot-form">
+            <label class="zt-auth-label" for="fp-email">Registered Email</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="email" id="fp-email" required maxlength="100" />
+            </div>
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Send Verification Code</button>
+          </form>
+          <div class="zt-auth-switch">
+            Remembered your password? <button type="button" class="zt-auth-orange-link" data-auth-nav="signin">Back to Sign In</button>
+          </div>
+        </div>
+      `;
+    } else if (state.authView === 'reset') {
+      box.innerHTML = `
+        ${headBlock('Reset password', `For ${state.resetTargetEmail}`)}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <form id="auth-reset-form">
+            <label class="zt-auth-label" for="rs-code">6-Digit Verification Code</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="text" id="rs-code" required maxlength="6" inputmode="numeric" />
+            </div>
+
+            <label class="zt-auth-label" for="rs-password">New Password (min 6 characters)</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="password" id="rs-password" required minlength="6" maxlength="64" style="padding-right:42px;" />
+              <button type="button" class="zt-pwd-toggle" data-toggle-pwd="rs-password" aria-label="Show password">${eyeSvg()}</button>
+            </div>
+
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Update Password</button>
+          </form>
+          <div class="zt-auth-switch">
+            <button type="button" class="zt-auth-orange-link" data-auth-nav="signin">Back to Sign In</button>
+          </div>
+        </div>
+      `;
+    } else if (state.authView === 'social') {
+      const prov = state.authSocialProvider;
+      box.innerHTML = `
+        ${headBlock(`Continue with ${prov}`, `Quick sign in using your ${prov} email`)}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <form id="auth-social-form">
+            <label class="zt-auth-label" for="soc-name">Your Name</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="text" id="soc-name" required maxlength="80" />
+            </div>
+            <label class="zt-auth-label" for="soc-email">${esc(prov)} Email</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="email" id="soc-email" required maxlength="100" />
+            </div>
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Continue as ${esc(prov)} User</button>
+          </form>
+          <div class="zt-auth-switch">
+            <button type="button" class="zt-auth-orange-link" data-auth-nav="signin">Back to Sign In</button>
+          </div>
+        </div>
+        ${legalFooter}
+      `;
+    } else if (state.authView === 'terms' || state.authView === 'privacy') {
+      const isTerms = state.authView === 'terms';
+      box.innerHTML = `
+        ${headBlock(isTerms ? 'Terms of Service' : 'Privacy Policy', STORE.companyFullName)}
+        <div class="zt-auth-body" style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+          ${
+            isTerms
+              ? `<p>All devices sold by <strong>${esc(STORE.companyFullName)}</strong> are verified for authenticity before dispatch or in-store pickup at our Tetlow Road, Owerri shops.</p>
+                 <p>Customers may pay on delivery in Owerri after physical inspection or confirm orders via our official WhatsApp line (${STORE.whatsappDisplay}).</p>`
+              : `<p><strong>${esc(STORE.companyFullName)}</strong> respects your privacy. Account details, saved items, and order notes are stored securely on your browser and used solely to fulfill your gadget orders.</p>
+                 <p>Contact us anytime at <strong>${esc(STORE.email)}</strong> or <strong>${esc(STORE.officePhoneDisplay)}</strong>.</p>`
+          }
+          <button type="button" class="zt-btn-primary" style="width:100%;margin-top:8px;" data-auth-nav="signin">Back to Sign In</button>
+        </div>
+      `;
+    } else {
+      // Default: Sign In (Exact clean structure matching reference screenshot)
+      box.innerHTML = `
+        ${headBlock('Welcome back', 'Sign in to your account')}
+        <div class="zt-auth-body">
+          ${msgHtml}
+          <form id="auth-signin-form" autocomplete="on">
+            <label class="zt-auth-label" for="si-email">Email</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="email" id="si-email" required maxlength="100" autocomplete="email" />
+            </div>
+
+            <label class="zt-auth-label" for="si-password">Password</label>
+            <div class="zt-auth-input-wrap">
+              <input class="zt-auth-input" type="password" id="si-password" required minlength="6" maxlength="64" autocomplete="current-password" style="padding-right:42px;" />
+              <button type="button" class="zt-pwd-toggle" data-toggle-pwd="si-password" aria-label="Show password">${eyeSvg()}</button>
+            </div>
+
+            <div class="zt-auth-row">
+              <label class="zt-remember">
+                <input type="checkbox" id="si-remember" checked />
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="zt-auth-orange-link" data-auth-nav="forgot">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="zt-btn-orange" style="width:100%;">Sign In</button>
+          </form>
+
+          <div class="zt-auth-divider">OR CONTINUE WITH</div>
+          <div class="zt-social-grid">
+            <button type="button" class="zt-social-btn" data-social="Google">${googleSvg()} Google</button>
+            <button type="button" class="zt-social-btn" data-social="Facebook">${facebookSvg()} Facebook</button>
+          </div>
+
+          <div class="zt-auth-switch">
+            Don't have an account? <button type="button" class="zt-auth-orange-link" data-auth-nav="signup">Create one</button>
+          </div>
+        </div>
+        ${legalFooter}
+      `;
+    }
+
+    bindAuthModalEvents(box);
+  }
+
+  function bindAuthModalEvents(box) {
+    const closeBtn = box.querySelector('#auth-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', closeAuthModal);
+
+    box.querySelectorAll('[data-auth-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.authView = btn.getAttribute('data-auth-nav');
+        state.authMessage = null;
+        renderAuthModal();
+      });
+    });
+
+    box.querySelectorAll('[data-social]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.authSocialProvider = btn.getAttribute('data-social');
+        state.authView = 'social';
+        state.authMessage = null;
+        renderAuthModal();
+      });
+    });
+
+    box.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.getAttribute('data-toggle-pwd'));
+        if (input) input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const signOutBtn = box.querySelector('#auth-signout-btn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', () => {
+        saveSession(null, false);
+        showToast('Signed out cleanly');
+        closeAuthModal();
+      });
+    }
+
+    const goShop = box.querySelector('#auth-go-shop');
+    if (goShop) goShop.addEventListener('click', closeAuthModal);
+
+    const openSaved = box.querySelector('#auth-open-saved');
+    if (openSaved) {
+      openSaved.addEventListener('click', () => {
+        closeAuthModal();
+        openDrawer('wishlist');
+      });
+    }
+
+    // Handle Sign Up
+    const suForm = box.querySelector('#auth-signup-form');
+    if (suForm) {
+      suForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = box.querySelector('#su-name').value.trim();
+        const email = box.querySelector('#su-email').value.trim().toLowerCase();
+        const pwd = box.querySelector('#su-password').value;
+
+        if (name.length < 2 || !isValidEmail(email) || pwd.length < 6) {
+          state.authMessage = { type: 'error', text: 'Please enter a valid name, email, and password (6+ characters).' };
+          renderAuthModal();
+          return;
+        }
+
+        const users = loadJSON(USERS_KEY, []);
+        if (users.some((u) => u.email === email)) {
+          state.authMessage = { type: 'error', text: 'An account with this email already exists. Please Sign In.' };
+          renderAuthModal();
+          return;
+        }
+
+        const hash = await hashPassword(pwd);
+        users.push({ name, email, hash, provider: 'Email', createdAt: new Date().toISOString() });
+        saveJSON(USERS_KEY, users);
+        saveSession({ name, email, provider: 'Email' }, true);
+        showToast(`Welcome to ZUBBY TECK, ${name}!`);
+        closeAuthModal();
+      });
+    }
+
+    // Handle Sign In
+    const siForm = box.querySelector('#auth-signin-form');
+    if (siForm) {
+      siForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = box.querySelector('#si-email').value.trim().toLowerCase();
+        const pwd = box.querySelector('#si-password').value;
+        const remember = box.querySelector('#si-remember').checked;
+
+        const users = loadJSON(USERS_KEY, []);
+        const found = users.find((u) => u.email === email);
+        if (!found) {
+          state.authMessage = { type: 'error', text: 'No account found for this email. Tap "Create one" to register.' };
+          renderAuthModal();
+          return;
+        }
+
+        const hash = await hashPassword(pwd);
+        if (found.hash !== hash) {
+          state.authMessage = { type: 'error', text: 'Incorrect password. Try again or tap "Forgot password?".' };
+          renderAuthModal();
+          return;
+        }
+
+        saveSession({ name: found.name, email: found.email, provider: 'Email' }, remember);
+        showToast(`Welcome back, ${found.name}!`);
+        closeAuthModal();
+      });
+    }
+
+    // Handle Forgot Password Step 1
+    const fpForm = box.querySelector('#auth-forgot-form');
+    if (fpForm) {
+      fpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = box.querySelector('#fp-email').value.trim().toLowerCase();
+        const users = loadJSON(USERS_KEY, []);
+        const found = users.find((u) => u.email === email);
+        if (!found) {
+          state.authMessage = { type: 'error', text: 'No registered account found with that email address.' };
+          renderAuthModal();
+          return;
+        }
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        state.resetTargetEmail = email;
+        state.resetCodeExpected = code;
+        state.authView = 'reset';
+        state.authMessage = { type: 'success', text: `Verification code generated: ${code} — enter it below to set your new password.` };
+        renderAuthModal();
+      });
+    }
+
+    // Handle Forgot Password Step 2 (Reset)
+    const rsForm = box.querySelector('#auth-reset-form');
+    if (rsForm) {
+      rsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = box.querySelector('#rs-code').value.trim();
+        const newPwd = box.querySelector('#rs-password').value;
+
+        if (code !== state.resetCodeExpected) {
+          state.authMessage = { type: 'error', text: 'Invalid verification code. Please check the 6-digit code.' };
+          renderAuthModal();
+          return;
+        }
+        if (newPwd.length < 6) {
+          state.authMessage = { type: 'error', text: 'New password must be at least 6 characters.' };
+          renderAuthModal();
+          return;
+        }
+
+        const users = loadJSON(USERS_KEY, []);
+        const idx = users.findIndex((u) => u.email === state.resetTargetEmail);
+        if (idx !== -1) {
+          users[idx].hash = await hashPassword(newPwd);
+          saveJSON(USERS_KEY, users);
+        }
+        state.resetCodeExpected = '';
+        state.authView = 'signin';
+        state.authMessage = { type: 'success', text: 'Password updated! You can now sign in with your new password.' };
+        renderAuthModal();
+      });
+    }
+
+    // Handle Social Sign In (Google / Facebook)
+    const socForm = box.querySelector('#auth-social-form');
+    if (socForm) {
+      socForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = box.querySelector('#soc-name').value.trim();
+        const email = box.querySelector('#soc-email').value.trim().toLowerCase();
+        if (name.length < 2 || !isValidEmail(email)) {
+          state.authMessage = { type: 'error', text: 'Please enter a valid name and email address.' };
+          renderAuthModal();
+          return;
+        }
+        saveSession({ name, email, provider: state.authSocialProvider }, true);
+        showToast(`Signed in with ${state.authSocialProvider} as ${name}`);
+        closeAuthModal();
+      });
+    }
+  }
+
+  /* -------------------- WORKING CUSTOMER REVIEWS WIDGET -------------------- */
+  function getReviewsFor(targetId) {
+    if (targetId === 'store') {
+      return state.reviews.filter((r) => r.targetId === 'store');
+    }
+    const specific = state.reviews.filter((r) => r.targetId === targetId);
+    return specific;
+  }
+
+  function renderStars(count) {
+    const n = Math.max(1, Math.min(5, Math.round(count || 5)));
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function renderReviewsSection(targetId, headingTitle, headingSub) {
+    const list = getReviewsFor(targetId);
+    const avg = list.length ? (list.reduce((s, r) => s + r.rating, 0) / list.length).toFixed(1) : '5.0';
+
+    return `
+      <section class="zt-reviews-section" data-reviews-root="${esc(targetId)}">
+        <div class="zt-strip-head" style="margin-bottom:14px;">
+          <div>
+            <h2 class="zt-strip-title">${esc(headingTitle)}</h2>
+            <p class="zt-strip-sub">${esc(headingSub)}</p>
+          </div>
+          <span class="zt-rating-summary">★ ${avg} &bull; ${list.length} Review${list.length === 1 ? '' : 's'}</span>
+        </div>
+
+        <div class="zt-reviews-grid">
+          <!-- Write a Review Form -->
+          <form class="zt-card-panel" data-review-form="${esc(targetId)}">
+            <h3 style="font-size:16px;margin-bottom:8px;">Write a Review</h3>
+            <div class="zt-field">
+              <label>Your Rating</label>
+              <div class="zt-star-picker" data-star-picker>
+                ${[1, 2, 3, 4, 5]
+                  .map(
+                    (star) =>
+                      `<button type="button" class="zt-star-btn active" data-star-val="${star}" aria-label="${star} stars">★</button>`
+                  )
+                  .join('')}
+              </div>
+              <input type="hidden" name="rating" value="5" />
+            </div>
+
+            <div class="zt-field">
+              <label for="rev-name-${esc(targetId)}">Your Name *</label>
+              <input type="text" id="rev-name-${esc(targetId)}" name="name" required maxlength="60" value="${state.user ? esc(state.user.name) : ''}" />
+            </div>
+
+            <div class="zt-field">
+              <label for="rev-comment-${esc(targetId)}">Your Experience *</label>
+              <textarea id="rev-comment-${esc(targetId)}" name="comment" rows="3" required maxlength="400"></textarea>
+            </div>
+
+            <button type="submit" class="zt-btn-primary" style="width:100%;">Post Review</button>
+          </form>
+
+          <!-- Live Posted Reviews -->
+          <div class="zt-review-list">
+            ${
+              list.length
+                ? list
+                    .map(
+                      (r) => `
+                  <article class="zt-review-card">
+                    <div class="zt-review-top">
+                      <span class="zt-review-author">${esc(r.name)}</span>
+                      <span class="zt-review-date">${esc(r.date)}</span>
+                    </div>
+                    <div class="zt-review-stars" aria-label="${r.rating} out of 5 stars">${renderStars(r.rating)}</div>
+                    <p class="zt-review-text">${esc(r.comment)}</p>
+                  </article>
+                `
+                    )
+                    .join('')
+                : `
+                  <div class="zt-card-panel zt-empty-box" style="padding:26px;">
+                    <p style="font-weight:700;color:var(--text);margin:0 0 4px;">No reviews for this device yet</p>
+                    <p style="font-size:13px;margin:0;">Be the first customer to share your experience.</p>
+                  </div>
+                `
+            }
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function bindReviewForms(container, rerenderFn) {
+    container.querySelectorAll('[data-review-form]').forEach((form) => {
+      const targetId = form.getAttribute('data-review-form');
+      const ratingInput = form.querySelector('input[name="rating"]');
+      const starBtns = form.querySelectorAll('[data-star-val]');
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.getAttribute('data-star-val'), 10);
+          if (ratingInput) ratingInput.value = String(val);
+          starBtns.forEach((b) => {
+            const bVal = parseInt(b.getAttribute('data-star-val'), 10);
+            b.classList.toggle('active', bVal <= val);
+          });
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.querySelector('input[name="name"]').value.trim();
+        const comment = form.querySelector('textarea[name="comment"]').value.trim();
+        const rating = Math.max(1, Math.min(5, parseInt(ratingInput ? ratingInput.value : '5', 10) || 5));
+
+        if (name.length < 2) {
+          showToast('Please enter your name (at least 2 characters)');
+          return;
+        }
+        if (comment.length < 5) {
+          showToast('Please write a short review (at least 5 characters)');
+          return;
+        }
+
+        const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const newReview = {
+          id: 'rev-' + Date.now(),
+          targetId,
+          name: name.slice(0, 60),
+          rating,
+          comment: comment.slice(0, 400),
+          date: today
+        };
+
+        state.reviews.unshift(newReview);
+        saveJSON(REVIEWS_KEY, state.reviews);
+        showToast('Thank you! Your review has been posted.');
+        rerenderFn();
+      });
+    });
+  }
+
+  /* -------------------- INTERACTIVE GOOGLE MAP BLOCK (BOTH OWERRI SHOPS) -------------------- */
+  function renderMapSection() {
+    const activeShop = STORE.shops.find((s) => s.id === state.activeShopId) || STORE.shops[0];
+    const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(activeShop.mapQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+    const externalUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeShop.mapQuery)}`;
+
+    return `
+      <section class="zt-map-section" id="store-locations-map">
+        <div class="zt-strip-head" style="margin-bottom:14px;">
+          <div>
+            <h2 class="zt-strip-title">Visit Our Owerri Shops</h2>
+            <p class="zt-strip-sub">${esc(STORE.companyFullName)} &bull; Tap a branch to view on Google Maps</p>
+          </div>
+        </div>
+
+        <div class="zt-map-grid">
+          <div class="zt-shop-cards">
+            ${STORE.shops
+              .map(
+                (shop) => `
+              <div class="zt-shop-loc-card ${shop.id === activeShop.id ? 'active' : ''}" data-select-shop="${esc(shop.id)}" role="button" tabindex="0">
+                <span class="zt-shop-loc-tag">${esc(shop.name)}</span>
+                <h3>${esc(shop.address)}</h3>
+                <p>${esc(shop.note)}</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
+                  <span style="color:var(--primary);">Show on Map &rarr;</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.mapQuery)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);" data-stop-prop>Open Directions</a>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+
+            <div class="zt-card-panel" style="padding:14px 16px;">
+              <div style="font-size:13px;display:grid;gap:6px;">
+                <div><strong>Office Phone:</strong> <a href="tel:${esc(STORE.officePhoneRaw)}" style="color:var(--primary);font-weight:700;">${esc(STORE.officePhoneDisplay)}</a></div>
+                <div><strong>WhatsApp Orders:</strong> <a href="https://wa.me/${esc(STORE.whatsappRaw)}" target="_blank" rel="noopener noreferrer" style="color:var(--wa-green-dark);font-weight:700;">${esc(STORE.whatsappDisplay)}</a></div>
+                <div><strong>Company Email:</strong> <a href="mailto:${esc(STORE.email)}" style="color:var(--primary);font-weight:700;">${esc(STORE.email)}</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zt-map-frame-wrap">
+            <iframe
+              class="zt-map-iframe"
+              title="ZUBBY TECK Owerri Store Map - ${esc(activeShop.address)}"
+              src="${embedSrc}"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <div class="zt-map-bar">
+              <span>📍 ${esc(activeShop.address)}</span>
+              <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);white-space:nowrap;">Open in Google Maps &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function bindMapEvents(container, rerenderFn) {
+    container.querySelectorAll('[data-stop-prop]').forEach((a) => {
+      a.addEventListener('click', (e) => e.stopPropagation());
+    });
+    container.querySelectorAll('[data-select-shop]').forEach((card) => {
+      const select = () => {
+        state.activeShopId = card.getAttribute('data-select-shop');
+        rerenderFn();
+      };
+      card.addEventListener('click', select);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select();
+        }
+      });
+    });
+  }
+
   /* -------------------- CARD BUILDERS -------------------- */
   function renderMarqueeCard(p) {
     return `
@@ -360,7 +1100,7 @@
             <h3 class="zt-mcard-name">${esc(p.name)}</h3>
           </a>
           <div class="zt-mcard-meta">${esc(p.subtitle)}</div>
-          <div class="zt-mcard-price"><span>From</span> ${formatNaira(p.price)}</div>
+          <div class="zt-mcard-price">${formatNaira(p.price)}</div>
           <div class="zt-card-atc">
             <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
           </div>
@@ -369,10 +1109,11 @@
     `;
   }
 
-  function renderGridCard(p) {
+  function renderGridCard(p, showDeptArrow = false) {
     const saved = state.wishlist.includes(p.id);
     const tagClass =
       p.badgeType === 'hot' ? 'zt-tag-hot' : p.badgeType === 'blue' ? 'zt-tag-blue' : 'zt-tag-dark';
+    const deptInfo = DEPT_META[p.category] || { title: 'Shop' };
 
     return `
       <article class="zt-pcard">
@@ -394,6 +1135,7 @@
         </a>
 
         <div class="zt-pcard-body">
+          ${showDeptArrow ? `<span class="zt-pcard-dept">${esc(deptInfo.title)}</span>` : ''}
           <a href="#/product/${esc(p.id)}">
             <h3 class="zt-pcard-name">${esc(p.name)}</h3>
           </a>
@@ -404,6 +1146,11 @@
           </div>
           <div class="zt-card-atc">
             <button type="button" class="zt-atc-btn" data-add-cart="${esc(p.id)}">Add to Cart</button>
+            ${
+              showDeptArrow
+                ? `<a href="#/${esc(p.category)}" class="zt-dept-arrow-btn" title="View all ${esc(deptInfo.title)}" aria-label="View all ${esc(deptInfo.title)}">&rarr;</a>`
+                : ''
+            }
           </div>
         </div>
       </article>
@@ -412,7 +1159,6 @@
 
   function renderMarqueeSection(title, subtitle, viewAllRoute, items, direction) {
     if (!items.length) return '';
-    // Duplicate list once cleanly inside marquee track for seamless infinite CSS glide
     const trackMarkup = items.map(renderMarqueeCard).join('') + items.map(renderMarqueeCard).join('');
     const dirClass = direction === 'right' ? 'dir-right' : 'dir-left';
     return `
@@ -443,34 +1189,10 @@
     const gamingAudioAcc = PRODUCTS.filter(
       (p) => p.category === 'gaming' || p.category === 'audio' || p.category === 'accessories'
     );
-
-    // Filter for Featured Paginated Grid
-    const tabPool =
-      state.homeTab === 'all'
-        ? PRODUCTS
-        : state.homeTab === 'hot-deals'
-          ? PRODUCTS.filter((p) => p.hotDeal)
-          : PRODUCTS.filter((p) => p.category === state.homeTab);
-
-    const perPage = 10;
-    const totalPages = Math.max(1, Math.ceil(tabPool.length / perPage));
-    if (state.homePage > totalPages) state.homePage = 1;
-    const startIdx = (state.homePage - 1) * perPage;
-    const pageItems = tabPool.slice(startIdx, startIdx + perPage);
-
-    const homeTabs = [
-      { id: 'all', label: 'All Tech' },
-      { id: 'iphones', label: 'iPhones' },
-      { id: 'laptops', label: 'Laptops' },
-      { id: 'ipads', label: 'iPads' },
-      { id: 'smartphones', label: 'Android' },
-      { id: 'gaming', label: 'PS5 Gaming' },
-      { id: 'audio', label: 'Audio' },
-      { id: 'accessories', label: 'Chargers & Hubs' }
-    ];
+    const showcaseItems = SHOWCASE_IDS.map(getProductById).filter(Boolean);
 
     root.innerHTML = `
-      <!-- 1. Compact Clickable Hero Slider -->
+      <!-- 1. Larger, Clean Auto-Sliding Hero Banner -->
       <section class="zt-hero-section">
         <div class="zt-container">
           <div class="zt-hero-slider" id="zt-hero-slider">
@@ -479,13 +1201,9 @@
                 (s) => `
                 <a href="${esc(s.route)}" class="zt-hero-slide ${esc(s.themeClass)}">
                   <div class="zt-slide-copy">
-                    <span class="zt-slide-tag">${esc(s.tag)}</span>
-                    <h2 class="zt-slide-title">${esc(s.title)}</h2>
+                    <h1 class="zt-slide-title">${esc(s.title)}</h1>
                     <p class="zt-slide-sub">${esc(s.subtitle)}</p>
-                    <div class="zt-slide-foot">
-                      <span class="zt-slide-cta">${esc(s.cta)} &rarr;</span>
-                      <span class="zt-slide-price">${esc(s.priceNote)}</span>
-                    </div>
+                    <span class="zt-slide-cta">${esc(s.cta)} &rarr;</span>
                   </div>
                   <div class="zt-slide-visual">
                     <div class="zt-slide-img-card">
@@ -515,11 +1233,11 @@
         </div>
       </section>
 
-      <!-- 2. Main Categories Strip Immediately Below Hero -->
+      <!-- 2. Larger Main Categories Strip -->
       <section class="zt-catstrip-wrap" aria-label="Shop by Category">
         <div class="zt-container">
           <div class="zt-catstrip-box">
-            <button type="button" class="zt-catstrip-btn zt-catstrip-prev" id="zt-cat-prev" aria-label="Scroll categories left">&#8249;</button>
+            <button type="button" class="zt-catstrip-btn zt-catstrip-prev" id="zt-cat-prev" aria-label="Scroll left">&#8249;</button>
             <div class="zt-catstrip-track" id="zt-cat-track">
               ${CATEGORIES.map(
                 (cat) => `
@@ -532,117 +1250,51 @@
               `
               ).join('')}
             </div>
-            <button type="button" class="zt-catstrip-btn zt-catstrip-next" id="zt-cat-next" aria-label="Scroll categories right">&#8250;</button>
+            <button type="button" class="zt-catstrip-btn zt-catstrip-next" id="zt-cat-next" aria-label="Scroll right">&#8250;</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. Continuous Auto-Moving Bidirectional Marquee Strips -->
-      ${renderMarqueeSection('Featured iPhones', 'Brand New Sealed & Grade-A UK Used • Tap to pick storage & condition', '#/iphones', iphones, 'left')}
-      ${renderMarqueeSection('Featured Androids', 'Samsung Galaxy Flagships & Xiaomi 5G Smartphones', '#/smartphones', androids, 'right')}
-      ${renderMarqueeSection('MacBooks, Laptops & iPads', 'Apple M4/M3, HP EliteBook, Dell Latitude, ThinkPad & iPad Pro', '#/laptops', laptopsAndIpads, 'left')}
-      ${renderMarqueeSection('PS5 Gaming, AirPods & Chargers', 'PlayStation 5 Slim, DualSense, AirPods Pro, Oraimo & Fast Chargers', '#/gaming', gamingAudioAcc, 'right')}
+      <!-- 3. Smooth Continuous Bidirectional Marquee Strips -->
+      ${renderMarqueeSection('Featured iPhones', 'Brand New Sealed & Grade-A UK Used • Tap any phone to select storage & condition', '#/iphones', iphones, 'left')}
+      ${renderMarqueeSection('Featured Androids & Google Pixel', 'Samsung Galaxy Flagships, Google Pixel & Xiaomi 5G', '#/smartphones', androids, 'right')}
+      ${renderMarqueeSection('MacBooks, Laptops & iPads', 'Apple MacBook, HP EliteBook, Dell Latitude, Lenovo ThinkPad & iPad Pro', '#/laptops', laptopsAndIpads, 'left')}
+      ${renderMarqueeSection('Gaming, AirPods & Chargers', 'PlayStation 5 Slim, DualSense, AirPods Pro, Oraimo & Fast Chargers', '#/gaming', gamingAudioAcc, 'right')}
 
-      <!-- 4. Featured Products Responsive Paginated Grid -->
-      <section class="zt-grid-section" id="featured-catalog">
+      <!-- 4. Curated Homepage Showcase (1 Signature Item Per Category + Arrow to Full Category) -->
+      <section class="zt-grid-section">
         <div class="zt-container">
-          <div class="zt-grid-head">
+          <div class="zt-strip-head" style="margin-bottom:14px;">
             <div>
-              <h2 class="zt-strip-title">Featured Products</h2>
-              <p class="zt-strip-sub">Showing ${pageItems.length} of ${tabPool.length} verified devices &bull; Direct Add to Cart</p>
+              <h2 class="zt-strip-title">Explore Every Department</h2>
+              <p class="zt-strip-sub">Add directly to cart or tap the arrow (&rarr;) to explore all models in that category</p>
             </div>
-            <div class="zt-filter-pills" role="tablist" aria-label="Filter featured products">
-              ${homeTabs
-                .map(
-                  (t) =>
-                    `<button type="button" class="zt-pill ${state.homeTab === t.id ? 'active' : ''}" data-home-tab="${t.id}">${esc(t.label)}</button>`
-                )
-                .join('')}
-            </div>
+            <a href="#/shop" class="zt-strip-link">Shop All &rarr;</a>
           </div>
 
           <div class="zt-product-grid">
-            ${pageItems.map(renderGridCard).join('')}
-          </div>
-
-          ${
-            totalPages > 1
-              ? `
-            <nav class="zt-pager" aria-label="Product pages">
-              <button type="button" class="zt-page-btn" data-home-page="${state.homePage - 1}" ${state.homePage <= 1 ? 'disabled' : ''}>Prev</button>
-              ${Array.from({ length: totalPages }, (_, i) => i + 1)
-                .map(
-                  (num) =>
-                    `<button type="button" class="zt-page-btn ${num === state.homePage ? 'active' : ''}" data-home-page="${num}">${num}</button>`
-                )
-                .join('')}
-              <button type="button" class="zt-page-btn" data-home-page="${state.homePage + 1}" ${state.homePage >= totalPages ? 'disabled' : ''}>Next</button>
-            </nav>
-          `
-              : ''
-          }
-
-          <!-- Trust Highlights -->
-          <div class="zt-trust-strip">
-            <div class="zt-trust-card">
-              <div class="zt-trust-icon">✓</div>
-              <div>
-                <h5>100% Authentic Devices</h5>
-                <p>Checked battery, Face ID &amp; original parts</p>
-              </div>
-            </div>
-            <div class="zt-trust-card">
-              <div class="zt-trust-icon">₦</div>
-              <div>
-                <h5>Pay on Delivery (Owerri)</h5>
-                <p>Inspect your gadget before paying</p>
-              </div>
-            </div>
-            <div class="zt-trust-card">
-              <div class="zt-trust-icon">📍</div>
-              <div>
-                <h5>Free Store Pickup</h5>
-                <p>Zubby Teck Store, Owerri</p>
-              </div>
-            </div>
-            <div class="zt-trust-card">
-              <div class="zt-trust-icon">💬</div>
-              <div>
-                <h5>Instant WhatsApp Support</h5>
-                <p>Direct replies on 09013007188</p>
-              </div>
-            </div>
+            ${showcaseItems.map((p) => renderGridCard(p, true)).join('')}
           </div>
         </div>
       </section>
+
+      <!-- 5. Interactive Google Map & Owerri Shops -->
+      <div class="zt-container">
+        ${renderMapSection()}
+      </div>
+
+      <!-- 6. Working Customer Reviews -->
+      <div class="zt-container">
+        ${renderReviewsSection('store', 'Customer Reviews', 'Real feedback from ZUBBY TECK shoppers — write yours below')}
+      </div>
     `;
 
     initHeroSlider();
     initCategoryStrip();
     initMarqueeTouchPause(root);
     bindCardInteractions(root);
-
-    root.querySelectorAll('[data-home-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.homeTab = btn.getAttribute('data-home-tab');
-        state.homePage = 1;
-        renderHome(root);
-        const gridEl = document.getElementById('featured-catalog');
-        if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    root.querySelectorAll('[data-home-page]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = parseInt(btn.getAttribute('data-home-page'), 10);
-        if (!Number.isNaN(p)) {
-          state.homePage = p;
-          renderHome(root);
-          const gridEl = document.getElementById('featured-catalog');
-          if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+    bindMapEvents(root, () => renderHome(root));
+    bindReviewForms(root, () => renderHome(root));
   }
 
   function initHeroSlider() {
@@ -668,7 +1320,7 @@
 
     function restart() {
       if (heroTimer) clearInterval(heroTimer);
-      heroTimer = setInterval(() => go(index + 1), 4600);
+      heroTimer = setInterval(() => go(index + 1), 4800);
     }
 
     if (prevBtn) prevBtn.addEventListener('click', () => { go(index - 1); restart(); });
@@ -680,7 +1332,6 @@
       });
     });
 
-    // Touch swipe support on mobile
     let startX = 0;
     let startY = 0;
     slider.addEventListener(
@@ -765,8 +1416,7 @@
 
   function renderDepartment(root, deptKey) {
     const meta = DEPT_META[deptKey] || { title: 'Catalog', desc: 'Authentic devices at ZUBBY TECK.' };
-    const raw = deptKey === 'hot-deals' ? PRODUCTS.filter((p) => p.hotDeal) : PRODUCTS.filter((p) => p.category === deptKey);
-    const items = sortProducts(raw, state.deptSort);
+    const items = sortProducts(PRODUCTS.filter((p) => p.category === deptKey), state.deptSort);
 
     root.innerHTML = `
       <div class="zt-container">
@@ -785,7 +1435,7 @@
         </div>
 
         <div class="zt-product-grid">
-          ${items.map(renderGridCard).join('')}
+          ${items.map((p) => renderGridCard(p, false)).join('')}
         </div>
       </div>
     `;
@@ -800,23 +1450,19 @@
     }
   }
 
-  /* -------------------- PAGE 3: SHOP ALL (LEFT FILTER SIDEBAR ONLY HERE) -------------------- */
-  function renderShop(root, queryStr) {
-    if (typeof queryStr === 'string') {
-      state.shopFilters.q = queryStr;
-    }
-
+  /* -------------------- PAGE 3: SHOP ALL (APP-GRADE FILTER UI/UX ONLY HERE) -------------------- */
+  function renderShop(root) {
     const f = state.shopFilters;
     const brands = Array.from(new Set(PRODUCTS.map((p) => p.brand))).sort();
     const storageOpts = ['64GB', '128GB', '256GB', '512GB', '1TB'];
     const condOpts = ['Brand New', 'UK Used'];
     const catOpts = [
       { id: 'iphones', label: 'iPhones' },
-      { id: 'laptops', label: 'MacBooks & Laptops' },
-      { id: 'ipads', label: 'iPads' },
-      { id: 'smartphones', label: 'Android Smartphones' },
-      { id: 'gaming', label: 'PlayStation & Gaming' },
-      { id: 'audio', label: 'AirPods & Audio' },
+      { id: 'laptops', label: 'Mac & Laptops' },
+      { id: 'smartphones', label: 'Android & Pixel' },
+      { id: 'ipads', label: 'Apple iPads' },
+      { id: 'gaming', label: 'Gaming' },
+      { id: 'audio', label: 'Audio' },
       { id: 'accessories', label: 'Chargers & Hubs' }
     ];
 
@@ -837,18 +1483,32 @@
       f.sort
     );
 
+    const activeFilterCount =
+      f.categories.length +
+      f.brands.length +
+      f.storages.length +
+      f.conditions.length +
+      (f.maxPrice < 2600000 ? 1 : 0);
+
     root.innerHTML = `
       <div class="zt-container">
         <div class="zt-dept-banner">
           <div>
-            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Shop All</strong></div>
-            <h1>${f.q ? `Search: "${esc(f.q)}"` : 'Shop All ZUBBY TECK'}</h1>
-            <p>Showing ${filtered.length} of ${PRODUCTS.length} authentic devices</p>
+            <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Shop</strong></div>
+            <h1>${f.q ? `Search: "${esc(f.q)}"` : 'Shop All Products'}</h1>
+            <p>Showing ${filtered.length} of ${PRODUCTS.length} verified devices</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="zt-mobile-filter-btn" id="toggle-mobile-filters">
-              ☰ Filters
+            <button type="button" class="zt-filter-trigger" id="open-filter-drawer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+              <span>Filter</span>
+              ${activeFilterCount > 0 ? `<span class="zt-filter-count-pill">${activeFilterCount}</span>` : ''}
             </button>
+
             <select class="zt-sort-select" id="shop-sort-select" aria-label="Sort products">
               <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
               <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
@@ -858,79 +1518,90 @@
           </div>
         </div>
 
+        <div class="zt-filter-overlay ${f.mobileOpen ? 'open' : ''}" id="filter-overlay"></div>
+
         <div class="zt-shop-layout">
           <aside class="zt-filter-sidebar ${f.mobileOpen ? 'mobile-open' : ''}" id="shop-sidebar" aria-label="Product Filters">
             <div class="zt-filter-head">
-              <h3>Filters</h3>
-              <button type="button" class="zt-link-btn" id="clear-filters-btn">Clear All</button>
+              <h3>Filters ${activeFilterCount > 0 ? `<span class="zt-filter-count-pill">${activeFilterCount}</span>` : ''}</h3>
+              <div class="zt-filter-head-actions">
+                <button type="button" class="zt-link-btn" id="clear-filters-btn">Reset</button>
+                <button type="button" class="zt-filter-close-mobile" id="close-filter-drawer" aria-label="Close filters">&times;</button>
+              </div>
             </div>
 
-            <div class="zt-filter-group">
-              <h4>Category</h4>
-              ${catOpts
-                .map(
-                  (c) => `
-                <label class="zt-check-label">
-                  <input type="checkbox" data-filter-type="categories" value="${c.id}" ${f.categories.includes(c.id) ? 'checked' : ''} />
-                  <span>${esc(c.label)}</span>
-                </label>
-              `
-                )
-                .join('')}
+            <div class="zt-filter-body">
+              <div class="zt-filter-group">
+                <h4>Department</h4>
+                <div class="zt-filter-list">
+                  ${catOpts
+                    .map((c) => {
+                      const isChecked = f.categories.includes(c.id);
+                      return `
+                        <label class="zt-check-card ${isChecked ? 'checked' : ''}">
+                          <span>${esc(c.label)}</span>
+                          <input type="checkbox" data-filter-type="categories" value="${c.id}" ${isChecked ? 'checked' : ''} />
+                        </label>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="zt-filter-group">
+                <h4>Condition</h4>
+                <div class="zt-chip-grid">
+                  ${condOpts
+                    .map(
+                      (c) =>
+                        `<button type="button" class="zt-filter-chip ${f.conditions.includes(c) ? 'active' : ''}" data-chip-type="conditions" data-val="${esc(c)}">${esc(c)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="zt-filter-group">
+                <h4>Storage</h4>
+                <div class="zt-chip-grid">
+                  ${storageOpts
+                    .map(
+                      (s) =>
+                        `<button type="button" class="zt-filter-chip ${f.storages.includes(s) ? 'active' : ''}" data-chip-type="storages" data-val="${esc(s)}">${esc(s)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="zt-filter-group">
+                <h4>Max Price <span id="max-price-val">${formatNaira(f.maxPrice)}</span></h4>
+                <input type="range" class="zt-price-range" id="shop-price-range" min="20000" max="2600000" step="20000" value="${f.maxPrice}" />
+                <div class="zt-price-bounds"><span>₦20k</span><span>₦2.6M</span></div>
+              </div>
+
+              <div class="zt-filter-group">
+                <h4>Brand</h4>
+                <div class="zt-chip-grid">
+                  ${brands
+                    .map(
+                      (b) =>
+                        `<button type="button" class="zt-filter-chip ${f.brands.includes(b) ? 'active' : ''}" data-chip-type="brands" data-val="${esc(b)}">${esc(b)}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
             </div>
 
-            <div class="zt-filter-group">
-              <h4>Brand</h4>
-              ${brands
-                .map(
-                  (b) => `
-                <label class="zt-check-label">
-                  <input type="checkbox" data-filter-type="brands" value="${esc(b)}" ${f.brands.includes(b) ? 'checked' : ''} />
-                  <span>${esc(b)}</span>
-                </label>
-              `
-                )
-                .join('')}
-            </div>
-
-            <div class="zt-filter-group">
-              <h4>Max Price: <span id="max-price-val">${formatNaira(f.maxPrice)}</span></h4>
-              <input type="range" class="zt-price-range" id="shop-price-range" min="20000" max="2600000" step="20000" value="${f.maxPrice}" />
-            </div>
-
-            <div class="zt-filter-group">
-              <h4>Storage</h4>
-              ${storageOpts
-                .map(
-                  (s) => `
-                <label class="zt-check-label">
-                  <input type="checkbox" data-filter-type="storages" value="${s}" ${f.storages.includes(s) ? 'checked' : ''} />
-                  <span>${s}</span>
-                </label>
-              `
-                )
-                .join('')}
-            </div>
-
-            <div class="zt-filter-group">
-              <h4>Condition</h4>
-              ${condOpts
-                .map(
-                  (c) => `
-                <label class="zt-check-label">
-                  <input type="checkbox" data-filter-type="conditions" value="${c}" ${f.conditions.includes(c) ? 'checked' : ''} />
-                  <span>${c}</span>
-                </label>
-              `
-                )
-                .join('')}
+            <div class="zt-filter-foot-mobile">
+              <button type="button" class="zt-btn-primary" style="width:100%;" id="apply-filter-mobile">
+                Show ${filtered.length} Product${filtered.length === 1 ? '' : 's'}
+              </button>
             </div>
           </aside>
 
           <div>
             ${
               filtered.length
-                ? `<div class="zt-product-grid">${filtered.map(renderGridCard).join('')}</div>`
+                ? `<div class="zt-product-grid">${filtered.map((p) => renderGridCard(p, false)).join('')}</div>`
                 : `
               <div class="zt-card-panel zt-empty-box">
                 <p style="font-weight:800;color:var(--text);font-size:16px;margin-bottom:6px;">No matching devices found</p>
@@ -946,14 +1617,23 @@
 
     bindCardInteractions(root);
 
-    const toggleMobile = document.getElementById('toggle-mobile-filters');
-    if (toggleMobile) {
-      toggleMobile.addEventListener('click', () => {
-        state.shopFilters.mobileOpen = !state.shopFilters.mobileOpen;
-        const sb = document.getElementById('shop-sidebar');
-        if (sb) sb.classList.toggle('mobile-open', state.shopFilters.mobileOpen);
-      });
+    function setFilterDrawer(open) {
+      state.shopFilters.mobileOpen = open;
+      const sb = document.getElementById('shop-sidebar');
+      const ov = document.getElementById('filter-overlay');
+      if (sb) sb.classList.toggle('mobile-open', open);
+      if (ov) ov.classList.toggle('open', open);
     }
+
+    const openBtn = document.getElementById('open-filter-drawer');
+    const closeBtn = document.getElementById('close-filter-drawer');
+    const applyBtn = document.getElementById('apply-filter-mobile');
+    const overlay = document.getElementById('filter-overlay');
+
+    if (openBtn) openBtn.addEventListener('click', () => setFilterDrawer(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => setFilterDrawer(false));
+    if (applyBtn) applyBtn.addEventListener('click', () => setFilterDrawer(false));
+    if (overlay) overlay.addEventListener('click', () => setFilterDrawer(false));
 
     const sortEl = document.getElementById('shop-sort-select');
     if (sortEl) {
@@ -967,11 +1647,24 @@
       cb.addEventListener('change', () => {
         const type = cb.getAttribute('data-filter-type');
         const val = cb.value;
-        const arr = state.shopFilters[type];
         if (cb.checked) {
-          if (!arr.includes(val)) arr.push(val);
+          if (!state.shopFilters[type].includes(val)) state.shopFilters[type].push(val);
         } else {
+          state.shopFilters[type] = state.shopFilters[type].filter((x) => x !== val);
+        }
+        renderShop(root);
+      });
+    });
+
+    root.querySelectorAll('[data-chip-type]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const type = chip.getAttribute('data-chip-type');
+        const val = chip.getAttribute('data-val');
+        const arr = state.shopFilters[type];
+        if (arr.includes(val)) {
           state.shopFilters[type] = arr.filter((x) => x !== val);
+        } else {
+          arr.push(val);
         }
         renderShop(root);
       });
@@ -1002,11 +1695,8 @@
       };
       const searchInput = document.getElementById('global-search-input');
       if (searchInput) searchInput.value = '';
-      if (window.location.hash.includes('?')) {
-        window.location.hash = '#/shop';
-      } else {
-        renderShop(root);
-      }
+      if (window.location.hash.includes('?')) window.location.hash = '#/shop';
+      else renderShop(root);
     }
 
     const clearBtn = document.getElementById('clear-filters-btn');
@@ -1015,7 +1705,29 @@
     if (emptyReset) emptyReset.addEventListener('click', resetAllFilters);
   }
 
-  /* -------------------- PAGE 4: PRODUCT DETAIL PAGE -------------------- */
+  /* -------------------- PAGE 4: ABOUT PAGE (COMPANY + BOTH OWERRI SHOPS + GOOGLE MAP + REVIEWS) -------------------- */
+  function renderAbout(root) {
+    root.innerHTML = `
+      <div class="zt-container">
+        <section class="zt-about-hero">
+          <div class="zt-breadcrumb" style="color:rgba(255,255,255,0.75);"><a href="#/">Home</a> / <strong style="color:#fff;">About</strong></div>
+          <h1>${esc(STORE.companyFullName)}</h1>
+          <p>
+            Welcome to <strong>ZUBBY TECK</strong> — Owerri's trusted home for authentic Brand New and clean UK Used iPhones, Samsung Galaxy, Google Pixel, MacBooks, HP &amp; Dell laptops, Apple iPads, PlayStation consoles, AirPods, and fast-charging accessories. Every device is physically inspected for battery health, original display, and smooth performance before it reaches your hands.
+          </p>
+        </section>
+
+        ${renderMapSection()}
+
+        ${renderReviewsSection('store', 'Customer Reviews', 'Read honest buyer experiences or post your own review of ZUBBY TECK')}
+      </div>
+    `;
+
+    bindMapEvents(root, () => renderAbout(root));
+    bindReviewForms(root, () => renderAbout(root));
+  }
+
+  /* -------------------- PAGE 5: PRODUCT DETAIL PAGE (WITH WORKING PRODUCT REVIEWS) -------------------- */
   function renderProductDetail(root, productId) {
     const product = getProductById(productId);
     if (!product) {
@@ -1129,7 +1841,7 @@
               ${
                 sel.condition === 'Brand New'
                   ? '<strong>Brand New Sealed:</strong> Factory sealed inside original retail carton with verified warranty.'
-                  : '<strong>Grade-A UK Used:</strong> Clean foreign-used device, thoroughly inspected at Zubby Teck Store, Owerri.'
+                  : '<strong>Grade-A UK Used:</strong> Clean foreign-used device, thoroughly inspected at our Tetlow Road Owerri shops.'
               }
             </div>
 
@@ -1138,7 +1850,7 @@
               <button type="button" class="zt-btn-secondary" id="pdp-buy-btn">Buy Now</button>
             </div>
 
-            <a href="${waUrl(waMsg)}" target="_blank" rel="noopener" class="zt-btn-wa">
+            <a href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa">
               Order via WhatsApp (09013007188)
             </a>
 
@@ -1160,6 +1872,9 @@
           </div>
         </div>
 
+        <!-- Product-Specific Working Reviews -->
+        ${renderReviewsSection(product.id, `Reviews for ${product.name}`, 'Share your feedback on this device')}
+
         ${
           related.length
             ? `
@@ -1169,7 +1884,7 @@
               <a href="#/${esc(product.category)}" class="zt-strip-link">View All &rarr;</a>
             </div>
             <div class="zt-product-grid">
-              ${related.map(renderGridCard).join('')}
+              ${related.map((p) => renderGridCard(p, false)).join('')}
             </div>
           </section>
         `
@@ -1188,9 +1903,7 @@
     });
 
     const addBtn = document.getElementById('pdp-add-btn');
-    if (addBtn) {
-      addBtn.addEventListener('click', () => addToCart(product.id, sel));
-    }
+    if (addBtn) addBtn.addEventListener('click', () => addToCart(product.id, sel));
 
     const buyBtn = document.getElementById('pdp-buy-btn');
     if (buyBtn) {
@@ -1201,16 +1914,17 @@
     }
 
     bindCardInteractions(root);
+    bindReviewForms(root, () => renderProductDetail(root, product.id));
   }
 
-  /* -------------------- PAGE 5: CHECKOUT (PAY ON DELIVERY + WHATSAPP ONLY) -------------------- */
+  /* -------------------- PAGE 6: CHECKOUT (BLANK INPUTS, STANDARD DELIVERY NO FEE, COD + WHATSAPP ONLY) -------------------- */
   function renderCheckout(root) {
     if (state.cart.length === 0) {
       root.innerHTML = `
         <div class="zt-container" style="padding-top:26px;">
           <div class="zt-card-panel zt-empty-box">
             <h2>Your Cart is Empty</h2>
-            <p style="margin-bottom:14px;">Add your desired gadget first to complete pickup or delivery checkout.</p>
+            <p style="margin-bottom:14px;">Add your desired device first to complete checkout.</p>
             <a href="#/shop" class="zt-btn-primary">Shop ZUBBY TECK</a>
           </div>
         </div>
@@ -1218,9 +1932,7 @@
       return;
     }
 
-    const subtotal = getCartSubtotal();
-    const deliveryFee = state.checkout.delivery === 'delivery' ? STORE.deliveryFee : 0;
-    const total = subtotal + deliveryFee;
+    const total = getCartSubtotal();
 
     root.innerHTML = `
       <div class="zt-container">
@@ -1228,29 +1940,29 @@
           <div>
             <div class="zt-breadcrumb"><a href="#/">Home</a> / <strong>Checkout</strong></div>
             <h1>Complete Your Order</h1>
-            <p>Fast Owerri pickup, Pay on Delivery, or instant WhatsApp confirmation.</p>
+            <p>Store pickup on Tetlow Road Owerri, Standard Delivery, or instant WhatsApp confirmation.</p>
           </div>
         </div>
 
         <div class="zt-checkout-grid">
-          <form class="zt-card-panel" id="checkout-form">
+          <form class="zt-card-panel" id="checkout-form" autocomplete="on">
             <h2>1. Customer Information</h2>
             <div class="zt-form-grid">
               <div class="zt-field">
                 <label for="chk-name">Full Name *</label>
-                <input type="text" id="chk-name" required placeholder="e.g. Chinedu Okafor" />
+                <input type="text" id="chk-name" required maxlength="80" />
               </div>
               <div class="zt-field">
                 <label for="chk-phone">Phone / WhatsApp Number *</label>
-                <input type="tel" id="chk-phone" required placeholder="e.g. 0803 000 0000" />
+                <input type="tel" id="chk-phone" required maxlength="30" />
               </div>
               <div class="zt-field full">
-                <label for="chk-address">Delivery Address / Landmark (Optional for Store Pickup)</label>
-                <input type="text" id="chk-address" placeholder="Street, Area, Owerri / Imo State" />
+                <label for="chk-address">Delivery Address</label>
+                <input type="text" id="chk-address" maxlength="160" />
               </div>
               <div class="zt-field full">
-                <label for="chk-note">Order Note (Optional)</label>
-                <textarea id="chk-note" rows="2" placeholder="Preferred color check, pickup time, etc."></textarea>
+                <label for="chk-note">Order Note</label>
+                <textarea id="chk-note" rows="2" maxlength="300"></textarea>
               </div>
             </div>
 
@@ -1259,16 +1971,16 @@
               <label class="zt-radio-card ${state.checkout.delivery === 'pickup' ? 'selected' : ''}">
                 <input type="radio" name="delivery" value="pickup" ${state.checkout.delivery === 'pickup' ? 'checked' : ''} />
                 <div>
-                  <strong>Pickup at Zubby Teck Store — FREE</strong>
-                  <span>Walk in, test your device, and collect at Zubby Teck Store, Owerri.</span>
+                  <strong>Pickup at Zubby Teck Store</strong>
+                  <span>No. 1 Tetlow Road by Bank Road or No. 5 Tetlow Road by Njemanze Str., Owerri</span>
                 </div>
               </label>
 
               <label class="zt-radio-card ${state.checkout.delivery === 'delivery' ? 'selected' : ''}">
                 <input type="radio" name="delivery" value="delivery" ${state.checkout.delivery === 'delivery' ? 'checked' : ''} />
                 <div>
-                  <strong>Standard Delivery — ${formatNaira(STORE.deliveryFee)}</strong>
-                  <span>Fast dispatch to your doorstep in Owerri &amp; environs.</span>
+                  <strong>Standard Delivery</strong>
+                  <span>Fast dispatch directly to your location</span>
                 </div>
               </label>
             </div>
@@ -1279,7 +1991,7 @@
                 <input type="radio" name="payment" value="cod" ${state.checkout.payment === 'cod' ? 'checked' : ''} />
                 <div>
                   <strong>Pay on Delivery (Owerri)</strong>
-                  <span>Inspect your device upon delivery or store pickup before paying.</span>
+                  <span>Inspect your device upon delivery or store pickup before paying</span>
                 </div>
               </label>
 
@@ -1287,7 +1999,7 @@
                 <input type="radio" name="payment" value="whatsapp" ${state.checkout.payment === 'whatsapp' ? 'checked' : ''} />
                 <div>
                   <strong>Order via WhatsApp (09013007188)</strong>
-                  <span>Send your complete order directly to our WhatsApp desk for instant confirmation.</span>
+                  <span>Send your order directly to our WhatsApp desk for instant confirmation</span>
                 </div>
               </label>
             </div>
@@ -1304,9 +2016,7 @@
                 .map(
                   (item) => `
                 <div class="zt-cart-item">
-                  <div class="zt-cart-thumb">
-                    <img src="${esc(item.image)}" alt="${esc(item.name)}" />
-                  </div>
+                  <div class="zt-cart-thumb"><img src="${esc(item.image)}" alt="${esc(item.name)}" /></div>
                   <div class="zt-cart-info">
                     <div class="zt-cart-title">${esc(item.name)}</div>
                     <div class="zt-cart-meta">${esc(item.storage)} &bull; ${esc(item.condition)} &bull; Qty ${item.qty}</div>
@@ -1320,12 +2030,8 @@
 
             <div style="margin-top:10px;">
               <div class="zt-summary-row">
-                <span>Subtotal</span>
-                <strong>${formatNaira(subtotal)}</strong>
-              </div>
-              <div class="zt-summary-row">
-                <span>${state.checkout.delivery === 'pickup' ? 'Pickup at Zubby Teck Store' : 'Standard Delivery'}</span>
-                <strong>${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}</strong>
+                <span>Delivery Method</span>
+                <strong>${state.checkout.delivery === 'pickup' ? 'Pickup at Zubby Teck Store' : 'Standard Delivery'}</strong>
               </div>
               <div class="zt-summary-row total">
                 <span>Total</span>
@@ -1361,9 +2067,7 @@
         const note = document.getElementById('chk-note').value.trim();
 
         const deliveryLabel =
-          state.checkout.delivery === 'pickup'
-            ? 'Pickup at Zubby Teck Store, Owerri (FREE)'
-            : `Standard Delivery (${formatNaira(STORE.deliveryFee)})`;
+          state.checkout.delivery === 'pickup' ? 'Pickup at Zubby Teck Store (Owerri)' : 'Standard Delivery';
         const paymentLabel =
           state.checkout.payment === 'whatsapp' ? 'Order via WhatsApp' : 'Pay on Delivery (Owerri)';
 
@@ -1382,7 +2086,7 @@
         const fullMsg = buildWhatsAppCartMessage('\n' + summary);
 
         if (state.checkout.payment === 'whatsapp') {
-          window.open(waUrl(fullMsg), '_blank', 'noopener');
+          window.open(waUrl(fullMsg), '_blank', 'noopener,noreferrer');
         }
 
         const orderId = 'ZT-' + Math.floor(100000 + Math.random() * 900000);
@@ -1399,7 +2103,7 @@
                 Thank you, <strong>${esc(name)}</strong>! Your <strong>${esc(paymentLabel)}</strong> order via <strong>${esc(deliveryLabel)}</strong> has been recorded.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-                <a href="${waUrl(fullMsg)}" target="_blank" rel="noopener" class="zt-btn-wa" style="width:auto;">Confirm Faster on WhatsApp (09013007188)</a>
+                <a href="${waUrl(fullMsg)}" target="_blank" rel="noopener noreferrer" class="zt-btn-wa" style="width:auto;">Confirm Faster on WhatsApp (09013007188)</a>
                 <a href="#/" class="zt-btn-primary">Continue Shopping</a>
               </div>
             </div>
@@ -1409,7 +2113,7 @@
     }
   }
 
-  /* -------------------- CARD EVENT BINDING -------------------- */
+  /* -------------------- CARD INTERACTIONS -------------------- */
   function bindCardInteractions(scope) {
     scope.querySelectorAll('[data-add-cart]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -1428,23 +2132,41 @@
     });
   }
 
-  /* -------------------- SEARCH SUGGESTIONS & HEADER EVENTS -------------------- */
+  /* -------------------- HEADER, SEARCH, MENU & AUTH EVENTS -------------------- */
   function initHeader() {
+    const toggleSearchBtn = document.getElementById('toggle-search-btn');
+    const searchPanel = document.getElementById('search-panel');
+    const closeSearchBtn = document.getElementById('close-search-btn');
     const searchForm = document.getElementById('global-search-form');
     const searchInput = document.getElementById('global-search-input');
     const dropdown = document.getElementById('search-dropdown');
-    const megaBtn = document.getElementById('mega-toggle-btn');
-    const megaMenu = document.getElementById('mega-menu');
 
-    function hideDropdown() {
+    function closeSearch() {
+      if (searchPanel) searchPanel.hidden = true;
       if (dropdown) dropdown.hidden = true;
+      if (toggleSearchBtn) toggleSearchBtn.setAttribute('aria-expanded', 'false');
     }
+
+    if (toggleSearchBtn && searchPanel) {
+      toggleSearchBtn.addEventListener('click', () => {
+        const opening = searchPanel.hidden;
+        searchPanel.hidden = !opening;
+        toggleSearchBtn.setAttribute('aria-expanded', String(opening));
+        if (opening && searchInput) {
+          setTimeout(() => searchInput.focus(), 40);
+        } else if (dropdown) {
+          dropdown.hidden = true;
+        }
+      });
+    }
+
+    if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearch);
 
     if (searchInput && dropdown) {
       searchInput.addEventListener('input', () => {
         const q = searchInput.value.trim().toLowerCase();
         if (q.length < 2) {
-          hideDropdown();
+          dropdown.hidden = true;
           return;
         }
         const matches = PRODUCTS.filter((p) =>
@@ -1474,53 +2196,56 @@
           `<a href="#/shop?q=${encodeURIComponent(searchInput.value.trim())}" class="zt-sg-all" data-sg-link>View all results for "${esc(searchInput.value.trim())}" &rarr;</a>`;
 
         dropdown.hidden = false;
-        dropdown.querySelectorAll('[data-sg-link]').forEach((a) => a.addEventListener('click', hideDropdown));
+        dropdown.querySelectorAll('[data-sg-link]').forEach((a) => a.addEventListener('click', closeSearch));
       });
     }
 
     if (searchForm && searchInput) {
       searchForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        hideDropdown();
         const q = searchInput.value.trim();
+        closeSearch();
         window.location.hash = q ? `#/shop?q=${encodeURIComponent(q)}` : '#/shop';
       });
     }
 
-    if (megaBtn && megaMenu) {
-      megaBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = !megaMenu.hidden;
-        megaMenu.hidden = isOpen;
-        megaBtn.setAttribute('aria-expanded', String(!isOpen));
-      });
-      megaMenu.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => {
-          megaMenu.hidden = true;
-          megaBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      if (dropdown && !dropdown.hidden && !e.target.closest('.zt-search-wrap')) hideDropdown();
-      if (megaMenu && !megaMenu.hidden && !e.target.closest('#mega-menu') && !e.target.closest('#mega-toggle-btn')) {
-        megaMenu.hidden = true;
-        if (megaBtn) megaBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-
+    const openMenu = document.getElementById('open-menu-btn');
+    const closeMenu = document.getElementById('close-menu-btn');
     const openCart = document.getElementById('open-cart-btn');
     const closeCart = document.getElementById('close-cart-btn');
     const openWish = document.getElementById('open-wishlist-btn');
     const closeWish = document.getElementById('close-wishlist-btn');
+    const openAuth = document.getElementById('open-auth-btn');
+    const menuAuth = document.getElementById('menu-auth-btn');
     const backdrop = document.getElementById('drawer-backdrop');
+    const authBackdrop = document.getElementById('auth-modal-backdrop');
 
+    if (openMenu) openMenu.addEventListener('click', () => openDrawer('menu'));
+    if (closeMenu) closeMenu.addEventListener('click', closeDrawers);
     if (openCart) openCart.addEventListener('click', () => openDrawer('cart'));
     if (closeCart) closeCart.addEventListener('click', closeDrawers);
     if (openWish) openWish.addEventListener('click', () => openDrawer('wishlist'));
     if (closeWish) closeWish.addEventListener('click', closeDrawers);
     if (backdrop) backdrop.addEventListener('click', closeDrawers);
+
+    if (openAuth) openAuth.addEventListener('click', () => openAuthModal());
+    if (menuAuth) menuAuth.addEventListener('click', () => openAuthModal());
+
+    if (authBackdrop) {
+      authBackdrop.addEventListener('click', (e) => {
+        if (e.target === authBackdrop) closeAuthModal();
+      });
+    }
+
+    document.querySelectorAll('#menu-drawer a').forEach((a) => a.addEventListener('click', closeDrawers));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawers();
+        closeAuthModal();
+        closeSearch();
+      }
+    });
   }
 
   /* -------------------- ROUTER -------------------- */
@@ -1533,7 +2258,7 @@
   }
 
   function highlightActiveNav(path) {
-    document.querySelectorAll('#primary-nav a[data-route]').forEach((a) => {
+    document.querySelectorAll('#desktop-nav a[data-route], #mobile-menu-links a[data-route]').forEach((a) => {
       a.classList.toggle('active', a.getAttribute('data-route') === path);
     });
   }
@@ -1554,12 +2279,11 @@
       renderHome(root);
     } else if (path === '/shop') {
       const q = params.get('q');
-      if (q !== null) {
-        state.shopFilters.q = q;
-      } else {
-        state.shopFilters.q = '';
-      }
+      state.shopFilters.q = q !== null ? q : '';
+      state.shopFilters.mobileOpen = false;
       renderShop(root);
+    } else if (path === '/about') {
+      renderAbout(root);
     } else if (path.startsWith('/product/')) {
       const id = decodeURIComponent(path.replace('/product/', ''));
       renderProductDetail(root, id);
